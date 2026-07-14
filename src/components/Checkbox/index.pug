@@ -1,0 +1,26 @@
+// theme: light (на светлом фоне) | dark (на темном фоне)
+mixin checkbox({text="", textLink="", theme="light", className="", name ="", dataId="", classNameGap="", error="", classNameNativeInput="", inputId="", errorId="", classNameText=""}={})
+    span(class={
+        checkbox: true,
+        checkbox_dark: theme === "dark",
+        ["js-checkbox"]: true,
+        [className]: Boolean(className),
+        [classNameGap]: Boolean(classNameGap)})
+        span.checkbox__checkboxWrapper
+            input(type='checkbox',
+                class={checkbox__hiddenCheckbox: true, ['js-checkbox__hiddenCheckbox']: true, [classNameNativeInput]: Boolean(classNameNativeInput)},
+                id=inputId,
+                data-id=dataId
+                name=name)
+            span.checkbox__icon
+                img(loading="lazy" src="%VITE_ROOT_ICONS%/arrow-checkbox.svg", alt="галочка")
+            span.checkbox__background
+        if text
+        label(class={
+            [classNameText]: Boolean(classNameText),
+            checkbox__text: true
+        }) #{text}
+            if textLink
+            a(class="checkbox__textLink", href="/")  #{textLink}
+        span(class="checkbox__error", id=errorId) #{error}
+

@@ -1,0 +1,193 @@
+@import "src/styles/variables.scss";
+@import "src/styles/mixins.scss";
+@import "src/styles/global.scss";
+
+.casesDetailMainBlock {
+  padding-inline: $paddings-desktop-horizontal;
+  padding-block: 0 40px;
+
+  @include tablet-size {
+    padding: 0 24px;
+  }
+  @include tablet-mobile-between-size {
+    padding: 0 11px;
+  }
+
+  &__title {
+    @include h1;
+    margin-top: 25px;
+    margin-bottom: 40px;
+    text-transform: uppercase;
+
+    @include tablet-size {
+      @include subtitle($text-main);
+    }
+  }
+
+  &__contentWrap {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+
+    @include globalEditableText;
+
+    @include tablet-size {
+      flex-direction: column-reverse;
+    }
+  }
+
+  &__mainInfo {
+    width: 100%;
+  }
+
+  &__section {
+    padding: 40px;
+    border-radius: 16px;
+    background-color: $background-white;
+    margin-bottom: 28px;
+
+    ul li {
+      font-size: 20px;
+      line-height: 30px;
+    }
+
+    p {
+      font-size: 20px;
+      line-height: 30px;
+    }
+  }
+
+  &__sectionTitle {
+    @include h2($text-blue !important);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  &__infoBlock {
+    width: 100%;
+    max-width: 416px;
+    height: fit-content;
+    padding: 32px 24px;
+    gap: 36px;
+    border-radius: 16px;
+    background-color: $background-white;
+
+    @include tablet-size {
+      max-width: none;
+    }
+  }
+
+  &__infoBlockItem {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    padding: 32px 0;
+    border-bottom: 1px solid $border-blue-light;
+
+    &_noBorder {
+      border: none;
+      padding-bottom: 0;
+    }
+
+    &_noPaddingTop {
+      padding-top: 0;
+    }
+  }
+
+  &__infoBlockItemImage img {
+    display: block;
+    margin: 0;
+  }
+
+  &__infoBlockContent {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    @include tablet-size {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    @include tablet-mobile-between-size {
+      width: 100%;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  &__infoBlockItemTitle {
+    display: block;
+    @include h3;
+    margin-bottom: 0 !important;
+  }
+
+  &__infoBlockItemValueColored {
+    display: block;
+    @include h4($text-blue);
+    background-color: $background-blue-bg;
+    font-size: 16px;
+    padding: 8px;
+    border-radius: 8px;
+  }
+
+  &__infoBlockItemValue {
+    display: block;
+    @include text-small($text-dark-grey);
+  }
+
+  &__buttons {
+    display: flex;
+    gap: 17px;
+
+    @include tablet-size {
+      gap: 24px;
+      width: 100%;
+      margin: 23px 0;
+    }
+
+    @media (max-width: 496px) {
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      margin: 23px 0;
+    }
+
+    @include mobile-size {
+      gap: 16px;
+      margin: 23px 0;
+    }
+  }
+
+  &__orderButton {
+    @include tablet-size {
+      width: 100%;
+      max-width: 348px;
+      display: flex;
+      justify-content: center;
+    }
+
+    @media (max-width: 496px) {
+      max-width: 100%;
+    }
+  }
+
+  &__shareButton {
+    max-width: 202px;
+
+    @include tablet-size {
+      max-width: 348px;
+      width: 100%;
+    }
+
+    @media (max-width: 496px) {
+      max-width: 100%;
+    }
+  }
+
+  &__shareButtonGap {
+    gap: 8px;
+  }
+}

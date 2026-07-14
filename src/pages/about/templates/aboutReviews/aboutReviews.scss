@@ -1,0 +1,96 @@
+.aboutReviews {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background-color: $background-main;
+  padding-block: 80px;
+  overflow-x: hidden;
+
+  @media (max-width: $tablet-breakpoint) {
+    padding-block: 64px;
+  }
+
+  @media (max-width: $mobile-breakpoint) {
+    padding-block: 40px;
+  }
+
+  &__titleButtons {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding-inline: $paddings-desktop-horizontal;
+
+    @media (max-width: $tablet-breakpoint) {
+      padding-inline: $paddings-laptop-horizontal;
+    }
+
+    @media (max-width: $tablet-mobile-between-breakpoint) {
+      padding-inline: $paddings-mobile-horizontal;
+    }
+  }
+
+  &__title {
+    @include h1;
+    text-transform: uppercase;
+    margin-bottom: 49px;
+
+    @media (max-width: $tablet-breakpoint) {
+      @include subtitle($text-main);
+      margin-bottom: 48px;
+    }
+
+    @media (max-width: $tablet-mobile-between-breakpoint) {
+      margin-bottom: 24px;
+    }
+  }
+
+  &__sliderButtonRight {
+    margin-left: 20px;
+    transform: rotate(180deg);
+  }
+
+  &__sliderButtonLeft {
+    box-shadow: 0px 4px 16px 0px #00000029;
+  }
+
+  &__sliderButtonRight {
+    box-shadow: 0px -4px 16px 0px #00000029;
+  }
+
+  &__button {
+    margin: 50px 0 0 $paddings-desktop-horizontal;
+    padding: 12px 24px;
+
+    @media (max-width: $tablet-breakpoint) {
+      margin: 24px 24px 0 $paddings-laptop-horizontal;
+      width: calc(100% - 48px);
+      max-width: 720px;
+      display: flex;
+      justify-content: center;
+    }
+
+    @media (max-width: $tablet-mobile-between-breakpoint) {
+      margin: 24px 24px 0 $paddings-mobile-horizontal;
+      width: calc(100% - 24px);
+    }
+  }
+
+  &__slider {
+    padding-left: $paddings-desktop-horizontal;
+
+    @media (max-width: $tablet-breakpoint) {
+      padding-left: $paddings-laptop-horizontal;
+    }
+
+    @media (max-width: $tablet-mobile-between-breakpoint) {
+      padding-left: $paddings-mobile-horizontal;
+    }
+  }
+
+  &__buttons {
+    display: flex;
+    @media (max-width: $tablet-mobile-between-breakpoint) {
+      display: none;
+    }
+  }
+}

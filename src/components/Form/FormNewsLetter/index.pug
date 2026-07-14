@@ -1,0 +1,16 @@
+include ../../Loader/index.pug
+
+
+
+mixin formNewsLetter({formId="", dataUrlFrom="", dataUrlDescr="", title="Подпишитесь на рассылку, чтобы могли вам отправлять приглашения", formDataType="", className=""})
+    form(class="formNewsLetter", data-url-from=dataUrlFrom, data-url-descr=dataUrlDescr, id=formId, data-type=formDataType action="https://jsonplaceholder.typicode.com/posts", enctype='multipart/form-data')
+        p.formNewsLetter__text #{title}
+        +input({placeholder: "Электронная почта",name: "email",maxLength: 100,   idErrorText: "js-formNewsLetter__inputEmailError",  className: "formNewsLetter__input"})
+        div.formNewsLetter__conditions
+            span Подписываясь, вы соглашаетесь на
+            a(class="formNewsLetter__textLink", href="/") обработку персональных данных
+            span и получение информационных сообщений от компании NOYTECH
+        +checkbox({text: "Даю согласие на обработку моих", theme, name: "consent",  textLink: "персональных данных", className:"formNewsLetter__checkbox", errorId: "js-formNewsLetter__checkboxError"})
+        div(id="formNewsLetter")
+        +button({buttonType: "primary", title: "Подписаться", nativeType: "submit",  className: "js-formNewsLetter__button formNewsLetter__subscribeButton", })
+        +loader("js-formNewsLetter__loader formNewsLetter__loader")

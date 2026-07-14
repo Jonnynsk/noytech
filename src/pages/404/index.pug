@@ -1,0 +1,14 @@
+include ../../components/Layout/index.pug
+include ../../components/Button/index.pug
+include ../../components/Form/FormCooperationApplication/modalCooperationApplication.pug
+include ../../components/Popup/index.pug
+
+
++layout()
+    section.notFound
+        img(loading="lazy" src="%VITE_ROOT_IMAGES%/notFound.png", alt="not found")
+        h1.notFound__title Страница не найдена
+        +button({title: "Вернуться обратно", buttonType: "primary", className: "notFound__button"})
+        +modalCooperationApplication({dataUrlFrom: "", dataUrlDescr: "", formDataType: "header-form-404", formId: "#applicationForCooperationForm",className: "notFound__cooperationApplicationPopup js-notFound__cooperationApplicationPopup"})
+        +popup({title: "Ваш запрос успешно отправлен", className: "notFound__popupConfirm js-resultPopupConfirm"})
+        +popup({title: "Ошибка при отправке", type: "error", className: "notFound__popupError js-resultPopupError"})

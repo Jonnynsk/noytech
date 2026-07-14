@@ -1,0 +1,34 @@
+mixin buttonShare(val={})
+	div(class={buttonShareWrapper: true, [val.className]: Boolean(val.className)})
+		button(class="buttonShare js-buttonShare",
+			disabled=val.disabled || val.isLoading,
+			id=val.id,
+			type=val.nativeType || "button")
+			span(class={
+				button__content: true,
+				button__content_position: val.icon === "right",
+				[val.classNameGap]: Boolean(val.classNameGap),
+			})
+				span.button__icon
+					include ../../../public/icons/share.svg
+				if val.title
+					span.button__text #{val.title}
+		div.sharePopup.js-sharePopup
+			ul.sharePopup__list
+				li
+					a(href="", class="sharePopup__listItemLink")
+						img(loading="lazy" src="%VITE_ROOT_ICONS%/shareIcons/mail.svg")
+						span Mail.ru
+				li
+					a(href="", class="sharePopup__listItemLink")
+						img(loading="lazy" src="%VITE_ROOT_ICONS%/shareIcons/vk.svg")
+						span ВКонтакте
+				li
+					a(href="", class="sharePopup__listItemLink")
+						img(loading="lazy" src="%VITE_ROOT_ICONS%/shareIcons/telegram.svg")
+						span Telegram
+				li
+					button(href="", class="sharePopup__listItemLink js-sharePopup__copy")
+						img(src="%VITE_ROOT_ICONS%/shareIcons/copyLink.svg")
+						span Скопировать ссылку
+

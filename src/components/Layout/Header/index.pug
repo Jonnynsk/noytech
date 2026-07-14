@@ -1,0 +1,52 @@
+include ../../Button/index.pug
+include ../../Menu/index.pug
+include ../../MenuSelect/index.pug
+include ../../MenuItem/index.pug
+include ../../Search/index.pug
+include ../../InputWithIcon/InputSearch/index.pug
+
+- const buttonHeaderSearch = {buttonType: 'transparent', title: '', icon: true, className: "header__searchButton js-header__searchButton", classNameGap: "header__searchButtonGap"}
+- const buttonHeaderClose = {buttonType: 'transparent', title: '', icon: true, className: "header__closeMenuButton js-header__closeMenuButton"}    
+- const buttonHeaderSearchAdaptive = {buttonType: 'secondary', title: '', icon: true, className: "header__searchButton js-header__searchButton", classNameGap: "header__searchButtonGap"}
+- const buttonHeader = {buttonType: 'primary', title: 'Оставить заявку', className: "header__requestButton js-header__requestButton"}
+- const buttonHeaderAdaptive = {buttonType: 'primary', title: '', icon: true, className: "header__headerAdaptiveButton js-header__headerAdaptiveButton"}
+- const buttonBurgerMenu = {buttonType: 'transparent', title: 'Меню', icon: true, className: "header__burgerButton js-header__burgerButton", classNameGap: "header__burgerButtonGap", classNameText: "header__burgerButtonText"}
+- const menu = [{id: "1", title: "О компании", link: "/about.html", menuList: [{title: 'О компании'}]}, {id: "2", title: "Услуги", link: "/services.html", menuList: [{title: 'Услуги'}]}, {id: "3", title: "Кейсы", link: "/cases.html"}, {id: "4", title: "Новости", menuIsRight: true, link: "/news.html", menuList: [{title: 'Новости', link: "/news.html"}]}, {id: "5", title: "Карьера", menuIsRight: true,link: "/career.html", menuList: [{title: 'Карьера'}]}]
+- const languages = [{value: 'ru', label: 'RU', link: "/"}, {value: 'en', label: 'EN', link: "/"}]
+
+mixin header(scrollThreshold = 100)
+    div.header__overlay.js-header__overlay
+    header.header.js-header(data-scroll-threshold=scrollThreshold)
+        div.header__top.js-header__top
+            div.header__logo.js-header__logo
+                a(href="/")
+                    img.header__logoImage(src="/icons/noytech.svg " alt="noytech logo")
+                    img.header__logoImageAdaptive(src="/icons/noytechAdaptive.svg " alt="noytech logo")
+                p.header__slogan.js-header__slogan Логистика возможностей
+            +button(buttonBurgerMenu)
+                include ../../../../public/icons/menu.svg
+                include ../../../../public/icons/closeMenu.svg
+            nav.header__navigation.js-header__navigation
+                each val in menu
+                    +menuItem(val)
+            div.header__controls.js-header__controls
+                +button(buttonHeader)
+                // @TODO: Раскомментировать, после реализации функции поиска
+                //- div.header__searchInputMenuWrapper.js-header__searchInputMenuWrapper
+                //-     +inputSearch({placeholder: "Ваш запрос...", id: "js-search__input", className: "header__searchInputMenu js-header__searchInputMenu"})
+                //- +button(buttonHeaderSearch)
+                //-     img(loading="lazy" src="%VITE_ROOT_ICONS%/search.svg" alt="лупа")
+                +menuSelect({val: {options: languages}, className: "header__select js-header__selectLang", classNameOptionsWrapper: "header__selectOptionWrapper"})
+                +button(buttonHeaderClose)
+                    img(loading="lazy" src="%VITE_ROOT_ICONS%/closeOpenedMenu.svg" alt="закрыть")
+            div.header__controlsAdaptive
+                // @TODO: Раскомментировать, после реализации функции поиска
+                //- +button(buttonHeaderSearchAdaptive)
+                //-     img(loading="lazy" src="%VITE_ROOT_ICONS%/search.svg" alt="лупа")
+                +button(buttonHeaderAdaptive)
+                    // не прокинуто img, т к обращение к svg испольузется в js
+                    include ../../../../public/icons/menuWhite.svg
+                    include ../../../../public/icons/closeMenu.svg
+        +menu({className: "header__menu js-header__menu"})
+        // @TODO: Раскомментировать, после реализации функции поиска
+        //- +search

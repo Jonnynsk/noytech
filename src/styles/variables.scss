@@ -1,0 +1,99 @@
+$text-main: #181818;
+$text-blue: #00aeef;
+$text-grey: #757b8a;
+$text-dark-grey: #425563;
+$text-light-grey: #cfd2d8;
+$text-light-green: #d9dec4;
+$text-white: #ffffff;
+
+$background-blue: #00aeef;
+$background-blue-middle: #9bc5eb;
+$background-blue-light: #b0d2f0;
+$background-blue-bg: #e4f1fd;
+$background-white-blue: #c3e3ff;
+$background-grey: #757b8a;
+$background-dark-grey: #425563;
+$background-super-dark: #435465;
+$background-middle-grey: #d0d5dd;
+$background-light-grey: #e9ecf1;
+$background-light: #cfd2d8;
+$background-white-grey: #f7f7f7;
+$background-like-border: #e9ecf1;
+$background-card-bg: #fbf9fe;
+$background-white: #ffffff;
+$background-black: #181818;
+$background-main: #f4f6f9;
+
+$border: #e9ecf1;
+$border-dark-grey: #425563;
+$border-white: #ffffff;
+$border-grey: #757b8a;
+$border-light-grey: #cfd2d8;
+$border-black: #181818;
+$border-blue: #00aeef;
+$border-blue-bg: #e4f1fd;
+$border-blue-light: #b0d2f0;
+
+$error: #ff0000;
+$success: #00a651;
+
+$icon-black: #181818;
+$icon-grey: #757b8a;
+$icon-dark-grey: #425563;
+$icon-light-grey: #cfd2d8;
+$icon-white: #ffffff;
+
+$button-active: #2dc5ff;
+
+$shadow: 0px 4px 16px 0px rgba(0, 0, 0, 0.16);
+
+$gradient-angle: linear-gradient(225deg, #00aeef 0%, #a7c796 100%);
+$gradient-middle: linear-gradient(
+  90deg,
+    #019fde 0%,
+    #019fdd 11.79%,
+    #02a0dc 21.38%,
+    #03a2d9 29.12%,
+    #04a3d6 35.34%,
+    #06a6d2 40.37%,
+    #08a8cd 44.56%,
+    #0aabc8 48.24%,
+    #0caec2 51.76%,
+    #0eb1bc 55.44%,
+    #11b4b6 59.63%,
+    #13b7b0 64.66%,
+    #16baaa 70.88%,
+    #18bda4 78.62%,
+    #1ac09f 88.21%,
+  #1cc39a 100%
+);
+$gradient-line: linear-gradient(90deg, #00aeef -1.06%, #d9dec4 100%);
+$svg-first-color: #019fde;
+$svg-second-color: #1cc39a;
+
+$paddings-desktop-horizontal: 64px;
+$paddings-laptop-horizontal: 24px;
+$paddings-mobile-horizontal: 12px;
+
+$maxWidthContainer: 1440px;
+$tablet-breakpoint: 768px;
+$mobile-breakpoint: 375px;
+$tablet-mobile-middle-breakpoint: 755px;
+$desktop-tablet-between-breakpoint: 940px;
+$tablet-mobile-between-breakpoint: 565px;
+$tablet-mobile-between-2-breakpoint: 620px;
+$tablet-mobile-slider: 736px;
+
+$header-height-desktop: 145px;
+$header-height-adaptive: 81px;
+
+$z-index-up-button: 5;
+
+$folder-fonts: "/fonts";
+$folder-images: "/images";
+$folder-icons: "/icons";
+
+$loader-size: 40px;
+$search-z-index: 45;
+$menu-item-z-index: calc($search-z-index + 1);
+$header-lang-z-index: calc($menu-item-z-index + 1);

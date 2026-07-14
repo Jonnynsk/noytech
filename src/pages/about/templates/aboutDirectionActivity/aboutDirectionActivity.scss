@@ -1,0 +1,118 @@
+.aboutDirectionActivity {
+  position: relative;
+  width: 100%;
+  padding-inline: $paddings-desktop-horizontal;
+  padding-block: 65px 72px;
+  background-color: $background-blue-bg;
+
+  @media (max-width: $tablet-breakpoint) {
+    padding-inline: $paddings-laptop-horizontal;
+    padding-block: 64px;
+  }
+
+  @media (max-width: $mobile-breakpoint) {
+    padding-inline: $paddings-mobile-horizontal;
+    padding-block: 40px;
+  }
+
+  &__top {
+    width: 100%;
+    position: relative;
+
+    @media (max-width: $mobile-breakpoint) {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+
+  &__info {
+    max-width: 619px;
+    padding: 117px 0 235px 0;
+
+    @media (max-width: $tablet-breakpoint) {
+      padding: 0 0 40px 0;
+    }
+
+    @media (max-width: $mobile-breakpoint) {
+      padding: 0 0 20px 0;
+    }
+  }
+
+  &__imgRight {
+    position: absolute;
+    right: -36px;
+    top: 0;
+
+    @media (max-width: $tablet-breakpoint) {
+      display: none;
+    }
+  }
+
+  &__imgRightAdaptive {
+    display: none;
+
+    @media (max-width: $mobile-breakpoint) {
+      display: block;
+      object-position: 5px;
+      max-width: 375px;
+      width: 100%;
+      object-fit: contain;
+    }
+  }
+
+  &__list {
+    position: relative;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-top: 53px;
+    z-index: 2;
+
+    @media (max-width: $tablet-breakpoint) {
+      margin-top: 0;
+      grid-template-columns: repeat(2, 348px);
+      gap: 32px 24px;
+    }
+
+    @media (max-width: $tablet-mobile-middle-breakpoint) {
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 20px;
+    }
+  }
+
+  &__imgDotsWrapper {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    z-index: 1;
+    overflow: hidden;
+    height: 288px;
+
+    @media (max-width: $tablet-breakpoint) {
+      display: none;
+    }
+  }
+
+  &__imgDots {
+    position: relative;
+  }
+
+  &__buttonDesktop {
+    @media (max-width: $tablet-breakpoint) {
+      display: none;
+    }
+  }
+
+  &__buttonAdaptive {
+    display: none;
+    @media (max-width: $tablet-breakpoint) {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      margin-top: 24px;
+    }
+  }
+}

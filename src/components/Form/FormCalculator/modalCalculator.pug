@@ -1,0 +1,6 @@
+include ../FormCalculator/index.pug
+include ../../ModalForm/index.pug
+
+mixin modalCalculator({className="", formId="", formDataType="", dataUrlFrom="", dataUrlDescr=""})
+	+modalForm({title: "Оставить заявку", className: "modalCalculator js-modalCalculator", classNameClose: "js-modalCalculator__closeButton"})
+		+formCalculator({formId, formDataType, dataUrlFrom, dataUrlDescr, captchaId: "modalCalculatorCaptcha"})

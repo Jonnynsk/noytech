@@ -1,0 +1,18 @@
+include ../../../../components/InfoBlock/index.pug
+include ../../../../components/LinkCard/index.pug
+include ../../../../components/Button/index.pug
+
+mixin ourTeamJoin({title="", text="", vacancyList=[]})
+	// Присоединиться к нам START
+	section.ourTeamJoin
+		+infoBlock({title, text, className: "ourTeamJoin__textBlock", classNameTitle: "ourTeamJoin__textBlockTitle", classNameText: "ourTeamJoin__textBlockText", isH1: true})
+		// $list список вакансий
+		.ourTeamJoin__cards
+			each val in vacancyList.slice(0, 6)
+				// $list-elem карточка вакансии START
+				+linkCard(val)
+				// $list-elem карточка вакансии END
+
+		+button({buttonType: "primary", className: "ourTeamJoin__button", title: "Подробнее"})
+
+	// Присоединиться к нам END

@@ -1,0 +1,7 @@
+include ../../../../components/Form/FormNewsLetter/index.pug
+
+mixin newsDetailsSubscribe({buttonSubscribe=null, dataUrlFrom="", dataUrlDescr="", formId="", formDataType=""}={})
+    section.newsDetailsSubscribe
+        h2.newsDetailsSubscribe__title Хотите посещать крутые мероприятия?
+        +formNewsLetter({dataUrlFrom, dataUrlDescr, formId, formDataType})
+        img(src="images/lines-right.png", class="newsDetailsSubscribe__lines", loading="lazy")

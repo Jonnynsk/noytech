@@ -1,0 +1,8 @@
+mixin banner({className=""}={})
+    div(class={banner: true, [className]: Boolean(className)})
+        img(loading="lazy" class="banner__imgLines", src="%VITE_ROOT_IMAGES%/banner-lines.png", alt="фоновые линии")
+        img(loading="lazy" class="banner__imgLinesAdaptive", src="%VITE_ROOT_IMAGES%/banner-lines-adaptive.png", alt="фоновые линии")
+        img(loading="lazy" class="banner__imgCircleRight", src="%VITE_ROOT_IMAGES%/banner-right-circle.png", alt="размытый круг")
+        img(loading="lazy" class="banner__imgCircleLeft", src="%VITE_ROOT_IMAGES%/banner-left-circle.png", alt="размытый круг")
+        .banner__content
+            block

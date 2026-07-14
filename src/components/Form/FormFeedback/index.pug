@@ -1,0 +1,26 @@
+include ../../Input/index.pug
+include ../../AddFileButton/index.pug
+include ../../Checkbox/index.pug
+include ../../Button/index.pug
+include ../../Loader/index.pug
+
+// theme: light (на светлом фоне) | dark (на темном фоне)
+mixin formFeedback({theme="light", className="",formDataType="", dataUrlFrom="", dataUrlDescr="", buttonTitle="Оставить заявку", formId, captchaId="formFeedbackCaptcha"}={})
+    div(class={formFeedback: true, [className]:Boolean(className)})
+        form(class="formFeedback__form", data-url-from=dataUrlFrom, data-url-descr=dataUrlDescr, data-type=formDataType id=formId, action="https://jsonplaceholder.typicode.com/posts", enctype='multipart/form-data')
+            .formFeedback__inputs
+                .formFeedback__inputsLine
+                    +input({placeholder: "Имя*",name: "name", maxLength: 100, idErrorText: "js-formFeedback__inputNameError"})
+                    +input({placeholder: "Название компании*", maxLength: 100, name: "companyName",  idErrorText: "js-formFeedback__inputCompanyError"})
+                .formFeedback__inputsLine
+                    +input({placeholder: "Номер телефона*",name: "phone",maxLength: 100, id:"js-formFeedback__inputPhone",   idErrorText: "js-formFeedback__inputPhoneError"})
+                    +input({placeholder: "E-mail*",name: "email",maxLength: 100,   idErrorText: "js-formFeedback__inputEmailError"})
+                .formFeedback__inputsLine
+                    +input({placeholder: "Комментарий",name: "comment", maxLength: 1000,  idErrorText: "js-formFeedback__inputCommentError"})
+            +addFileButton({title: "Прикрепите файл",name: "files", id:"js-formFeedback__inputFile",   errorId:"js-formFeedback__inputFileError", multiple: true})
+            // ( P ) @interactive file-компонент появляется при добавлении фото
+            .formFeedback__fileWrapper.js-formFeedback__fileWrapper
+            +checkbox({text: "Даю согласие на обработку моих",name: "consent",  theme, textLink: "персональных данных", className:"formFeedback__checkbox", inputId: "js-formFeedback__checkbox", errorId: "js-formFeedback__checkboxError"})
+            div(id=captchaId)
+            +button({buttonType: "primary", title: buttonTitle, nativeType: "submit",  className: "formFeedback__button js-formFeedback__button"})
+            +loader("js-formFeedback__loader formFeedback__loader")

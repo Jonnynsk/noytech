@@ -1,0 +1,69 @@
+include ../../components/Tabs/tabs.pug
+include ../../components/ButtonList/index.pug
+include ../../components/CasesCard/index.pug
+include ../../components/Button/index.pug
+include ../../components/Breadcrumbs/index.pug
+include ../../components/Pagination/index.pug
+include ../../components/Form/FormCooperationApplication/modalCooperationApplication.pug
+include ../../components/Popup/index.pug
+include ../../components/Loader/index.pug
+include ../../components/CasesEmpty/index.pug
+
+include ../../components/Layout/index.pug
+
+
+- const _tabs = [{title: "Все", dataId: "cases"}, {title: "Автоперевозки", dataId: "autoP"}, {title: "4PL", dataId: "4pl"}, {title: "Индустриальные решения", dataId: "industr"},{title: "Авиаперевозки", dataId: "avia"}, {title: "Складская логистика", dataId: "sklad"}, {title: "Таможенное оформление", dataId: "tamozhnya"}, {title: "Морские перевозки", dataId: "morskie"}, {title: "Проектная логистика", dataId: "logistic"}, {title: "Технический импорт", dataId: "techImport"}, {title: "Страхование грузов", dataId: "straxovka"}, {title: "3 PL", dataId: "3pl"}, {title: "Консалтинг", dataId: "konsalting"}, {title: "Отраслевое решение", dataId: "otrasl"}, {title: "По направлению", dataId: "napr"}, {title: "По типу груза", dataId: "typeGr"}]
+//- const _tabs = [{title: "Все", dataId: "cases"}, {title: "Автоперевозки", dataId: "autoP"}]
+- const _tagsMenu = [{text: "fashion", dataId: "fash"}, {text: "Правила грузоперевозок", dataId: "pravila"}, {text: "Новые виды услуг", dataId: "vidy"}]
+- const _cases = [{image: "images/mock/cases/1.png", title: "Доставка тяжёлой шахтной техники из Китая в Россию",text: "Оформили для клиента доставку оборудования и стрелы для погрузчика из Мюнхена. Тоннаж и габариты груза позволили его вести в стандартном тентованном полуприцепе", categories: ["Автоперевозки", "4PL"]}, {image: "images/mock/cases/2.png", title: "Доставка чая из Англии в Россию", text: "Забрали груз по разным точкам у отправителя, консолидировали на нашем складе в Германии и затем отправили в Москву", categories: ["Автоперевозки", "4PL"], tags: ["fashion", "pravila"]}, {image: "images/mock/cases/3.png", title: "Перевозка стеклянных ёмкостей для масел", text: "Оформили для клиента доставку оборудования и стрелы для погрузчика из Мюнхена. Тоннаж и габариты груза позволили его вести в стандартном тентованном полуприцепе", categories: ["Автоперевозки", "4PL"], tags: ["fashion", "pravila"]}]
+- const _cases2 = [{image: "images/mock/cases/1.png", title: "Доставка тяжёлой шахтной техники из Китая в Россию",text: "Оформили для клиента доставку оборудования и стрелы для погрузчика из Мюнхена. Тоннаж и габариты груза позволили его вести в стандартном тентованном полуприцепе"}, {image: "images/mock/cases/2.png", title: "Доставка чая из Англии в Россию", text: "Забрали груз по разным точкам у отправителя, консолидировали на нашем складе в Германии и затем отправили в Москву"}, {image: "images/mock/cases/3.png", title: "Перевозка стеклянных ёмкостей для масел", text: "Оформили для клиента доставку оборудования и стрелы для погрузчика из Мюнхена. Тоннаж и габариты груза позволили его вести в стандартном тентованном полуприцепе"}]
+- const _cases3 = [{image: "images/mock/cases/1.png", title: "Доставка тяжёлой шахтной техники из Китая в Россию",text: "Оформили для клиента доставку оборудования и стрелы для погрузчика из Мюнхена. Тоннаж и габариты груза позволили его вести в стандартном тентованном полуприцепе"}, {image: "images/mock/cases/2.png", title: "Доставка чая из Англии в Россию", text: "Забрали груз по разным точкам у отправителя, консолидировали на нашем складе в Германии и затем отправили в Москву"}, {image: "images/mock/cases/3.png", title: "Перевозка стеклянных ёмкостей для масел", text: "Оформили для клиента доставку оборудования и стрелы для погрузчика из Мюнхена. Тоннаж и габариты груза позволили его вести в стандартном тентованном полуприцепе"}]
+- const _breadcrumbsList = [{title: "Главная", last: false}, {title:"Кейсы", last: false}, {title:"Все", last: true}]
+
++layout()
+  .cases
+    +breadcrumbs(_breadcrumbsList, "js-cases__breadcrumbs")
+    .cases__header
+      .cases__titleWrapper
+        h1.cases__title
+          span.js-cases__title Наши кейсы
+        span.cases__counter.js-cases__counter 9
+
+    .cases__filters
+      // АКТИВНЫЙ класс для таба tabs__tab_active
+      // $list список табов START
+      +tabs({tabs: _tabs, currentTabId: 1, className: "cases__tabs js-cases__tabs"})
+      +buttonList({
+        title: "Еще",
+        checkboxes: _tabs.map(i => ({
+          text: i.title,
+          dataId: i.dataId,
+          className: "js-cases__checkbox",
+          classNameNativeInput: "js-cases__nativeCheckbox"
+        })),
+        className: "js-cases__checkboxesMenu cases__checkboxesMenu",
+        classNameListContent: "js-cases__checkboxesList",
+        classNameIcon: "cases__buttonIcon"
+      })
+        include ../../../public/icons/arrow-menu.svg
+      // $list список табов END
+
+    // $list список кейсов START
+    .cases__listWrapper.js-cases__listWrapper
+      div(class="cases__list js-cases__list" data-id="cases")
+        each val in _cases.concat(_cases2, _cases3)
+          +casesCard({...val, showText: true})
+      +casesEmpty({className: "cases__casesEmpty js-cases__casesEmpty"})
+      +loader("cases__loader js-cases__loader")
+
+
+    .cases__buttonPagination
+      // @interactive Кнопка Показать еще
+      +button({buttonType: "primary", title: "Показать еще", className: "cases__buttonShow js-cases__buttonShow"})
+    +modalCooperationApplication({
+      formDataType: "header-form-cases",
+      formId: "#applicationForCooperationForm",
+      className: "cases__cooperationApplicationPopup js-cases__cooperationApplicationPopup"
+    })
+    +popup({title: "Ваш запрос успешно отправлен", className: "cases__popupConfirm js-resultPopupConfirm"})
+    +popup({title: "Ошибка при отправке", type: "error", className: "cases__popupError js-resultPopupError"})

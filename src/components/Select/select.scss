@@ -1,0 +1,223 @@
+.select {
+  position: relative;
+  min-height: 56px;
+  width: 100%;
+  border-radius: 8px;
+  cursor: pointer;
+  background-color: $background-white;
+
+  &__label {
+    display: none;
+  }
+
+  &_error {
+    .select__label {
+      color: $text-main;
+    }
+
+    .select__input {
+      border: 2px solid $error;
+      padding: 14px 22px;
+
+      &:not(&:placeholder-shown) {
+        &~.select__label {
+          color: $text-main;
+        }
+      }
+
+      @include withDesktopHover {
+        &:hover {
+          border: 2px solid $error;
+
+          &:focus {
+            border: 2px solid $error;
+          }
+        }
+      }
+
+      &:focus {
+        border: 2px solid $error;
+      }
+    }
+  }
+
+  &__input {
+    position: relative;
+    @include text-small;
+    width: inherit;
+    height: 100%;
+    border-radius: inherit;
+    border: none;
+    background-color: $background-white;
+    padding: 15px 23px;
+    border: 1px solid $border-light-grey;
+    transition: 0.2s ease;
+    box-sizing: border-box;
+    cursor: pointer;
+
+    &::-ms-reveal {
+      display: none;
+    }
+
+    ::-ms-clear {
+      display: none;
+    }
+
+    &::placeholder {
+      @include text-small($text-grey);
+    }
+
+    @include withDesktopHover {
+      &:hover {
+        border: 1px solid $border-dark-grey;
+
+        &:focus {
+          border: 2px solid $border-black;
+        }
+
+        &~.select__label {
+          color: $text-dark-grey;
+        }
+      }
+    }
+
+    &:focus {
+      border: 2px solid $border-black;
+      padding: 14px 22px;
+
+      &~.select__label {
+        color: $text-main;
+      }
+    }
+
+    &:disabled {
+      border: 1px solid $border-light-grey;
+      color: $text-light-grey;
+      padding: 15px 23px;
+      cursor: no-drop;
+
+      &::placeholder {
+        color: $text-light-grey;
+      }
+
+      &~.select__label {
+        color: $text-light-grey;
+        cursor: no-drop;
+      }
+
+      &~.select__iconButton {
+        cursor: no-drop;
+        svg {
+          path {
+            fill: $background-light;
+          }
+        }
+      }
+
+      &~.select__optionsWrapper {
+        display: none;
+      }
+    }
+
+    &:not(&:placeholder-shown) {
+      &~.select__label {
+        @include text-label($text-grey);
+        padding: 0 8px;
+        position: absolute;
+        display: block;
+        top: -8px;
+        left: 16px;
+        background-color: $background-white;
+      }
+    }
+
+    &:placeholder-shown {
+      &~.select__iconButton {
+        svg {
+          path {
+            fill: $icon-grey;
+          }
+        }
+      }
+
+      &:hover,
+      &:focus {
+        &~.select__iconButton {
+          svg {
+            path {
+              fill: $icon-black;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  &__errorText {
+    @include text-label($error);
+    display: flex;
+    position: absolute;
+    height: min-content;
+    left: 0;
+    padding-top: 4px;
+    z-index: 2;
+  }
+
+  &__optionsWrapper {
+    display: none;
+    position: absolute;
+    width: 100%;
+    background-color: $background-white;
+    border-radius: 8px;
+    box-shadow: 0px 4px 16px 0px #00000029;
+    margin-top: 8px;
+    max-height: 240px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-color: $background-black transparent;
+    scrollbar-width: thin;
+    z-index: 3;
+
+    ::-webkit-scrollbar {
+      width: 2px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      -webkit-border-radius: 2px;
+      background: $background-black;
+    }
+
+    ::-webkit-scrollbar-button {
+      display: none;
+      opacity: 0;
+    }
+  }
+
+  &__option {
+    @include text-small($text-main);
+    display: flex;
+    padding: 16px 24px;
+    cursor: pointer;
+
+    @include withDesktopHover {
+      &:hover {
+        background-color: $background-blue-bg;
+      }
+    }
+
+    &_active {
+      background-color: $background-blue-bg;
+      color: $text-blue;
+    }
+  }
+
+  &__iconButton {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    right: 24px;
+    top: 16px;
+
+  }
+}

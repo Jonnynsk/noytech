@@ -1,0 +1,6 @@
+mixin casesEmpty({className=""}={})
+	section(class={casesEmpty: true, [className]: Boolean(className)})
+		div.casesEmpty__content
+			img(loading="lazy" src="%VITE_ROOT_ICONS%/casesEmpty.svg", alt="иконка кейса", class="casesEmpty__img")
+			h2.casesEmpty__title Кейсов нет
+			p.casesEmpty__text Перейдите в другой раздел

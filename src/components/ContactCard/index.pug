@@ -1,0 +1,8 @@
+mixin contactCard({title="", subtitle="", phone="", email="", schedule=""}={})
+    div.contactCard
+        img(loading="lazy" src='icons/contactPin.svg', alt=title, class="contactCard__icon")
+        p.contactCard__title #{title}
+        p.contactCard__subtitle #{subtitle}
+        p.contactCard__schedule #{schedule}
+        a.contactCard__link #{phone}
+        a.contactCard__link #{email}

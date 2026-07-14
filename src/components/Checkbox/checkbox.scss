@@ -1,0 +1,162 @@
+.checkbox {
+  position: relative;
+  display: flex;
+  gap: 16px;
+
+  &__checkboxWrapper {
+    position: relative;
+    display: flex;
+    flex-shrink: 0;
+    justify-content: center;
+    align-items: center;
+    width: max-content;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  &__background {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border: 1px solid $border-dark-grey;
+    border-radius: 6px;
+    overflow: hidden;
+    z-index: 1;
+
+    @include withDesktopHover {
+      &:hover {
+        border: 1px solid $border-black;
+      }
+    }
+
+    &:active {
+      border: 2px solid $border-black;
+    }
+  }
+
+  &__icon {
+    position: absolute;
+    display: none;
+    z-index: 1;
+  }
+
+  &__hiddenCheckbox {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    top: 0;
+    opacity: 0;
+    margin: 0;
+    padding: 0;
+    cursor: pointer;
+    z-index: 5;
+    transition: 0.3s ease;
+
+    @include withDesktopHover {
+      &:hover ~ .checkbox__background {
+        border: 1px solid $border-black;
+      }
+    }
+  }
+
+  &__hiddenCheckbox:checked {
+    @include withDesktopHover {
+      &:hover ~ .checkbox__background {
+        background: $gradient-middle;
+        border: none;
+      }
+    }
+    & ~ .checkbox__icon {
+      display: block;
+      position: absolute;
+      z-index: 2;
+    }
+    & ~ .checkbox__background {
+      z-index: 1;
+      background-color: $background-blue;
+      border: none;
+
+      &:active {
+        background-color: $button-active;
+        border: none;
+      }
+    }
+  }
+
+  &__hiddenCheckbox:disabled {
+    &:checked ~ .checkbox__background {
+      background-color: $background-grey;
+      cursor: no-drop;
+      @include withDesktopHover {
+        &:hover {
+          background: $background-grey;
+        }
+      }
+    }
+
+    & ~ .checkbox__background {
+      cursor: no-drop;
+      border: 1px solid $border-grey;
+
+      @include withDesktopHover {
+        &:hover {
+          border: 1px solid $border-grey;
+        }
+      }
+    }
+  }
+
+  &__text,
+  &__textLink {
+    @include text-small($text-dark-grey);
+    text-align: left;
+  }
+
+  &__textLink {
+    @include h5($text-blue);
+    cursor: pointer;
+    transition: 0.3s ease;
+    @include withDesktopHover {
+      &:hover {
+        opacity: 0.8;
+      }
+    }
+  }
+
+  &_dark {
+    .checkbox__text {
+      color: $text-white;
+    }
+
+    .checkbox__background {
+      border: 1px solid $border-white;
+      transition: 0.3s ease;
+
+      @include withDesktopHover {
+        &:hover {
+          border: 1px solid $border-black;
+        }
+      }
+
+      &:active {
+        border: 2px solid $border-black;
+      }
+    }
+  }
+
+  &__error {
+    @include text-label($error);
+    display: flex;
+    position: absolute;
+    height: min-content;
+    left: 0;
+    padding-top: 4px;
+    align-self: flex-end;
+    top: 100%;
+  }
+}

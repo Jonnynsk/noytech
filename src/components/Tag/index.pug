@@ -1,0 +1,2 @@
+mixin tag(title='', background='white' | 'blue' | 'grey', className="")
+    span(class=`tag tag_${background} ${className ? className : ""}`) #{title}

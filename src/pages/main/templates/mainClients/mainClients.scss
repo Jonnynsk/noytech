@@ -1,0 +1,165 @@
+.mainClients {
+  background-color: $background-super-dark;
+  min-height: 588px;
+  background-image: url("#{$folder-images}/clientsBackground.jpeg");
+  background-repeat: no-repeat;
+  background-position: right bottom;
+  display: flex;
+  flex-direction: column;
+  padding-inline: $paddings-desktop-horizontal;
+  padding-block: 80px 48px;
+  position: relative;
+
+  @media only screen and (max-width: $tablet-breakpoint) {
+    padding-inline: $paddings-laptop-horizontal;
+    padding-block: 64px;
+    background-position: right -32px bottom -10px;
+  }
+
+  @media only screen and (max-width: $mobile-breakpoint) {
+    min-height: 500px;
+  }
+
+  &__infoBlock {
+    max-width: 660px;
+  }
+
+  &__slider {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+
+    .swiper-wrapper {
+      align-items: center;
+    }
+  }
+
+  &__title,
+  &__text {
+    color: $text-white;
+  }
+
+  &__text {
+    max-width: 503px;
+  }
+
+  &__list {
+    display: flex;
+    margin-top: 36px;
+  }
+
+  &__client {
+    position: relative;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 194px !important;
+
+    &::before {
+      content: "";
+      width: 1px;
+      height: 118px;
+      background: $background-white;
+      opacity: 0.2;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      left: 0;
+
+      @media only screen and (max-width: 767px) {
+        display: none;
+      }
+    }
+  }
+
+  &__logo {
+    transition: all 0.3s ease;
+    will-change: transform;
+    pointer-events: auto;
+
+    &:hover {
+      transform: scale(1.1) !important;
+      mix-blend-mode: difference;
+      filter: brightness(1) drop-shadow(0 0 2px rgba(255, 255, 255, 0.5)) !important;
+    }
+
+    @media only screen and (max-width: $tablet-breakpoint) {
+      &:hover {
+        transform: none !important;
+        filter: none !important;
+      }
+    }
+  }
+
+  &__list span:nth-child(1) {
+    &::before {
+      display: none;
+    }
+  }
+
+  &__list span:nth-child(3) {
+    @media only screen and (max-width: $tablet-breakpoint) {
+      &::before {
+        display: none;
+      }
+    }
+  }
+
+  &__buttonPrev::after,
+  &__buttonNext::after {
+    display: none;
+  }
+
+  &__controls {
+    display: flex;
+    justify-content: space-between;
+    width: 116px;
+    position: absolute;
+    right: 64px;
+    bottom: 65px;
+    z-index: 1;
+
+    @media only screen and (max-width: $tablet-breakpoint) {
+      right: 24px;
+      bottom: 52px;
+    }
+
+    @media only screen and (max-width: $mobile-breakpoint) {
+      right: 12px;
+      bottom: 24px;
+    }
+  }
+
+  &__buttonPrev {
+    position: relative;
+  }
+
+  &__buttonNext {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  &__buttonNextProgress {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+
+    &::before {
+      content: url("#{$folder-icons}/arrow-btn.svg");
+      position: absolute;
+      transform: rotate(180deg);
+    }
+  }
+
+  &__buttonNextProgress svg {
+    border-radius: 50%;
+    fill: $background-white;
+  }
+}

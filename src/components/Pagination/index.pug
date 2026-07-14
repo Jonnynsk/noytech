@@ -1,0 +1,10 @@
+mixin pagination({pages=[]})
+    .pagination.js-pagination
+        a(class="pagination__arrowLeft")
+            include ../../../public/icons/arrow-btn.svg
+        // АКТИВНЫЙ КЛАСС pagination__page_active
+        .pagination__pagesWrapper
+            each val in pages
+                a(class="pagination__page js-pagination__page", href="/") #{val}
+        a(class="pagination__arrowRight")
+            include ../../../public/icons/arrow-btn.svg

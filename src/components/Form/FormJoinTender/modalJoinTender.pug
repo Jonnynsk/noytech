@@ -1,0 +1,6 @@
+include ../FormJoinTender/index.pug
+include ../../ModalForm/index.pug
+
+mixin modalJoinTender({className="", formId="", formDataType="", dataUrlFrom="", dataUrlDescr=""})
+	+modalForm({title: "Пригласить к участию в тендере", className: "modalJoinTender js-modalJoinTender", classNameClose:"js-modalJoinTender__closeButton"})
+		+formJoinTender({dataUrlFrom, dataUrlDescr, formId, formDataType, captchaId: "modalJoinTenderCaptcha"})

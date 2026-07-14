@@ -1,0 +1,25 @@
+
+include ../Tag/index.pug
+include ../NavigateButton/NavigateButtonAnimate/index.pug
+
+mixin reviewCard({className="", name="", jobTitle="", text="",  tags = [], src=""}={})
+    a(class={
+        reviewCard: true,
+        ["js-reviewCard"]: true,
+        [className]: Boolean(className)
+        }
+        href="/")
+        div.reviewCard__header
+            div.reviewCard__user
+                img(loading="lazy" class="reviewCard__avatar", src=src)
+
+                p.reviewCard__nameWrapper
+                    span.reviewCard__name #{name}
+                    span.reviewCard__jobTitle #{jobTitle}
+            +navigateButtonAnimate({className: "reviewCard__button"})
+
+        if tags
+        div.reviewCard__tags
+            each val in tags
+                +tag(val.title, val.theme)
+        p.reviewCard__text.js-reviewCard__text #{text}

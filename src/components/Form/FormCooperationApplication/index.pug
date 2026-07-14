@@ -1,0 +1,33 @@
+include ../../Input/index.pug
+include ../../AddFileButton/index.pug
+include ../../Checkbox/index.pug
+include ../../Button/index.pug
+include ../../File/index.pug
+include ../../Select/index.pug
+include ../../Loader/index.pug
+
+
+- let selectOptions = [{value: 1, label: "Направление 1"}, {value: 2, label: "Направление 2"}, {value: 3, label: "Направление 3"}, {value: 4, label: "Направление 4"}]
+
+// formDataCode - для служебного использования, переключение видимости формы в зависимости от таба и тд
+mixin formCooperationApplication({theme="light", className="", formDataType="", dataUrlFrom="", dataUrlDescr="", formId="", dataCode="", dataTitle="", captchaId="formCooperationApplicationCaptcha"}={})
+	div(class={formCooperationApplication: true, [className]:Boolean(className)}, data-code=dataCode, data-title=dataTitle)
+		form(class="formCooperationApplication__form", data-url-from=dataUrlFrom, data-url-descr=dataUrlDescr, data-type=formDataType, id=formId, action="/", enctype='multipart/form-data')
+			.formCooperationApplication__inputs
+				.formCooperationApplication__inputsLine
+					+input({placeholder: "Имя*", name: "name", maxLength: 100, idErrorText: "js-formCooperationApplication__inputNameError"})
+					+input({placeholder: "Название компании*", maxLength: 100, name: "companyName",  idErrorText: "js-formCooperationApplication__inputCompanyError"})
+				.formCooperationApplication__inputsLine
+					+input({placeholder: "Номер телефона*",name: "phone",maxLength: 100, id:"js-formCooperationApplication__inputPhone",   idErrorText: "js-formCooperationApplication__inputPhoneError"})
+					+input({placeholder: "E-mail*",name: "email",maxLength: 100,   idErrorText: "js-formCooperationApplication__inputEmailError"})
+				//- @TODO: селект временно скрыт. удалить, если не понадобится
+				//- .formCooperationApplication__inputsLine.formCooperationApplication__inputsLine_full
+				//- 	+select({val: {options: selectOptions, placeholder: "Выберите услугу"}, name: "service", className: "js-formCooperationApplication__selectService", idErrorText: "js-formCooperationApplication__inputServiceError"})
+				.formCooperationApplication__inputsLine.formCooperationApplication__inputsLine_full.formCooperationApplication__inputsLineComment
+					+input({placeholder: "Комментарий",name: "comment", maxLength: 1000,  idErrorText: "js-formCooperationApplication__inputCommentError", classNativeInputWrap: "formCooperationApplication__inputWrap", textArea: true})
+			+addFileButton({title: "Прикрепить файл",name: "files", id:"js-formCooperationApplication__inputFile",  errorId:"js-formCooperationApplication__inputFileError", multiple: true})
+			.formCooperationApplication__fileWrapper.js-formCooperationApplication__fileWrapper
+			+checkbox({text: "Даю согласие на обработку моих", theme, textLink: "персональных данных", className:"formCooperationApplication__checkbox", name: "consent", inputId: "js-formCooperationApplication__checkbox", errorId: "js-formCooperationApplication__checkboxError"})
+			div(id=captchaId)
+			+button({buttonType: "primary", title: "Отправить",nativeType: "submit",  className: "js-formCooperationApplication__button formCooperationApplication__button"})
+			+loader("js-formCooperationApplication__loader formCooperationApplication__loader")

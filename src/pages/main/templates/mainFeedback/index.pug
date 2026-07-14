@@ -1,0 +1,8 @@
+include ../../../../components/Form/FormFeedback/index.pug
+
+mixin mainFeedback()
+    section.mainFeedback
+        div.mainFeedback__form
+            h2.mainFeedback__title Связаться с нами
+            +formFeedback({dataUrlFrom: "", dataUrlDescr: "", formId: "#mainFeedback__formFeedback", formDataType:"formfeedback-main" })
+        img(loading="lazy" src="%VITE_ROOT_IMAGES%/dots2.png", alt='dots', class="mainFeedback__dots")

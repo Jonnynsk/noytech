@@ -1,0 +1,85 @@
+.radioButtonsDots {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: fit-content;
+
+  @media (max-width: 455px) {
+    flex-direction: row;
+    gap: 24px;
+  }
+
+  @media (max-width: 390px) {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__button {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  &__button input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  &__button label {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+    user-select: none;
+    @include text-small($text-grey);
+    padding: 0;
+  }
+
+  &__button label::before {
+    content: "";
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1px solid $border-light-grey;
+    background: $background-white;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  &__button input[type="radio"]:checked+label {
+    @include text-small($text-main);
+  }
+
+  &__button input[type="radio"]:checked+label::before {
+    border-color: $background-blue;
+  }
+
+  &__button input[type="radio"]:checked+label::after {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: $background-blue;
+  }
+
+  &__button input[type="radio"][disabled]+label {
+    color: $text-light-grey;
+    cursor: not-allowed;
+  }
+
+  &__button input[type="radio"][disabled]+label::before {
+    border-color: $border-light-grey;
+    background: $background-white-grey;
+  }
+
+  &__button input[type="radio"]:focus-visible+label::before {
+    outline: 2px solid $background-blue;
+    outline-offset: 2px;
+  }
+}

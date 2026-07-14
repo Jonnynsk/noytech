@@ -1,0 +1,10 @@
+include ../../../../components/InfoBlock/index.pug
+include ../../../../components/Banner/index.pug
+
+mixin ourTeamBanner({title="", text=""})
+	// Наша команда START
+	section.ourTeamBanner
+		+banner({className: "ourTeamBanner__banner"})
+			+infoBlock({title, text, className: "ourTeamBanner__textBlock", classNameTitle: "ourTeamBanner__textBlockTitle", classNameText: "ourTeamBanner__textBlockText", isH1: true})
+
+	// Наша команда END

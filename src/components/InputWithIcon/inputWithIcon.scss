@@ -1,0 +1,84 @@
+@mixin iconState($color: $icon-black) {
+  .inputWithIcon__iconWrapper_path {
+    svg {
+      path {
+        fill: $color;
+      }
+    }
+  }
+
+  .inputWithIcon__iconWrapper_stroke {
+    svg {
+      path {
+        stroke: $color;
+      }
+    }
+  }
+
+  .inputWithIcon__iconWrapper_g {
+    svg {
+      g {
+        fill: $color;
+      }
+    }
+  }
+
+  .inputWithIcon__iconWrapper_circle {
+    svg {
+      circle {
+        fill: $color;
+      }
+    }
+  }
+}
+
+.inputWithIcon {
+  position: relative;
+  width: 100%;
+
+  &__iconWrapper {
+    position: absolute;
+    width: max-content;
+    right: 8px;
+    top: 8px;
+
+    @include tablet-size {
+      right: 24px;
+      top: 12px;
+    }
+  }
+
+  @include iconState($icon-grey);
+
+  @include withDesktopHover {
+    &:hover {
+      @include iconState($icon-dark-grey);
+    }
+  }
+
+  &_error {
+    @include iconState($icon-black);
+
+    @include withDesktopHover {
+      &:hover {
+        @include iconState($icon-black);
+      }
+    }
+  }
+
+  &:has(input:disabled) {
+    @include iconState($icon-light-grey);
+  }
+
+  &:has(input:not(input:placeholder-shown)) {
+    @include iconState($icon-black);
+  }
+
+  &__wrapper {
+    padding: 11px 15px;
+
+    @include tablet-size {
+      padding: 16px 23px;
+    }
+  }
+}

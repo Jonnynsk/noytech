@@ -1,0 +1,72 @@
+@import "../../../../styles/variables";
+
+.ourTeamJoin {
+  width: 100%;
+  display: flex;
+  background-color: $background-blue-bg;
+  background-image: url("#{$folder-images}/dots2.png");
+  background-repeat: no-repeat;
+  background-position: right bottom;
+  padding: 92px $paddings-desktop-horizontal;
+  flex-direction: column;
+  justify-content: space-between;
+
+  &__textBlock {
+    gap: 0;
+  }
+
+  &__textBlockTitle {
+    color: $text-main;
+    margin-bottom: 52px;
+
+    @include tablet-size {
+      margin-bottom: 40px;
+    }
+
+    @include mobile-size {
+      margin-bottom: 24px;
+    }
+  }
+
+  &__textBlockText {
+    color: $text-main;
+    margin-bottom: 64px;
+    max-width: 782px;
+  }
+
+  &__cards {
+    display: grid;
+    gap: 32px;
+    grid-template-columns: repeat(3, 1fr);
+    margin-bottom: 68px;
+
+    @include tablet-size {
+      grid-template-columns: repeat(auto-fill, minmax(313px, 1fr));
+      margin-bottom: 24px;
+    }
+
+    @include mobile-size {
+      grid-template-columns: repeat(1, 1fr);
+      gap: 16px;
+    }
+  }
+
+  @include tablet-size {
+    padding: 64px $paddings-laptop-horizontal;
+    background-image: none;
+    padding-bottom: 40px;
+  }
+
+  @include mobile-size {
+    padding: 40px $paddings-mobile-horizontal;
+  }
+
+  &__button {
+    width: 149px;
+    height: 48px;
+
+    @include tablet-size {
+      width: 100%;
+    }
+  }
+}

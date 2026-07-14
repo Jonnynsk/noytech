@@ -1,0 +1,27 @@
+include ../Checkbox/index.pug
+
+
+mixin buttonList({title="", checkboxes=[], className="", classNameIcon="", classNameList="", classNameListContent=""}={})
+    div(class={buttonListWrapper: true, ["js-buttonListWrapper"]: true, [className]: Boolean(className)})
+        button(class={
+            buttonList: true,
+            ["js-buttonList"]: true,
+            [className]: Boolean(className),
+        })
+
+            if block
+            div(class={buttonList__iconWrapper: true, [classNameIcon]: Boolean(classNameIcon)})
+                block
+            if title
+                span.js-buttonList__title #{title}
+
+        button.buttonList__cross.js-buttonList__cross
+            img(loading="lazy" class="buttonList__crossImg", alt="крестик", src="%VITE_ROOT_ICONS%/close-circle-white.svg")
+        div(class={
+            buttonList__list: true,
+            ["js-buttonList__list"]: true,
+            [classNameList]: Boolean(classNameList),
+                })
+                    div(class={buttonList__listContent: true, [classNameListContent]: Boolean(classNameListContent)})
+                        each val in checkboxes
+                            +checkbox({...val, classNameGap: "buttonList__checkbox", classNameText: "buttonList__checkboxText"})

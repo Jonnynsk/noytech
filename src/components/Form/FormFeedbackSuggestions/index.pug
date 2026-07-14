@@ -1,0 +1,27 @@
+include ../../Input/index.pug
+include ../../AddFileButton/index.pug
+include ../../Checkbox/index.pug
+include ../../Button/index.pug
+include ../../File/index.pug
+include ../../Select/index.pug
+include ../../Loader/index.pug
+
+// formDataCode - для служебного использования, переключение видимости формы в зависимости от таба и тд
+mixin formFeedbackSuggestions({theme="light", className="", dataUrlFrom="", dataUrlDescr="", formDataType="", formId="", dataCode="", dataTitle="", captchaId="formFeedbackSuggestionsCaptcha"}={})
+	div(class={formFeedbackSuggestions: true, [className]: Boolean(className)}, data-code=dataCode, data-title=dataTitle)
+		form(class="formFeedbackSuggestions__form", data-url-from=dataUrlFrom, data-url-descr=dataUrlDescr, data-type=formDataType, id=formId, action="/", enctype='multipart/form-data')
+			.formFeedbackSuggestions__inputs
+				.formFeedbackSuggestions__inputsLine
+					+input({placeholder: "Имя*", name: "name", maxLength: 100, idErrorText: "js-formFeedbackSuggestions__inputNameError"})
+					+input({placeholder: "Название компании*", maxLength: 100, name: "companyName", idErrorText: "js-formFeedbackSuggestions__inputCompanyError"})
+				.formFeedbackSuggestions__inputsLine
+					+input({placeholder: "Номер телефона*", name: "phone", maxLength: 100, id: "js-formFeedbackSuggestions__inputPhone", idErrorText: "js-formFeedbackSuggestions__inputPhoneError"})
+					+input({placeholder: "E-mail*", name: "email", maxLength: 100, idErrorText: "js-formFeedbackSuggestions__inputEmailError"})
+				.formFeedbackSuggestions__inputsLine.formFeedbackSuggestions__inputsLine_full.formFeedbackSuggestions__inputsLineComment
+					+input({placeholder: "Комментарий", name: "comment", maxLength: 1000, idErrorText: "js-formFeedbackSuggestions__inputCommentError", classNativeInputWrap: "formFeedbackSuggestions__inputWrap", textArea: true})
+			+addFileButton({title: "Прикрепить файл", name: "files", id: "js-formFeedbackSuggestions__inputFile", errorId: "js-formFeedbackSuggestions__inputFileError", multiple: true})
+			.formFeedbackSuggestions__fileWrapper.js-formFeedbackSuggestions__fileWrapper
+			+checkbox({text: "Даю согласие на обработку моих", theme, textLink: "персональных данных", className: "formFeedbackSuggestions__checkbox", name: "consent", inputId: "js-formFeedbackSuggestions__checkbox", errorId: "js-formFeedbackSuggestions__checkboxError"})
+			div(id=captchaId)
+			+button({buttonType: "primary", title: "Отправить", nativeType: "submit", className: "js-formFeedbackSuggestions__button formFeedbackSuggestions__button"})
+			+loader("js-formFeedbackSuggestions__loader formFeedbackSuggestions__loader")

@@ -1,0 +1,19 @@
+include ../Tag/index.pug
+
+mixin newsCard({image="", title="", text="", dateOrigin="", dateString="", tags=[], showText=true} = {})
+  article
+    a.newsCard
+      img(loading="lazy" src=image, alt=title, class='newsCard__img')
+      div.newsCard__content
+        .newsCard__textContent
+          time(datetime=dateOrigin, class='newsCard__time') #{dateString}
+          h3(class={
+            newsCard__title: true,
+            ["js-newsCard__title"]: true,
+            newsCard__title_bottomMargin: !showText,
+          }) #{title}
+          if showText
+            p(class='newsCard__text js-newsCard__text') #{text}
+        div.newsCard__tags
+          each tag in tags
+            +tag(tag.title, tag.background)

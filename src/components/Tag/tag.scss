@@ -1,0 +1,28 @@
+.tag {
+  @include h5;
+  display: block;
+  width: max-content;
+  height: max-content;
+  border-radius: 4px;
+  box-sizing: border-box;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+
+  &_white {
+    color: $text-blue;
+    border: 1px solid $border-blue;
+    padding: 3px 8px;
+  }
+
+  &_blue {
+    color: $text-blue;
+    background-color: $background-blue-bg;
+    padding: 8px;
+    border-radius: 8px;
+  }
+
+  &_grey {
+    @include h4($text-grey);
+  }
+}

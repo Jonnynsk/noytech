@@ -1,0 +1,6 @@
+include ../../../../components/Form/FormFeedback/index.pug
+
+mixin serviceDetailForm({dataUrlFrom="", dataUrlDescr="", title="", formId=""})
+	.serviceDetailForm
+		+infoBlock({title, text, className: "serviceDetailForm__textBlock", classNameTitle: "serviceDetailForm__textBlockTitle", classNameText: "serviceDetailForm__textBlockText", isH2: true})
+		+formFeedback({dataUrlFrom, dataUrlDescr, theme: "light", formId, formDataType:"formfeedback-serviceDetail"})

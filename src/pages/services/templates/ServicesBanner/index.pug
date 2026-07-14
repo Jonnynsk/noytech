@@ -1,0 +1,11 @@
+include ../../../../components/InfoBlock/index.pug
+
+mixin servicesBanner({title="", text=""})
+    // # Первый блок START
+    section.servicesBanner
+        img(loading="lazy" src="%VITE_ROOT_IMAGES%/services-banner.jpg", class="servicesBanner__background")
+        img(loading="lazy" src="%VITE_ROOT_IMAGES%/services-banner-laptop.jpg", class="servicesBanner__backgroundLaptop")
+        img(loading="lazy" src="%VITE_ROOT_IMAGES%/services-banner-mobile.jpg", class="servicesBanner__backgroundMobile")
+        +infoBlock({title, text, className: "servicesBanner__textBlock", classNameTitle: "servicesBanner__textBlockTitle",classNameText: "servicesBanner__textBlockText", isH1: true})
+
+    // # Первый блок END

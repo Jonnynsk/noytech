@@ -1,0 +1,105 @@
+$local-breakpoint: 700px;
+
+.mainStatistics {
+  position: relative;
+  padding-top: 182px;
+  overflow: hidden;
+
+  @media only screen and (max-width: $tablet-breakpoint) {
+    padding-top: 64px;
+  }
+
+  @media only screen and (max-width: $mobile-breakpoint) {
+    padding-top: 40px;
+  } 
+
+  &__infoBlock {
+    display: flex;
+    align-items: center;
+    padding-inline: $paddings-desktop-horizontal;
+
+    @media only screen and (max-width: $tablet-breakpoint) {
+      padding-inline: $paddings-laptop-horizontal;
+    }
+
+    @media only screen and (max-width: $mobile-breakpoint) {
+      padding-inline: $paddings-mobile-horizontal;
+    }
+  }
+
+  &__title {
+    max-width: 645px;
+
+    @media only screen and (max-width: $tablet-breakpoint) {
+      max-width: 400px;
+    }
+
+    @media (max-width: $local-breakpoint) {
+      max-width: none;
+    }
+  }
+
+  &__text {
+    max-width: 583px;
+
+    @media only screen and (max-width: $tablet-breakpoint) {
+      max-width: 348px;
+    }
+
+    @media (max-width: $local-breakpoint) {
+      max-width: none;
+    }
+  }
+
+  &__image {
+    position: absolute;
+    right: 10px;
+    top: -115px;
+
+    @media only screen and (max-width: $tablet-breakpoint) {
+      right: 0px;
+      top: -61px;
+      width: 355px;
+      height: 439px;
+    }
+
+    @media (max-width: $local-breakpoint) {
+      display: none;
+    }
+  }
+
+  &__dots {
+    position: absolute;
+    right: 43px;
+    top: 116px;
+    z-index: -1;
+
+    @media only screen and (max-width: $tablet-breakpoint) {
+      right: -70px;
+      top: 99px;
+      width: 406px;
+      height: 276px;
+    }
+
+    @media only screen and (max-width: $mobile-breakpoint) {
+      right: -72px;
+      top: 186px;
+      width: 298px;
+      height: 202px;
+    }
+  }
+
+  &__statsBlock {
+    margin-top: 80px;
+    padding-inline: $paddings-laptop-horizontal;
+
+    @media only screen and (max-width: $tablet-breakpoint) {
+      margin-top: 39px;
+    }
+
+    @media only screen and (max-width: $mobile-breakpoint) {
+      padding-inline: $paddings-mobile-horizontal;
+      margin-top: 23px;
+    }
+  }
+}

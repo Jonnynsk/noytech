@@ -1,0 +1,5 @@
+mixin modal({classModalContent="", classModal=""}={})
+	div(class={modal: true, [classModal]: Boolean(classModal)})
+		div.modal__background.js-modal__background
+		div(class=`modal__content ${classModalContent}`)
+			block

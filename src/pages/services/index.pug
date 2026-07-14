@@ -1,0 +1,44 @@
+include ./templates/ServicesBanner/index.pug
+include ./templates/ServicesStatistics/index.pug
+include ./templates/ServicesListBlock/index.pug
+include ./templates/ServicesFeedback/index.pug
+include ./templates/ServicesTender/index.pug
+include ../../components/Form/FormJoinTender/modalJoinTender.pug
+include ../../components/Layout/index.pug
+include ../../components/Popup/index.pug
+include ../../components/Form/FormCooperationApplication/modalCooperationApplication.pug
+
+- const _statistics = [{title: "30 лет", text: "Мы обеспечиваем беспрерывное движение грузов  по всему миру"}, {title: "1 700+", text: "Вдохновленных своим делом людей работают в штате компании"}]
+- const _statistics2 = [{title: "6 стран", text: "Компания имеет представительства в Беларуси, Казахстане, Азербайджане и других стран"}, {title: "150 000 м²", text: "У компании имеется обширная площадь складов для хранения значительных объемов товаров и грузов"}]
+- const _tabs = [{title: "Автоперевозки", dataId: "autoP"}, {title: "4PL", dataId: "4pl"}, {title: "Индустриальные решения", dataId: "industr"},{title: "Авиаперевозки", dataId: "avia"}, {title: "Складская логистика", dataId: "sklad"}, {title: "Таможенное оформление", dataId: "tamozhnya"}, ]
+- const _tabs2 = [{title: "Морские перевозки", dataId: "morskie"}, {title: "Проектная логистика", dataId: "logistic"}, {title: "Технический импорт", dataId: "techImport"}, {title: "Страхование грузов", dataId: "straxovka"}, {title: "3 PL", dataId: "3pl"}, {title: "Консалтинг", dataId: "konsalting"}, {title: "Отраслевое решение", dataId: "otrasl"}, {title: "По направлению", dataId: "napr"}, {title: "По типу груза", dataId: "typeGr"}]
+
+- const _service = {dataId: "autoP", title: "Автоперевозки", srcIcon:"/icons/hover-icons/auto.svg", srcIconHover:"/icons/hover-icons/auto-hover.svg", list: ["FTL/LTL экспорт/импорт","FTL / LTL перевозки внутри страны","Внутригородские перевозки","Логистика выставок и мероприятий","Мультимодальные перевозки"]}
+- const _service2 = {dataId: "morskie", buttonTitle: "Оставить заявку",buttonClassName: "js-buttonForModalCooperation", title: "Морские перевозки", srcIcon:"/icons/hover-icons/boat.svg", srcIconHover:"/icons/hover-icons/boat-hover.svg", list: ["FCL/LCL", "Мультимодальная доставка грузов (дверь-дверь)", "Морские и железнодорожные перевозки", "Бронирование контейнеров", "Страхование грузов"]}
+- const _service3 = {dataId: "avia",buttonTitle: "Оставить заявку",buttonClassName: "js-buttonForModalCooperation",title: "Авиаперевозки", srcIcon:"/icons/hover-icons/avia.svg", srcIconHover:"/icons/hover-icons/avia-hover.svg", list: ["Доставка генеральных грузов (стандартные авиаперевозки)", "Чартерные перевозки", "Комбинированные перевозки Sea-Air"]}
+- const _service4 = {dataId: "sklad", title: "Складская логистика", srcIcon:"/icons/hover-icons/stock.svg", srcIconHover:"/icons/hover-icons/stock-hover.svg", list: ["Упаковка грузов","Хранение товаров","Паллетное хранение","Временное хранение", "Подготовка к отгрузке"]}
+- const _service5 = {dataId: "tamozhnya", title: "Таможенное оформление", srcIcon:"/icons/hover-icons/customs.svg", srcIconHover:"/icons/hover-icons/customs-hover.svg", list: ["Товарная номенклатура","Таможенный представитель","Электронное декларирование","Таможенное оформление экспорта", "Таможенное оформление испорта"]}
+- const _service6 = {dataId: "4pl", title: "4 PL", srcIcon:"/icons/hover-icons/lighthouse.svg", srcIconHover:"/icons/hover-icons/lighthouse-hover.svg", list: ["Управление цепью поставок","Контрактное управление","Технологические решения","Оптимизация и улучшение процессов", "Управление рисками и безопасностью"]}
+- const _service7 = {dataId: "logistic", title: "Проектная логистика", srcIcon:"/icons/hover-icons/logistic2.svg", srcIconHover:"/icons/hover-icons/logistic2-hover.svg", list: ["Автомобилестроение","Фармацевтика","Алкоголь","Энергетика", "High Tech"]}
+- const _service8 = {dataId: "techImport", title: "Технический импорт", srcIcon:"/icons/hover-icons/hands.svg", srcIconHover:"/icons/hover-icons/hands-hover.svg", list: ["Внутрироссийские перевозки","Международные перевозки","Импортные перевозки","Экспортные перевозки", "Транзитные перевозки"]}
+- const _service9 = {dataId: "straxovka", title: "Страхование грузов", srcIcon:"/icons/hover-icons/security2.svg", srcIconHover:"/icons/hover-icons/security2-hover.svg", list: ["Генеральные грузы","Опасные грузы","Сборные грузы","Негабаритные грузы", "Автомобили и спец. техника"]}
+- const _service10 = {dataId: "industr", title: "Индустриальные решения", srcIcon:"/icons/hover-icons/industrial.svg", srcIconHover:"/icons/hover-icons/industrial-hover.svg", list: ["Автомобилестроение","Фармацевтика","Алкоголь","Энергетика", "High Tech"]}
+- const _service11 = {dataId: "3pl", title: "3PL", srcIcon:"/icons/hover-icons/road.svg", srcIconHover:"/icons/hover-icons/road-hover.svg", list: ["Внутрироссийские перевозки","Международные перевозки","Импортные перевозки","Экспортные перевозки", "Транзитные перевозки"]}
+- const _service12 = {dataId: "konsalting", title: "Консалтинг", srcIcon:"/icons/hover-icons/consulting.svg", srcIconHover:"/icons/hover-icons/consulting-hover.svg", list: ["Генеральные грузы","Опасные грузы","Сборные грузы","Негабаритные грузы", "Автомобили и спец. техника"]}
+- const _service13 = {dataId: "otrasl", title: "Отраслевое решение", srcIcon:"/icons/hover-icons/industry.svg", srcIconHover:"/icons/hover-icons/industry-hover.svg", list: ["Автомобилестроение","Фармацевтика","Алкоголь","Энергетика", "High Tech"]}
+- const _service14 = {dataId: "napr",title: "По направлению", srcIcon:"/icons/hover-icons/road.svg", srcIconHover:"/icons/hover-icons/road-hover.svg", list: ["Внутрироссийские перевозки","Международные перевозки","Импортные перевозки","Экспортные перевозки", "Транзитные перевозки"]}
+- const _service15 = {dataId: "typeGr",title: "По типу груза", srcIcon:"/icons/hover-icons/cargo.svg", srcIconHover:"/icons/hover-icons/cargo-hover.svg", list: ["Генеральные грузы","Опасные грузы","Сборные грузы","Негабаритные грузы", "Автомобили и спец. техника"]}
+- const _serviceCards = [_service,_service2,_service3,_service4,_service5,_service6,_service7,_service8,_service9,_service10,_service11,_service12,_service13,_service14,_service15 ]
+
+
++layout()
+    .services
+        +servicesBanner({title:"Наши услуги", text: `Мы слышим своего клиента, вникаем в его задачи и особенности ведения бизнеса в современных условиях`})
+        +servicesStatistics({title: "Мы обладаем нужными ресурсами",statistics: _statistics.concat(_statistics2)})
+        +servicesListBlock({title: "Услуги", tabs: _tabs.concat(_tabs2), currentTabId: 1, serviceCards: _serviceCards})
+        +servicesFeedback({title: "Связаться с нами"})
+        +servicesTender({title: "Участвуем в тендерах", text: "Компания Noytech готова принять участие в предстоящих тендерах. Наши компетенции и навыки в области логистики позволят нам успешно выполнить и предоставить необходимые услуги или товары, соответствующие вашим требованиям и ожиданиям", buttonValues: {buttonType:"primary", title:"Пригласить к участию в тендере"} })
+        +modalJoinTender({dataUrlFrom: "", dataUrlDescr: "", formDataType: "form-join-tender-services",formId: "#services__joinTenderModal", className: "services__joinTenderPopup js-services__joinTenderPopup"})
+        +modalCooperationApplication({dataUrlFrom: "", dataUrlDescr: "", formDataType: "header-form-services",formId: "#applicationForCooperationForm",className: "services__cooperationApplicationPopup js-services__cooperationApplicationPopup"})
+        +popup({title: "Ваш запрос успешно отправлен", className: "js-resultPopupConfirm"})
+        +popup({title: "Ошибка при отправке", type: "error", className: "js-resultPopupError"})

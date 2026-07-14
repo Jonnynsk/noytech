@@ -1,0 +1,25 @@
+mixin input( {placeholder="", type="text", error ="", name="", maxLength=undefined, id="", idErrorText="", className="", classNativeInputWrap="", textArea=false, errorIsRelative=false, disabled=false}={})
+    div(class={input: true,
+        input_error: Boolean(error),
+        [className]: Boolean(className),
+        })
+        if textArea
+            textarea(type=type
+                name=name
+                placeholder=placeholder
+                maxlength=maxLength
+                class=`input__nativeInput ${classNativeInputWrap}`
+                id=id
+                disabled=disabled)
+        else
+            input(type=type
+                name=name
+                placeholder=placeholder
+                maxlength=maxLength
+                class=`input__nativeInput ${classNativeInputWrap}`
+                id=id
+                disabled=disabled)
+        if type !== 'hidden'
+            span(class="input__label") #{placeholder}
+
+        span(class={input__errorText: true, input__errorText_relative: errorIsRelative}, id=idErrorText) #{error}

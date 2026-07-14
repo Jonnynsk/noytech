@@ -1,0 +1,36 @@
+@import "../../../../styles/variables";
+@import "../../../../styles/mixins";
+
+.ourTeamBanner {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  &__banner {
+    min-height: 464px;
+
+    @include tablet-size {
+      min-height: 440px;
+    }
+
+    @include mobile-size {
+      min-height: 400px;
+    }
+  }
+
+  &__textBlock {
+    max-width: 578px;
+  }
+
+  &__textBlockTitle,
+  &__textBlockText {
+    color: $text-white;
+  }
+
+  &__cards {
+    display: flex;
+    gap: 32px;
+  }
+}

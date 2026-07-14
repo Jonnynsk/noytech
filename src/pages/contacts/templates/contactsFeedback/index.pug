@@ -1,0 +1,21 @@
+include ../../../../components/Tabs/tabs.pug
+include ../../../../components/Form/FormVacancyNotFound/index.pug
+include ../../../../components/Form/FormInternship/index.pug
+include ../../../../components/Form/FormFeedbackSuggestions/index.pug
+
+- const feedbackTabs = {currentTabId: "tabFormCooperation",className: "contactsFeedback__tabsWrapper", classNameTab: "js-contactsFeedback__tab", tabs: [{dataId: "tabFormCooperation", title: "Заказать перевозку"}, {dataId: "tabFormVacancy", title: "Трудоустройство"}, {dataId: "tabFormInternship", title: "Стажировка"}, {dataId: "tabFormFeedbackSuggestions", title: "Отзыв / пожелания"}]}
+
+mixin contactsFeedback({dataUrlFrom="", dataUrlDescr="", formCooperationId="", formVacancyId="", formInternshipId="", formFeedbackSuggestionsId=""}={})
+    // # Остались вопросы? START
+    section.contactsFeedback
+        h2.contactsFeedback__title.js-contactsFeedback__title Остались вопросы?
+        p.contactsFeedback__text Выберите тему обращения, заполните все обязательные поля, и мы свяжемся с вами
+        +tabs(feedbackTabs)
+        // @interactive Форма обратной связи
+        +formCooperationApplication({dataUrlFrom, dataUrlDescr, formId: formCooperationId, dataCode: "tabFormCooperation", dataTitle: "Остались вопросы?", dataUrlForm: "", dataUrlDescr: "", formDataType:"formfeedback-contacts", className: "js-contactsFeedback__form contactsFeedback__formCooperationApplicaion", buttonTitle: "Отправить"})
+        +formVacancyNotFound({dataUrlFrom, dataUrlDescr, formId: formVacancyId, dataCode: "tabFormVacancy", withSubtitle: false, dataTitle: "Анкета на вакансию",  className: "js-contactsFeedback__form contactsFeedback__formVacancy",})
+        +formInternship({dataUrlFrom, dataUrlDescr, formId: formInternshipId, dataCode: "tabFormInternship", dataTitle: "Анкета на стажировку",  className: "js-contactsFeedback__form contactsFeedback__formInternship"})
+        +formFeedbackSuggestions({dataUrlFrom, dataUrlDescr, formId: formFeedbackSuggestionsId, dataCode: "tabFormFeedbackSuggestions", dataTitle: "Остались вопросы?", className: "js-contactsFeedback__form contactsFeedback__formFeedbackSuggestions", buttonTitle: "Отправить"})
+        img(src="images/lines-right.png", class="contactsFeedback__lines", loading="lazy")
+
+    // # Остались вопросы? END

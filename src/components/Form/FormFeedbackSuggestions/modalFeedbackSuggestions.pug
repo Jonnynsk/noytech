@@ -1,0 +1,6 @@
+include ../FormFeedbackSuggestions/index.pug
+include ../../ModalForm/index.pug
+
+mixin modalFeedbackSuggestions({className="", dataUrlFrom="", dataUrlDescr="", formId="", formDataType=""})
+	+modalForm({title: "Заявка на сотрудничество", className: "modalFeedbackSuggestions js-modalFeedbackSuggestions", classNameClose: "js-modalFeedbackSuggestions__closeButton"})
+		+formFeedbackSuggestions({dataUrlFrom, dataUrlDescr, formId, formDataType, captchaId: "modalFeedbackSuggestionsCaptcha"})

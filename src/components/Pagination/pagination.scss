@@ -1,0 +1,38 @@
+.pagination {
+  display: flex;
+  align-items: center;
+
+  &__arrowLeft,
+  &__arrowRight {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  &__arrowRight {
+    transform: rotate(180deg);
+  }
+
+  &__pagesWrapper {
+    display: flex;
+    gap: 4px;
+  }
+
+  &__page {
+    @include h5($text-dark-grey);
+    display: flex;
+    justify-content: center;
+    min-width: 24px;
+    height: 24px;
+    padding: 4px 8px;
+
+    &_active {
+      padding: 4px 6px;
+      background-color: $background-blue;
+      color: $text-white;
+      border-radius: 4px;
+    }
+  }
+}

@@ -1,0 +1,241 @@
+.button {
+  padding: 12px 32px;
+  border-radius: 8px;
+  width: fit-content;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  &_primary {
+    background: $background-blue;
+
+    @media only screen and (max-width: $mobile-breakpoint) {
+      display: flex;
+      justify-content: center;
+    }
+
+    &:disabled {
+      background: $background-grey;
+      border: none;
+
+      .button__text {
+        @include h4($text-white);
+      }
+    }
+
+    .button__text {
+      @include h4($text-white);
+
+      @media only screen and (max-width: $mobile-breakpoint) {
+        @include h5($text-white);
+        line-height: 24px;
+      }
+    }
+
+    @include withDesktopHover {
+      &:hover {
+        background: $gradient-middle;
+
+        &:disabled {
+          background: $background-grey;
+          border: none;
+
+          .button__text {
+            @include h4($text-white);
+          }
+        }
+      }
+    }
+
+    &:active {
+      background: $button-active;
+
+      &:disabled {
+        background: $background-grey;
+
+        .button__text {
+          @include h4($text-white);
+        }
+      }
+    }
+  }
+
+  &_primaryLoading {
+    background: $background-blue;
+
+    .button__text {
+      @include h4($text-blue);
+
+      &:active {
+        @include h4($text-blue);
+      }
+    }
+
+    &:disabled {
+      background: $background-blue;
+
+      &:active {
+        background: $background-blue;
+      }
+
+      @include withDesktopHover {
+        &:hover {
+          background: $background-blue;
+        }
+      }
+    }
+  }
+
+  &_secondary {
+    border: 1px solid $background-blue;
+    background:
+      linear-gradient($background-main, $background-main) padding-box,
+      linear-gradient(90deg, #019fde 0%, #0caec2 51.76%, #1cc39a 100%)
+        border-box;
+    transition: all 0.3s ease;
+    @include h4($text-blue);
+
+    &::before {
+      background: $gradient-middle;
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      position: relative;
+    }
+
+    @include withDesktopHover {
+      &:hover {
+        border: 1px solid #0000;
+
+        stop {
+          transition: 0.3s ease;
+        }
+
+        &:hover stop:first-child {
+          stop-color: $svg-first-color;
+        }
+
+        &:hover stop:last-child {
+          stop-color: $svg-second-color;
+        }
+
+        .button__text {
+          color: rgba(0, 0, 0, 0);
+        }
+      }
+    }
+
+    &:active {
+      @include buttonSecondaryActive;
+      .button__text {
+        @include h4($button-active);
+      }
+    }
+
+    &:disabled {
+      border: 1px solid $background-grey;
+
+      .button__text {
+        @include h4($text-grey);
+      }
+
+      stop:first-child {
+        stop-color: $background-grey;
+      }
+
+      stop:last-child {
+        stop-color: $background-grey;
+      }
+      @include withDesktopHover {
+        &:hover stop:first-child {
+          stop-color: $background-grey;
+        }
+
+        &:hover stop:last-child {
+          stop-color: $background-grey;
+        }
+      }
+    }
+  }
+
+  &_secondaryLoading {
+    border: 1px solid $background-blue;
+
+    .button__text {
+      @include h4($text-blue);
+
+      &:active {
+        @include h4($text-blue);
+      }
+    }
+
+    &:active {
+      border: 1px solid $background-blue;
+
+      .button__text {
+        @include h4($text-blue);
+      }
+    }
+
+    &:disabled {
+      border: 1px solid $background-blue;
+
+      .button__text {
+        @include h4($text-blue);
+      }
+      @include withDesktopHover {
+        &:hover {
+          border: 1px solid $background-blue;
+
+          .button__text {
+            @include h4($text-blue);
+          }
+        }
+      }
+    }
+    @include withDesktopHover {
+      &:hover {
+        border: 1px solid $background-blue;
+
+        .button__text {
+          @include h4($text-blue);
+        }
+      }
+    }
+  }
+
+  &__content {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    &_position {
+      flex-direction: row-reverse;
+    }
+  }
+
+  &__text {
+    @include h4($text-blue);
+    background: $gradient-middle;
+    background-clip: text;
+    -webkit-background-clip: text;
+    transition: 0.3s ease;
+  }
+
+  &__icon {
+    stop:first-child {
+      stop-color: $background-blue;
+    }
+
+    stop:last-child {
+      stop-color: $background-blue;
+    }
+
+    @include centered;
+  }
+
+  &__spinner {
+    @include spin;
+    @include centered;
+  }
+}

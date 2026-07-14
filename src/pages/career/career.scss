@@ -1,0 +1,54 @@
+@import "src/styles/variables.scss";
+@import "src/styles/mixins.scss";
+@import "src/styles/global.scss";
+
+@import "src/components/Loader/loader.scss";
+@import "src/components/Input/input.scss";
+@import "src/components/InfoBlock/infoBlock.scss";
+@import "src/components/InfoCard/infoCard.scss";
+@import "src/components/Breadcrumbs/breadcrumbs.scss";
+@import "src/components/Breadcrumb/breadcrumb.scss";
+@import "src/components/LinkCard/linkCard.scss";
+@import "src/components/NavigateButton/NavigateButtonAnimate/navigateButtonAnimate.scss";
+@import "src/components/Button/button.scss";
+@import "src/components/ExtraCard/extraCard.scss";
+@import "src/components/MenuSelect/menuSelect.scss";
+@import "src/components/Layout/Header/index.scss";
+@import "src/components/Layout/Footer/index.scss";
+@import "src/components/BreadcrumbsSection/breadcrumbsSection.scss";
+@import "src/components/MenuItem/menuItem.scss";
+@import "src/components/Layout/layout.scss";
+@import "src/components/Banner/banner.scss";
+@import "src/components/Tag/tag.scss";
+// стили для попапа Заявка на сотрудничество и Результирующих попапов --->
+// ! эти же стили могут использоваться и на остальной странице
+@import "src/components/Modal/modal.scss";
+@import "src/components/Popup/popup.scss";
+@import "src/components/Select/select.scss";
+@import "src/components/ModalForm/modalForm.scss";
+@import "src/components/Form/FormCooperationApplication/formCooperationApplication.scss";
+@import "src/components/File/file.scss";
+@import "src/components/DeleteButton/deleteButton.scss";
+@import "src/components/AddFileButton/addFileButton.scss";
+@import "src/components/Checkbox/checkbox.scss";
+// <------ Заявка на сотрудничество
+
+@import "./templates/careerBanner/careerBanner.scss";
+@import "./templates/careerInternship/careerInternship.scss";
+@import "./templates/careerVacancyList/careerVacancyList.scss";
+@import "./templates/careerTextBlock/careerTextBlock.scss";
+@import "./templates/careerVacancyForm/careerVacancyForm.scss";
+@import "src/components/Form/FormVacancyNotFound/formVacancyNotFound.scss";
+@import "src/components/Form/FormInternship/formInternship.scss";
+
+.career {
+  @include container;
+  overflow: hidden;
+
+  &__breadcrumbs {
+    padding: 16px 0 0 64px;
+
+    @include tablet-breadcrumbs;
+    @include mobile-breadcrumbs;
+  }
+}

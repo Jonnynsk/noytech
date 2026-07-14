@@ -1,0 +1,28 @@
+include ../../components/Layout/index.pug
+include ../../components/BreadcrumbsSection/index.pug
+include ../../components/Form/FormCooperationApplication/modalCooperationApplication.pug
+include ../../components/Popup/index.pug
+
+include ./templates/newsDetailMain/index.pug
+include ./templates/newsDetailMaterials/index.pug
+include ./templates/newsDetailsSubscribe/index.pug
+
+//- data
+- const breadcrumbs = [{title: "Главная страница", last: false}, {title: "Новости", last: false}, {title: "Страница новости", last: true}]
+- const news = {title: "Железнодорожное дорога хочет стать заменой автовозам", date: "6 ноября 2023", image: "images/mock/newsDetail.png", author: {name: "NOYTECH", subtitle: "Логистика возможностей", icon: "images/mock/newsIcon.svg"}, text: "NOYTECH организует перевозку любого вида груза в Африку и из Африки. Торговые отношения между Россией и странами африканского континента отличаются стабильностью и экономической выгодой. Они подкреплены контрактами между крупнейшими поставщиками, делая это направление привлекательным для бизнеса. Из стран Африки импортируются: продукты питания (овощи, фрукты, морепродукты и пр.), текстильные изделия и кожа, одежда, косметика и парфюмерия. В африканские страны экспортируют: оборудование, металлы, зерно, химическую продукцию.", tags: [{title: "#новостикомпании", background: "grey"}, {title: "#автоперевозки", background: "grey"}, {title: "#fashion", background: "grey"}]}
+- const usefulNewsList = [{image: "images/mock/news/4.jpg", title: "Грузоперевозчики заявили, что заменили Финляндию на другиее", text: "Автомобильные грузоперевозки после закрытия четырёх КПП на границе Финляндии с Россией фактически остановились, но грузоперевозчик был", dateOrigin: "29 октября 2023", dateString: "29 октября 2023", tags: [{title: "Экспертное мнение", background: "white"}]}, {image: "images/mock/news/5.jpg", title: "NOYTECH запустила морской контейнерный сервис из Владивостока", text: "Сервис предусматривает сквозную перевозку грузов из “Владивостокского морского торгового порта” (ВМТП, входит в FESCO) в Башки", dateOrigin: "18 октября 2023", dateString: "18 октября 2023", tags: [{title: "Новости компании", background: "white"}]}, {image: "images/mock/news/6.jpg", title: "В России перевозки грузов по рекам за 10 месяцев снизились на 5%", text: "В России перевозки грузов речным транспортом в январе-октябре 2023 года сократились примерно на 5% в годовом измерении, сообщил что", dateOrigin: "4 октября 2023", dateString: "4 октября 2023", tags: [{title: "Экспертное мнение", background: "white"}]}]
+
+//- buttons
+- const buttonOrder = {buttonType: "primary", title: "Заказать услугу", className: "newsDetailMain__orderButton js-newsDetailMain__orderButton",}
+- const buttonShare = {buttonType: 'secondary', title: 'Поделиться', icon: true, className: "js-newsDetailMain__shareButton newsDetailMain__shareButton", classNameGap: "newsDetailMain__shareButtonGap"}
+- const buttonShowMore = {buttonType: "primary", title: "Показать еще", className: "newsDetailMaterials__showMoreButton"}
+
++layout()
+    .newsDetail
+        +breadcrumbsSection({breadcrumbList: breadcrumbs})
+        +newsDetailMain({breadcrumbs, news, buttonOrder, buttonShare})
+        +newsDetailMaterials({usefulNewsList, buttonShowMore})
+        +newsDetailsSubscribe({buttonSubscribe, dataUrlFrom: "", dataUrlDescr: "", formId: "#newsDetail__formNewsLetter", formDataType: "form_newsletter_from_news_detail"})
+        +modalCooperationApplication({dataUrlFrom: "", dataUrlDescr: "", formDataType: "header-form-newDetail",formId: "#applicationForCooperationForm",className: "newsDetail__cooperationApplicationPopup js-newsDetail__cooperationApplicationPopup"})
+        +popup({title: "Ваш запрос успешно отправлен", className: "newsDetail__popupConfirm js-resultPopupConfirm"})
+        +popup({title: "Ошибка при отправке", type: "error", className: "newsDetail__popupError js-resultPopupError"})

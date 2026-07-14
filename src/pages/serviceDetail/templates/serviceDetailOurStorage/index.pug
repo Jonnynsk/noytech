@@ -1,0 +1,10 @@
+include ../../../../components/InfoBlock/index.pug
+include ../../../../components/LinkCard/index.pug
+include ../../../../components/BannerContentDefault/index.pug
+
+mixin serviceDetailOurStorage({title="", photo=""})
+	section.serviceDetailOurStorage.withBannerContentDefault
+		//- +infoBlock({title, text: "", className: "serviceDetailOurStorage__textBlock", classNameTitle: "serviceDetailOurStorage__textBlockTitle", classNameText: "serviceDetailOurStorage__textBlockText", isH1: true})
+		//- .serviceDetailOurStorage__imgWrapper
+		//- 	img(src=photo, alt="фотография склада", class="serviceDetailOurStorage__img")
+		+bannerContentDefault()

@@ -1,0 +1,64 @@
+@import "src/styles/variables.scss";
+@import "src/styles/mixins.scss";
+@import "src/styles/global.scss";
+
+@import "../../../node_modules/swiper/swiper.scss";
+@import "../../../node_modules/swiper/modules/navigation.scss";
+
+@import "src/components/Loader/loader.scss";
+@import "src/components/Input/input.scss";
+@import "src/components/Form/FormFeedback/formFeedback.scss";
+@import "src/components/InfoBlock/infoBlock.scss";
+@import "src/components/ExtraCard/extraCard.scss";
+@import "src/components/Button/button.scss";
+@import "src/components/SliderButton/sliderButton.scss";
+@import "src/components/ServiceCard/serviceCard.scss";
+@import "src/components/NavigateButton/navigateButton.scss";
+@import "src/components/StatsBlock/statsBlock.scss";
+@import "src/components/Path/path.scss";
+@import "src/components/Tabs/tabs.scss";
+@import "src/components/NewsCard/newsCard.scss";
+@import "src/components/Tag/tag.scss";
+@import "src/components/Checkbox/checkbox.scss";
+@import "src/components/AddFileButton/addFileButton.scss";
+@import "src/components/ButtonList/buttonList.scss";
+@import "src/components/Menu/menu.scss";
+@import "src/components/InputWithIcon/inputWithIcon.scss";
+@import "src/components/Search/search.scss";
+@import "src/components/Select/select.scss";
+@import "src/components/Modal/modal.scss";
+@import "src/components/ModalForm/modalForm.scss";
+@import "src/components/Form/FormCooperationApplication/formCooperationApplication.scss";
+@import "src/components/NavigateButton/NavigateButtonAnimate/navigateButtonAnimate.scss";
+@import "src/components/File/file.scss";
+@import "src/components/DeleteButton/deleteButton.scss";
+@import "src/components/NewsEmpty/newsEmpty.scss";
+
+// layout --->
+@import "src/components/MenuSelect/menuSelect.scss";
+@import "src/components/Layout/Header/index.scss";
+@import "src/components/Layout/Footer/index.scss";
+@import "src/components/MenuItem/menuItem.scss";
+@import "src/components/Layout/layout.scss";
+@import "src/components/Popup/popup.scss";
+// <--- layout
+
+@import "./templates/mainServices/mainServices.scss";
+@import "./templates/mainStatistics/mainStatistics.scss";
+@import "./templates/mainLogistics/mainLogistics.scss";
+@import "./templates/mainManagement/mainManagement.scss";
+@import "./templates/mainPath/index.scss";
+@import "./templates/mainFeedback/mainFeedback.scss";
+@import "./templates/mainClients/mainClients.scss";
+@import "./templates/mainStart/mainStart.scss";
+@import "./templates/mainNews/mainNews.scss";
+@import "./templates/mainMap/mainMap.scss";
+@import "./templates/mainSlider/mainSlider.scss";
+
+.main {
+  @include container;
+
+  &__cooperationApplicationPopup {
+    display: none;
+  }
+}

@@ -1,0 +1,6 @@
+include ../FormVacancyFeedback/index.pug
+include ../../ModalForm/index.pug
+
+mixin modalVacancyFeedback({formId="", dataUrlFrom="", dataUrlDescr="", dataType=""})
+	+modalForm({title: "Отклик на вакансию", className: "modalVacancyFeedback js-modalVacancyFeedback", classNameClose:"js-modalVacancyFeedback__closeButton"})
+		+formVacancyFeedback({dataUrlFrom, dataUrlDescr, formId, dataType, captchaId: "modalVacancyFeedbackCaptcha"})

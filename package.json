@@ -1,0 +1,36 @@
+{
+  "name": "noytech-vanilla-app",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@types/node": "20.11.24",
+    "eslint": "8.57.0",
+    "eslint-config-prettier": "9.1.0",
+    "husky": "9.0.11",
+    "lint-staged": "15.2.2",
+    "prettier": "3.2.5",
+    "typescript": "^5.2.2",
+    "vite": "^5.1.4"
+  },
+  "dependencies": {
+    "@types/yandex-maps": "2.1.35",
+    "lottie-web": "^5.12.2",
+    "sass": "1.71.1",
+    "swiper": "11.0.7",
+    "validator-pyrobyte": "1.0.1",
+    "vite-plugin-pug-transformer": "1.0.5"
+  },
+  "husky": {
+    "hooks": {
+      "pre-commit": "lint-staged",
+      "pre-push": "npm run build"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+include ../../../../components/SliderButton/index.pug
+include ../../../../components/InfoBlock/index.pug
+
+mixin mainClients(clients=[])
+    section.mainClients
+        +infoBlock({title: "нам доверяют", text: "Доверие, профессионализм и долгосрочное партнёрство в логистике", className: "mainClients__infoBlock", classNameTitle: "mainClients__title", classNameText: "mainClients__text"})
+        .mainClients__slider
+            .mainClients__list.swiper-wrapper
+                each val in clients
+                    .mainClients__client.swiper-slide
+                        img.mainClients__logo(src=val.icon alt=val.alt)
+        .mainClients__controls.js-mainClients__controls
+            +sliderButton("left", "mainClients__buttonPrev js-mainClients__buttonPrev")
+            button(class="mainClients__buttonNext js-mainClients__buttonNext")
+                span.mainClients__buttonNextProgress.js-mainClients__buttonNextProgress
+                    svg(viewbox='0 0 48 48')
+                        circle(cx='24' cy='24' r='20')
+

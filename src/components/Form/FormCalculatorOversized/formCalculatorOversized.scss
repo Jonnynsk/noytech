@@ -1,0 +1,116 @@
+.formCalculatorOversized {
+  position: relative;
+  width: 100%;
+  max-width: 832px;
+  container-type: inline-size;
+
+  &__warning {
+    @include text-small;
+    background-color: $background-blue-bg;
+    border-radius: 8px;
+    padding: 16px;
+  }
+
+  &__form {
+    width: 100%;
+    margin-top: 40px;
+  }
+
+  &__typesOfCargoTitle {
+    @include h4($text-main);
+  }
+
+  &__typesOfCargoList {
+    display: grid;
+    align-items: center;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  &__inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    margin-block: 40px 24px;
+
+    @include tablet-size {
+      gap: 24px;
+    }
+
+    @include mobile-size {
+      gap: 20px;
+    }
+  }
+
+  &__inputsLine {
+    display: grid;
+    gap: 32px;
+    grid-template-columns: repeat(2, 1fr);
+
+    @include tablet-size {
+      grid-template-columns: repeat(1, 1fr);
+      gap: 24px;
+    }
+
+    @include mobile-size {
+      gap: 20px;
+    }
+
+    &_full {
+      grid-template-columns: repeat(1, 1fr);
+    }
+  }
+
+  &__checkbox {
+    margin: 16px 0 24px 0;
+
+    @container (max-width: 352px) {
+      margin: 24px 0 24px 0;
+    }
+  }
+
+  &__button {
+    width: 158px;
+
+    @include tablet-size {
+      display: flex;
+      justify-content: center;
+      min-width: 100%;
+    }
+  }
+
+  &__inputWrap {
+    height: 112px;
+    max-height: 112px;
+    resize: none;
+  }
+
+  &__fileWrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin: 24px 0;
+
+    &:empty {
+      margin: 0;
+    }
+  }
+
+  &__loader {
+    @include defaultLoader;
+  }
+
+  &__inputsLineComment {
+    height: 112px;
+    max-height: 112px;
+
+    .input {
+      max-height: inherit;
+    }
+  }
+}
+
+.modalCalculatorOversized {
+  display: none;
+}

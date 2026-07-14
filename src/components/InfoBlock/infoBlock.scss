@@ -1,0 +1,34 @@
+.infoBlock {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 23px;
+
+  @media only screen and (max-width: $tablet-breakpoint) {
+    gap: 24px;
+    padding-top: 80px;
+  }
+
+  @media only screen and (max-width: $mobile-breakpoint) {
+    gap: 16px;
+  }
+
+  &__title {
+    @include h1;
+    text-transform: uppercase;
+    text-wrap: balance;
+
+    @media only screen and (max-width: $tablet-breakpoint) {
+      @include subtitle($text-main);
+    }
+  }
+
+  &__text {
+    @include text-medium($text-dark-grey);
+    margin-top: 1px;
+
+    @media only screen and (max-width: $tablet-breakpoint) {
+      @include text-small($text-dark-grey);
+    }
+  }
+}

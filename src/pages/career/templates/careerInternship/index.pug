@@ -1,0 +1,19 @@
+include ../../../../components/ExtraCard/index.pug
+include ../../../../components/InfoBlock/index.pug
+
+mixin careerInternship({title="", text="", internshipList=[]})
+	section.careerInternship
+		.careerInternship__infoImgWrapper
+			+infoBlock({title, text, className: "careerInternship__textBlock", isH1: true})
+			img(src="%VITE_ROOT_IMAGES%/startNoytech.png" alt="квадрат" loading="lazy" class="careerInternship__square")
+			img(src="%VITE_ROOT_IMAGES%/startNoytechMobile.png" alt="квадрат" loading="lazy" class="careerInternship__squareMobile")
+			img(src="%VITE_ROOT_IMAGES%/dots.png" alt="фон" loading="lazy" class="careerInternship__dots")
+			img(src="%VITE_ROOT_IMAGES%/dots-adaptive.png" alt="фон" loading="lazy" class="careerInternship__dotsAdaptive")
+		// $list список вакансий
+		.careerInternship__cards
+			each val in internshipList
+				// $list-elem карточка вакансии START
+				+extraCard(val)
+				// $list-elem карточка вакансии END
+
+		+button({buttonType: "primary", title: "Анкета на стажировку", className: "careerInternship__button js-careerInternship__button"})

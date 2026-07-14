@@ -1,0 +1,138 @@
+.serviceCard {
+  $this: &;
+
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  width: 100%;
+  container-type: inline-size;
+  border-radius: 16px;
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    padding: 31px;
+    border-radius: inherit;
+    border: 1px solid $border;
+    background: $background-card-bg;
+    max-width: 416px;
+    min-height: 416px;
+    width: 100%;
+    position: relative;
+    height: 100%;
+
+    @container (max-width: 352px) {
+      padding: 23px;
+      min-height: 100%;
+    }
+  }
+
+  &__iconWrapper {
+    position: relative;
+    width: 142px;
+    height: 92px;
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  &__iconHover {
+    top: 0;
+    left: 0;
+    position: absolute;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.4s ease;
+    object-fit: none;
+  }
+
+  &__icon {
+    transition: 0.4s ease;
+    object-fit: none;
+  }
+
+  @include withDesktopHover {
+    &:hover {
+      box-shadow: $shadow;
+      #{$this}__content {
+        background: $background-white;
+      }
+
+      #{$this}__icon {
+        opacity: 0;
+        visibility: hidden;
+      }
+
+      #{$this}__iconHover {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      #{$this}__leftPart {
+        svg {
+          fill: $background-blue;
+        }
+      }
+
+      #{$this}__linkButton {
+        @include navigateButtonAnimateHover;
+      }
+    }
+  }
+
+  &__leftPart {
+    display: flex;
+    flex-direction: column;
+
+    svg {
+      fill: $background-light;
+    }
+  }
+
+  &__title {
+    @include h3;
+    margin-top: 32px;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 16px 0 0 10px;
+  }
+
+  &__listItem {
+    @include text-small($text-dark-grey);
+    transition: 0.3s ease;
+    cursor: pointer;
+
+    @include withDesktopHover {
+      &:hover {
+        color: $text-blue;
+      }
+    }
+
+    &::before {
+      content: "";
+      position: relative;
+      top: -2px;
+      display: inline-block;
+      width: 3px;
+      height: 3px;
+      background-color: $background-dark-grey;
+      margin-right: 10px;
+      transform: translate(0, -50%) rotate(45deg);
+    }
+  }
+
+  &__linkButton {
+    position: absolute;
+    top: 31px;
+    right: 31px;
+
+    @container (max-width: 352px) {
+      top: 24px;
+      right: 24px;
+    }
+  }
+}

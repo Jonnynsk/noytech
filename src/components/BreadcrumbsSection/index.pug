@@ -1,0 +1,5 @@
+include ../Breadcrumbs/index.pug
+
+mixin breadcrumbsSection({breadcrumbList=[], className="", classWrapperBreadcrumbs=""}={})
+    section(class={breadcrumbsSection: true, [className]: Boolean(className) })
+        +breadcrumbs(breadcrumbList, classWrapperBreadcrumbs)

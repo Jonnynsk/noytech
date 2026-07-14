@@ -1,0 +1,67 @@
+@import "./components/managerCard/managerCard.scss";
+
+.aboutManagement {
+  width: 100%;
+  padding-inline: $paddings-desktop-horizontal;
+  padding-block: 80px;
+  background-color: $background-main;
+
+  @media (max-width: $tablet-breakpoint) {
+    padding-inline: $paddings-laptop-horizontal;
+    padding-block: 64px;
+  }
+
+  @media (max-width: $mobile-breakpoint) {
+    padding-inline: $paddings-mobile-horizontal;
+    padding-block: 40px;
+  }
+
+  &__title {
+    @include h1;
+    text-transform: uppercase;
+    margin-bottom: 56px;
+
+    @media (max-width: $tablet-breakpoint) {
+      @include subtitle($text-main);
+      margin-bottom: 40px;
+    }
+
+    @media (max-width: $mobile-breakpoint) {
+      margin-bottom: 24px;
+    }
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+    margin-bottom: 40px;
+
+    @media (max-width: $tablet-breakpoint) {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px 24px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: $tablet-mobile-between-breakpoint) {
+      grid-template-columns: 1fr;
+      width: max-content;
+      margin: 0 auto 24px auto;
+      gap: 16px;
+    }
+
+    @media (max-width: $mobile-breakpoint) {
+      width: 100%;
+    }
+  }
+
+  &__button {
+    padding: 12px 24px;
+
+    @media (max-width: $tablet-breakpoint) {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+  }
+}

@@ -1,0 +1,12 @@
+include ../../../../components/InfoBlock/index.pug
+include ../../../../components/InfoCard/index.pug
+include ../../../../components/Banner/index.pug
+
+mixin careerBanner({title="", text="", upTitle="", infoCards=[], cardTitle=""})
+	section.careerBanner
+		+banner()
+			+infoBlock({upTitle, title, text, className: "careerBanner__textBlock", classNameTitle: "careerBanner__textBlockTitle", classNameText: "careerBanner__textBlockText", classNameUpTitle: "careerBanner__textBlockUpTitle", isH1: true})
+			.careerBanner__cards
+				.careerBanner__cardsContent
+					each val in infoCards
+						+infoCard(val)

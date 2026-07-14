@@ -1,0 +1,26 @@
+include ../../Input/index.pug
+include ../../AddFileButton/index.pug
+include ../../Checkbox/index.pug
+include ../../Button/index.pug
+include ../../File/index.pug
+include ../../Loader/index.pug
+
+mixin formVacancyFeedback({theme="light", dataUrlFrom="", dataUrlDescr="", className="", formId="", dataType="", captchaId="formVacancyFeedbackCaptcha"}={})
+	div(class={formVacancyFeedback: true, [className]:Boolean(className)})
+		form(class="formVacancyFeedback__form", data-url-from=dataUrlFrom, data-url-descr=dataUrlDescr, id=formId, data-type=dataType action="https://jsonplaceholder.typicode.com/posts", enctype='multipart/form-data')
+			.formVacancyFeedback__inputs
+				.formVacancyFeedback__inputsLine
+					+input({placeholder: "Фамилия", name: "surname", maxLength: 100, idErrorText: "js-formVacancyFeedback__inputSurnameError"})
+					+input({placeholder: "Имя", name: "name", maxLength: 100, idErrorText: "js-formVacancyFeedback__inputNameError"})
+				.formVacancyFeedback__inputsLine
+					+input({placeholder: "Номер телефона*",name: "phone",maxLength: 100, idErrorText: "js-formVacancyFeedback__inputPhoneError"})
+					+input({placeholder: "E-mail*",name: "email",maxLength: 100,   idErrorText: "js-formVacancyFeedback__inputEmailError"})
+				.formVacancyFeedback__inputsLine.formVacancyFeedback__inputsLine_full
+					+input({placeholder: "Сопроводительное письмо", name: "accompanyingLetter",maxLength: 1000,  classNativeInputWrap: "formVacancyFeedback__inputWrap", textArea: true})
+			.formVacancyFeedback__extraBlock #{"Если у Вас нет опыта работы, в резюме Вы можете написать о своих сильных сторонах, увлечениях, достижениях и навыках"}
+			+addFileButton({title: "Прикрепить файл", name: "files", id:"js-formVacancyFeedback__inputFile",   errorId:"js-formVacancyFeedback__inputFileError", multiple: true})
+			.formVacancyFeedback__fileWrapper.js-formVacancyFeedback__fileWrapper
+			+checkbox({text: "Даю согласие на обработку моих", theme,name: "consent",  textLink: "персональных данных", className:"formVacancyFeedback__checkbox",  inputId: "js-formVacancyFeedback__checkbox", errorId: "js-formVacancyFeedback__checkboxError"})
+			div(id=captchaId)
+			+button({buttonType: "primary", title: "Отправить резюме",nativeType: "submit",  className: "formVacancyFeedback__button js-formVacancyFeedback__button"})
+			+loader("js-formVacancyFeedback__loader formVacancyFeedback__loader")

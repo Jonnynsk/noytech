@@ -1,0 +1,31 @@
+include ../../components/Layout/index.pug
+include ../../components/Form/FormCooperationApplication/modalCooperationApplication.pug
+include ../../components/Popup/index.pug
+
+include ./templates/serviceDetailBanner/index.pug
+include ./templates/serviceStatistics/index.pug
+include ./templates/serviceDetailForm/index.pug
+include ./templates/serviceDetailOurStorage/index.pug
+include ./templates/serviceDetailText/index.pug
+include ./templates/serviceCategoryOthers/index.pug
+
+include ../../components/BreadcrumbsSection/index.pug
+
+- const infoCards = [{title: "Деревянная обрешетка", icon: "/icons/whiteIcons/lattice.svg"}, {title: "Паллетирование груза", icon: "/icons/whiteIcons/shelf.svg"}, {title: "Полипропиленовый мешок", icon: "/icons/whiteIcons/bag.svg"}, {title: "Картонная коробка", icon: "/icons/whiteIcons/package.svg"}]
+- const breadcrumbList = [{last: false, title: "Главная страница"}, {last: false, title: "Услуги"}, {last: true, title: "Складская логистика"}]
+- const statistics = [{title: '30 лет', text: 'Мы обеспечиваем беспрерывное движение грузов  по всему миру'}, {title: '1 700+', text: 'Вдохновленных своим делом людей работают в штате компании'}, {title: '6 стран', text: 'Компания имеет представительства в Беларуси, Казахстане, Азербайджане и других стран'}, {title: '150 000 м²', text: 'У компании имеется обширная площадь складов для хранения значительных объемов товаров и грузов'}]
+- const otherServicesCards = [{title: "Автоперевозкии", icon: "/icons/blueIcons/people.svg"}, { buttonClassName: "js-buttonForModalCooperation",buttonTitle:"Связаться с нами", title: "Морские перевозкии", icon: "/icons/blueIcons/people.svg"}, {title: "Складская логистика", icon: "/icons/blueIcons/people.svg"}, {title: "Таможенное оформление", icon: "/icons/blueIcons/people.svg"}, {title: "Автоперевозки", icon: "/icons/blueIcons/people.svg"}]
+
++layout()
+	.serviceDetail
+		+serviceDetailBanner({title: "Упаковка грузов", text: `Качественная упаковка — это гарантия сохранности вашего груза на всех этапах перевозки. Компания NOYTECH предлагает следующие виды упаковки грузов.`, upTitle: "Складская логистика", cardTitle: "Предлгаем следующие виды упаковки", infoCards: infoCards})
+		+breadcrumbsSection({breadcrumbList})
+		+serviceStatistics(statistics)
+		+serviceDetailOurStorage({title: "Наш склад", photo: "images/storage-photo-big.jpg"})
+		+serviceDetailText({text: "Наша качественная упаковка — это гарантия сохранности вашего груза на всех этапах перевозки. Компания NOYTECH предлагает следующие виды упаковки грузов."})
+		+serviceDetailForm({title: "Связаться с нами", formId: "#serviceDetail__formFeedback"})
+		+serviceCategoryOthers({title: "Другие категории услуг", text: "В Noytech Supply Chain Solutions мы приложим все усилия, чтобы решить задачи вашей цепочки поставок, а вы сможете сосредоточиться на том, что действительно важно — развитии компании и достижении поставленных целей", serviceCards: otherServicesCards})
+		+modalCooperationApplication({dataUrlFrom: "", dataUrlDescr: "", formDataType: "header-form-serviceDetail",formId: "#applicationForCooperationForm",className: "serviceDetail__cooperationApplicationPopup js-serviceDetail__cooperationApplicationPopup"})
+		+popup({title: "Ваш запрос успешно отправлен", className: "serviceDetail__popupConfirm js-resultPopupConfirm"})
+		+popup({title: "Ошибка при отправке", type: "error", className: "serviceDetail__popupError js-resultPopupError"})
+

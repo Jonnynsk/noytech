@@ -1,0 +1,163 @@
+.careerInternship {
+  width: 100%;
+  display: flex;
+  background-color: $background-blue-bg;
+  padding: 93px $paddings-desktop-horizontal;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+
+  &__infoImgWrapper {
+    position: relative;
+
+    @include tablet-size {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: $tablet-mobile-between-2-breakpoint) {
+      display: flex;
+    }
+
+    @media (max-width: $mobile-breakpoint) {
+      padding-bottom: 18px;
+    }
+  }
+
+  &__textBlock {
+    margin-bottom: 64px;
+    max-width: 617px;
+
+    @media (max-width: $tablet-breakpoint) {
+      margin-bottom: 125.5px;
+      max-width: 100%;
+    }
+
+    @media (max-width: $tablet-mobile-between-2-breakpoint) {
+      margin-bottom: 58px;
+    }
+
+    @media (max-width: $mobile-breakpoint) {
+      margin-bottom: 64px;
+    }
+  }
+
+  &__cards {
+    display: grid;
+    position: relative;
+    gap: 32px;
+    grid-template-columns: repeat(3, 1fr);
+    margin-bottom: 63px;
+    z-index: 2;
+
+    @include tablet-size {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 24px 0;
+      overflow-x: auto;
+    }
+
+    @media (max-width: 730px) {
+      grid-template-columns: repeat(1, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    @include mobile-size {
+      grid-template-columns: repeat(1, 1fr);
+      margin: 0;
+    }
+  }
+
+  &__square {
+    position: absolute;
+    z-index: 2;
+    right: 27px;
+    bottom: -75px;
+
+    @include tablet-size {
+      transform: scale(1.06);
+      position: relative;
+      top: 10px;
+      bottom: 0;
+      right: auto;
+      left: auto;
+      margin: 0 auto 78px;
+    }
+
+    @media (max-width: $tablet-mobile-between-2-breakpoint) {
+      display: none;
+    }
+  }
+
+  &__squareMobile {
+    display: none;
+
+    @media (max-width: $tablet-mobile-between-2-breakpoint) {
+      position: relative;
+      display: block;
+      max-width: 275px;
+      z-index: 2;
+      right: auto;
+      left: auto;
+      margin: 0 auto;
+    }
+  }
+
+  &__dots {
+    position: absolute;
+    right: -132px;
+    bottom: -612px;
+    z-index: 1;
+
+    @media (max-width: $tablet-breakpoint) {
+      bottom: 41px;
+      right: auto;
+      left: -2px;
+      transform: scale(1.06);
+    }
+
+    @media (max-width: $tablet-mobile-between-2-breakpoint) {
+      display: none;
+    }
+  }
+
+  &__dotsAdaptive {
+    display: none;
+
+    @media (max-width: $tablet-mobile-between-2-breakpoint) {
+      position: absolute;
+      display: block;
+      z-index: 1;
+      bottom: 0;
+      align-self: center;
+    }
+  }
+
+  &__button {
+    width: 100%;
+    max-width: 240px;
+    display: flex;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 12px 0;
+
+    @include tablet-size {
+      max-width: 100%;
+    }
+
+    @include mobile-size {
+      margin-top: 25px;
+    }
+  }
+
+  @include tablet-size {
+    padding: 64px $paddings-laptop-horizontal;
+    max-width: 100%;
+  }
+
+  @include mobile-size {
+    padding: 40px $paddings-mobile-horizontal;
+  }
+}

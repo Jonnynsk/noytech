@@ -1,0 +1,127 @@
+.mainNews {
+  padding-block: 62px 80px;
+  padding-inline: $paddings-desktop-horizontal;
+
+  @media (max-width: $tablet-breakpoint) {
+    padding-block: 64px;
+    padding-inline: $paddings-laptop-horizontal;
+  }
+
+  @media (max-width: $mobile-breakpoint) {
+    padding-block: 40px;
+    padding-inline: $paddings-mobile-horizontal;
+  }
+
+  &__top {
+    @media (max-width: $tablet-breakpoint) {
+      display: flex;
+      justify-content: space-between;
+    }
+  }
+
+  &__title {
+    @include h1;
+    text-transform: uppercase;
+
+    @media (max-width: $tablet-breakpoint) {
+      @include subtitle($text-main);
+    }
+  }
+
+  &__buttonList {
+    min-width: max-content;
+    max-height: 48px;
+
+    @media (max-width: $tablet-breakpoint) {
+      display: none;
+    }
+  }
+
+  &__buttonListAdaptive {
+    display: none;
+
+    @media (max-width: $tablet-breakpoint) {
+      display: flex;
+      height: max-content;
+    }
+  }
+
+  &__buttonListBlock {
+    top: 56px;
+  }
+
+  &__controls {
+    margin-top: 24px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  &__list {
+    margin-top: 39px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 31px 32px;
+
+    @media (max-width: $tablet-breakpoint) {
+      grid-template-columns: repeat(2, 348px);
+      gap: 32px 24px;
+    }
+
+    @media (max-width: 750px) {
+      margin: 0 auto;
+      grid-template-columns: repeat(1, 1fr);
+      justify-items: center;
+      width: 100%;
+      gap: 16px;
+      margin-top: 25px;
+    }
+
+    @media (max-width: $mobile-breakpoint) {
+      margin-top: 24px;
+      gap: 16px;
+    }
+  }
+
+  &__button {
+    margin-top: 22px;
+
+    @media (max-width: $tablet-breakpoint) {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+  }
+
+  &__hashtagAdaptive {
+    @media (max-width: $tablet-breakpoint) {
+      width: 24px;
+    }
+  }
+
+  &__listWrapper {
+    position: relative;
+    min-height: 600px;
+  }
+
+  &__loader {
+    @include defaultLoader;
+  }
+
+  &__tabsWrapper {
+    max-width: 80%;
+  }
+
+  &__tab {
+    max-width: 100%;
+
+    label {
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
+    }
+  }
+
+  &__newsEmpty {
+    padding: 40px;
+  }
+}

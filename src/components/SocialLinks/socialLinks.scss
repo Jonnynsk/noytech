@@ -1,0 +1,24 @@
+.socialLinks {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  @include tablet-size {
+    gap: 16px;
+  }
+
+  &__link {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: 0.3s ease;
+
+    @include withDesktopHover {
+      &:hover {
+        opacity: 0.8;
+      }
+    }
+  }
+}

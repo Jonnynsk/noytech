@@ -1,0 +1,524 @@
+@import "./variables.scss";
+
+@font-face {
+  font-family: "Stapel-Medium";
+  src: url("#{$folder-fonts}/stapel_medium.woff2");
+  font-display: "swap";
+}
+
+@font-face {
+  font-family: "Stapel-Regular";
+  src: url("#{$folder-fonts}/stapel_regular.woff2");
+  font-display: "swap";
+}
+
+@mixin h1($color: $text-main) {
+  font-family: "Stapel-Medium", sans-serif;
+  font-size: 56px;
+  font-weight: 500;
+  line-height: 64px;
+  letter-spacing: 0.04em;
+  color: $color;
+}
+
+@mixin h2($color: $text-main) {
+  font-family: "Stapel-Medium", sans-serif;
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 56px;
+  color: $color;
+}
+
+@mixin h3($color: $text-main) {
+  font-family: "Stapel-Medium", sans-serif;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 32px;
+  color: $color;
+}
+
+@mixin h4($color: $text-main) {
+  font-family: "Stapel-Medium", sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 24px;
+  color: $color;
+}
+
+@mixin h5($color: $text-main) {
+  font-family: "Stapel-Medium", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 16px;
+  color: $color;
+}
+
+@mixin subtitle-adaptive($color: $text-main) {
+  font-family: "Stapel-Medium", sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 24px;
+  color: $color;
+}
+
+@mixin subtitle($color: $text-dark-grey) {
+  font-family: "Stapel-Medium", sans-serif;
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 40px;
+  color: $color;
+}
+
+@mixin text-large($color: $text-main) {
+  font-family: "Stapel-Regular", sans-serif;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 32px;
+  color: $color;
+}
+
+@mixin text-medium($color: $text-main) {
+  font-family: "Stapel-Regular", sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 32px;
+  color: $color;
+}
+
+@mixin text-small($color: $text-main) {
+  font-family: "Stapel-Regular", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  color: $color;
+}
+
+@mixin text-label($color: $text-main) {
+  font-family: "Stapel-Regular", sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  color: $color;
+}
+
+@mixin text-menu($color: $text-main) {
+  font-family: "Stapel-Regular", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 16px;
+  color: $color;
+}
+
+@mixin three-dots {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  border: 0;
+  padding: 0;
+  white-space: nowrap;
+  clip-path: inset(100%);
+  clip: rect(0 0 0 0);
+  overflow: hidden;
+}
+
+@mixin centered {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin spin {
+  animation: rotation 1s linear infinite;
+}
+
+@keyframes rotation {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@mixin animate-fade {
+  animation: fade 0.7s ease-in-out;
+}
+
+@keyframes fade {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 100%;
+  }
+}
+
+@mixin container {
+  width: 100%;
+  max-width: $maxWidthContainer;
+  margin: 0 auto;
+}
+
+@mixin tablet-size {
+  @media (max-width: $tablet-breakpoint) {
+    @content;
+  }
+}
+
+@mixin mobile-size {
+  @media (max-width: $mobile-breakpoint) {
+    @content;
+  }
+}
+
+@mixin tablet-mobile-between-size {
+  @media (max-width: $tablet-mobile-between-breakpoint) {
+    @content;
+  }
+}
+
+@mixin desktop-tablet-between-size {
+  @media (max-width: $desktop-tablet-between-breakpoint) {
+    @content;
+  }
+}
+
+@mixin withDesktopHover {
+  @media (hover: hover) and (pointer: fine) {
+    @content;
+  }
+}
+
+@mixin tablet-breadcrumbs {
+  @include tablet-size {
+    overflow-x: scroll;
+    margin-top: 16px;
+    margin-left: -$paddings-laptop-horizontal;
+    margin-right: -$paddings-laptop-horizontal;
+    padding: 0 $paddings-laptop-horizontal;
+  }
+}
+
+@mixin mobile-breadcrumbs {
+  @include mobile-size {
+    overflow-x: scroll;
+    margin-top: 16px;
+    margin-left: -$paddings-mobile-horizontal;
+    margin-right: -$paddings-mobile-horizontal;
+    padding: 0 $paddings-mobile-horizontal;
+  }
+}
+
+@mixin defaultLoader {
+  display: none;
+  position: absolute;
+  top: calc(50% - $loader-size);
+  left: calc(50% - $loader-size);
+}
+
+@mixin buttonSecondaryActive {
+  border: 1px solid $button-active;
+  background:
+    linear-gradient($background-white, $background-white) padding-box,
+    linear-gradient(90deg, #019fde 0%, #0caec2 51.76%, #1cc39a 100%) border-box;
+
+  stop:first-child {
+    stop-color: $button-active;
+  }
+
+  stop:last-child {
+    stop-color: $button-active;
+  }
+
+  @include withDesktopHover {
+    &:hover stop:first-child {
+      stop-color: $button-active;
+    }
+
+    &:hover stop:last-child {
+      stop-color: $button-active;
+    }
+  }
+}
+
+@mixin navigateButtonAnimateHover {
+  .navigateButtonAnimate__wrapper {
+    width: 100%;
+    background-color: $background-blue;
+  }
+
+  .navigateButtonAnimate__icon {
+    svg {
+      fill: $background-white;
+    }
+  }
+}
+
+@mixin globalEditableText {
+  @include text-small;
+
+  h1 {
+    @include h1;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+
+    @include tablet-size {
+      @include subtitle($text-main);
+    }
+
+    @include mobile-size {
+      margin-bottom: 16px;
+    }
+  }
+
+  h2 {
+    @include h2;
+    margin-bottom: 24px;
+
+    @include tablet-size {
+      @include h3;
+      margin-bottom: 16px;
+    }
+  }
+
+  h3 {
+    @include h3;
+    margin-bottom: 24px;
+    word-break: break-all;
+
+    @include tablet-size {
+      @include h4;
+      margin-bottom: 16px;
+    }
+  }
+
+  br {
+    position: relative;
+    display: block;
+    content: " ";
+    height: 15px;
+  }
+
+  p {
+    a {
+      color: $text-blue;
+      font-weight: 500;
+
+      @include withDesktopHover {
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+    }
+  }
+
+  ol {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin: 0 0 24px 48px;
+    white-space: initial;
+
+    @include tablet-size {
+      margin: 0 0 24px 40px;
+    }
+
+    @include mobile-size {
+      gap: 16px;
+    }
+
+    li {
+      position: relative;
+      counter-increment: parent;
+      min-height: 32px;
+
+      &::after {
+        @include h4($text-blue);
+        content: counter(parent);
+        position: absolute;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 32px;
+        height: 32px;
+        border: 1px solid $border-blue;
+        border-radius: 50%;
+        top: 0;
+        left: -48px;
+        text-align: right;
+
+        @include tablet-size {
+          width: 23px;
+          height: 23px;
+          left: -40px;
+        }
+      }
+
+      h3 {
+        @include h3;
+        margin-bottom: 8px;
+
+        @include tablet-size {
+          @include h4;
+          margin-bottom: 8px;
+        }
+      }
+
+      ol {
+        margin-left: 8px;
+
+        @include mobile-size {
+          gap: 24px;
+        }
+
+        li {
+          position: relative;
+          list-style-type: decimal;
+          margin-left: 16px;
+          counter-increment: child;
+          @include text-small;
+
+          &::after {
+            content: "";
+            display: none;
+          }
+        }
+      }
+    }
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin: 0 0 24px 48px;
+    white-space: initial;
+
+    @include mobile-size {
+      margin: 0 0 24px 40px;
+      gap: 16px;
+    }
+
+    li {
+      position: relative;
+
+      &::after {
+        content: "";
+        position: absolute;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 8px;
+        height: 8px;
+        background-color: $background-blue;
+        border-radius: 50%;
+        top: 12px;
+        left: -36px;
+
+        @include tablet-size {
+          top: 8px;
+          left: -34px;
+        }
+
+        @include mobile-size {
+          left: -32px;
+        }
+      }
+
+      h3 {
+        @include h3;
+        margin-bottom: 8px;
+
+        @include tablet-size {
+          @include h4;
+        }
+      }
+
+      ol {
+        margin-left: 8px;
+
+        li {
+          position: relative;
+          list-style-type: decimal;
+          margin-left: 16px;
+          @include text-small;
+
+          &::after {
+            content: "";
+            display: none;
+          }
+        }
+      }
+    }
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 24px;
+    margin: 40px 0;
+
+    @include tablet-size {
+      margin: 16px 0;
+      border-radius: 16px;
+    }
+  }
+
+  table {
+    width: max-content;
+    max-width: 100%;
+    min-width: 976px;
+
+    @include tablet-size {
+      min-width: 100%;
+      width: 100%;
+    }
+
+    tr {
+      @include text-large($text-dark-grey);
+      display: flex;
+      justify-content: space-between;
+      padding-bottom: 31px;
+      border-bottom: 1px solid $border-light-grey;
+      margin-bottom: 32px;
+
+      &:last-child {
+        border: none;
+      }
+
+      @include tablet-size {
+        @include text-small;
+        margin-bottom: 15px;
+        padding-bottom: 16px;
+      }
+
+      td {
+        padding-right: 16px;
+
+        @include tablet-size {
+          padding-right: 24px;
+        }
+
+        &:last-child {
+          padding-right: 0;
+          color: $text-main;
+          text-align: end;
+        }
+      }
+    }
+  }
+
+  &-service {
+    @include text-medium;
+    line-height: 30px;
+  }
+}

@@ -1,0 +1,71 @@
+.banner {
+  position: relative;
+  width: 100%;
+  padding-inline: $paddings-desktop-horizontal;
+  padding-block: 180px 64px;
+  background-color: $background-super-dark;
+  overflow: hidden;
+
+  @include tablet-size {
+    padding-inline: $paddings-laptop-horizontal;
+    padding-block: 40px;
+  }
+
+  @include mobile-size {
+    padding-inline: $paddings-mobile-horizontal;
+  }
+
+  &__imgLines {
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    top: 0;
+
+    @include tablet-size {
+      display: none;
+    }
+  }
+
+  &__imgLinesAdaptive {
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    top: 0;
+    display: none;
+
+    @include tablet-size {
+      display: block;
+    }
+
+    @media (max-width: $tablet-mobile-between-2-breakpoint) {
+      display: none;
+    }
+  }
+
+  &__imgCircleRight {
+    position: absolute;
+    z-index: 1;
+    right: 0;
+    top: 0;
+
+    @include tablet-size {
+      right: -200px;
+    }
+  }
+
+  &__imgCircleLeft {
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    bottom: 0;
+
+    @include tablet-size {
+      bottom: -100px;
+    }
+  }
+
+  &__content {
+    position: relative;
+    z-index: 3;
+  }
+}

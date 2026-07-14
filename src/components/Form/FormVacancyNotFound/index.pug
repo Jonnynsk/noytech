@@ -1,0 +1,42 @@
+include ../../Input/index.pug
+include ../../AddFileButton/index.pug
+include ../../Checkbox/index.pug
+include ../../Button/index.pug
+include ../../Select/index.pug
+include ../../Loader/index.pug
+include ../../Tag/index.pug
+
+
+// formDataCode - для служебного использования, переключение видимости формы в зависимости от таба и тд
+mixin formVacancyNotFound({theme="light", className="", formId="", dataUrlFrom="", dataUrlDescr="", dataType="", dataCode="", dataTitle="", withSubtitle = true, withVacancyName=false, captchaId="formVacancyNotFoundCaptcha"}={})
+	div(class={formVacancyNotFound: true, [className]:Boolean(className)}, data-code=dataCode, data-title=dataTitle)
+		form(class="formVacancyNotFound__form", id=formId, data-url-from=dataUrlFrom, data-url-descr=dataUrlDescr, data-type=dataType,  action="https://jsonplaceholder.typicode.com/posts", enctype='multipart/form-data')
+			if withSubtitle
+				.formVacancyNotFound__subtitle #{"Заполняйте форму, а мы попробуем подобрать вариант"}
+			if (withVacancyName)
+				+tag("-", "blue", "formVacancyNotFound__vacancyName js-formVacancyNotFound__vacancyName")
+				+input({type: 'hidden', name: 'job', className: 'js-formVacancyNotFound__hiddenInput',})
+			.formVacancyNotFound__inputs
+				//- @TODO: селект с направленностью временно скрыт
+				//- .formVacancyNotFound__inputsLine.formVacancyNotFound__inputsLine_full
+				//- 	+select({val: {options: [{value: 1, label: "Направление 1"}, {value: 2, label: "Направление 2"}], placeholder: "Направленность"}, name: "focus", className: "js-formVacancyNotFound__selectFocus", idErrorText: "js-formVacancyNotFound__inputFocusError"})
+				.formVacancyNotFound__inputsLine
+					+input({placeholder: "Имя*", name: "name", maxLength: 100, idErrorText: "js-formVacancyNotFound__inputNameError"})
+					+input({placeholder: "Фамилия*", name: "surname", maxLength: 100, idErrorText: "js-formVacancyNotFound__inputSurnameError"})
+				.formVacancyNotFound__inputsLine
+					+input({placeholder: "Номер телефона*",name: "phone",maxLength: 100, idErrorText: "js-formVacancyNotFound__inputPhoneError"})
+					+input({placeholder: "E-mail*",name: "email",maxLength: 100,   idErrorText: "js-formVacancyNotFound__inputEmailError"})
+				.formVacancyNotFound__inputsLine.formVacancyNotFound__inputsLine_full
+					+input({placeholder: "Ссылка на резюме hh.ru, rabota.ru, avito.ru или свой сайт", name: "linkToResume"})
+			.formVacancyNotFound__addButtonWrap
+				span.formVacancyNotFound__middleText Или
+				+addFileButton({title: "Прикрепите резюме", name: "files", id: "js-formVacancyNotFound__inputFile", errorId:"js-formVacancyNotFound__inputFileError", multiple: true})
+			// ( P ) @interactive file-компонент появляется при добавлении фото
+			.formVacancyNotFound__fileWrapper.js-formVacancyNotFound__fileWrapper
+			.formVacancyNotFound__inputsLine.formVacancyNotFound__inputsLine_full.formVacancyNotFound__inputsLineLetter
+				+input({placeholder: "Сопроводительное письмо", classNativeInputWrap: "formVacancyNotFound__inputWrap", name: "coveringLetter", textArea: true, maxLength: 1000})
+			.formVacancyNotFound__extraBlock #{"Если у Вас нет опыта работы, в резюме Вы можете написать о своих сильных сторонах, увлечениях, достижениях и навыках"}
+			+checkbox({text: "Даю согласие на обработку моих", theme,name: "consent", textLink: "персональных данных", className:"formVacancyNotFound__checkbox", errorId: "js-formVacancyNotFound__checkboxError"})
+			div(id=captchaId)
+			+button({buttonType: "primary", title: "Отправить резюме",nativeType: "submit",  className: "js-formVacancyNotFound__button formVacancyNotFound__button"})
+			+loader("js-formVacancyNotFound__loader formVacancyNotFound__loader")

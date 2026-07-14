@@ -1,0 +1,43 @@
+.careerTextBlock {
+  width: 100%;
+  display: flex;
+  background-color: $background-main;
+  padding-inline: $paddings-desktop-horizontal;
+  padding-top: 92px;
+  flex-direction: column;
+  justify-content: space-between;
+
+  @include tablet-size {
+    padding-inline: $paddings-laptop-horizontal;
+    padding-top: 64px;
+  }
+
+  @include mobile-size {
+    padding-inline: $paddings-mobile-horizontal;
+    padding-top: 40px;
+  }
+
+  &__title {
+    @include h1;
+    text-transform: uppercase;
+
+    @include tablet-size {
+      @include subtitle($text-main);
+    }
+  }
+
+  &__text {
+    @include text-medium($text-main);
+    margin-top: 24px;
+    max-width: 976px;
+
+    @include mobile-size {
+      margin-top: 16px;
+    }
+  }
+
+  &__anchor {
+    height: 60px;
+    margin-top: -60px;
+  }
+}

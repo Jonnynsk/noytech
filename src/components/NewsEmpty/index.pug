@@ -1,0 +1,8 @@
+
+
+mixin newsEmpty({className=""}={})
+    section(class={newsEmpty: true, [className]: Boolean(className)})
+        div.newsEmpty__content
+            img(loading="lazy" src="%VITE_ROOT_ICONS%/newsEmpty.svg", alt="иконка новости", class="newsEmpty__img")
+            h2.newsEmpty__title Новостей нет
+            p.newsEmpty__text Перейдите в другой раздел

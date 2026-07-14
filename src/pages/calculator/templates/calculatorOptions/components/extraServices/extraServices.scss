@@ -1,0 +1,16 @@
+.extraServices {
+  &__title {
+    @include h5($text-main);
+  }
+
+  &__servicesList{
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 24px;
+
+    &_last {
+      margin-left: 40px;
+    }
+  }
+}

@@ -1,0 +1,42 @@
+include ../../../../components/InfoBlock/index.pug
+include ../../../../components/ServiceCard/index.pug
+include ../../../../components/Button/index.pug
+
+
+mixin aboutDirectionActivity({title="", list=[]}={})
+    // # Направление деятельности START
+    section.aboutDirectionActivity
+        .aboutDirectionActivity__top
+            +infoBlock({
+                title: title,
+                buttonValues: {
+                    buttonType: "primary",
+                    title: "Все услуги",
+                    className: "aboutDirectionActivity__buttonDesktop",
+                    link: "https://noytech-front.dev.pyrobyte.ru/services.html",
+                },
+                className: "aboutDirectionActivity__info",
+                })
+            // @TODO: разобраться с srcset, заменить на один img
+            img(src="%VITE_ROOT_IMAGES%/logistic.png"
+                alt="склад",
+                loading="lazy",
+                class="aboutDirectionActivity__imgRight")
+            img(
+                src="%VITE_ROOT_IMAGES%/logistic-mobile.png"
+                alt="склад",
+                loading="lazy",
+                class="aboutDirectionActivity__imgRightAdaptive")
+        //@js $list Список карточек
+        ul.aboutDirectionActivity__list.js-aboutDirectionActivity__list
+            each val in list
+                // @interactive $list-elem Карточка услуги START
+                li
+                    +serviceCard({...val, className: "js-aboutDirectionActivity__serviceCard"})
+                // $list-elem Карточка услуги END
+        +button({title: "Все услуги", link: "https://noytech-front.dev.pyrobyte.ru/services.html", buttonType: "primary", className: "aboutDirectionActivity__buttonAdaptive"})
+        .aboutDirectionActivity__imgDotsWrapper
+            img(src="%VITE_ROOT_IMAGES%/dots2.png", alt="квадратики", loading="lazy", class="aboutDirectionActivity__imgDots")
+
+
+    // # Направление деятельности END

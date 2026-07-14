@@ -1,0 +1,117 @@
+$tabs-button-min-gap-adaptive: 30px;
+$buttonList-width: 83px;
+
+.servicesListBlock {
+  width: 100%;
+  padding-inline: $paddings-desktop-horizontal;
+  padding-block: 80px;
+
+  @media (max-width: $tablet-breakpoint) {
+    padding-inline: $paddings-laptop-horizontal;
+    padding-block: 64px;
+  }
+
+  @media (max-width: $mobile-breakpoint) {
+    padding-inline: $paddings-mobile-horizontal;
+    padding-block: 24px 40px;
+  }
+
+  &__title {
+    @include h1;
+    text-transform: uppercase;
+
+    @media (max-width: $tablet-breakpoint) {
+      @include subtitle;
+    }
+  }
+
+  &__tabsWrapper {
+    display: flex;
+    margin: 24px 0 56px 0;
+
+    @media (max-width: $tablet-breakpoint) {
+      margin: 24px 0 40px 0;
+    }
+
+    @media (max-width: $tablet-mobile-between-breakpoint) {
+      margin: 24px 0;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+  }
+
+  &__tabs {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+
+    @media (max-width: $tablet-mobile-between-breakpoint) {
+      margin-right: 8px;
+      max-width: 50%;
+    }
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    grid-auto-rows: 1fr;
+
+    @media (max-width: $tablet-breakpoint) {
+      grid-template-columns: repeat(2, 348px);
+      gap: 32px 24px;
+    }
+
+    @media (max-width: 750px) {
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 348px;
+      gap: 16px;
+    }
+  }
+
+  &__buttonShow {
+    display: none;
+    @media (max-width: $tablet-breakpoint) {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      margin-top: 24px;
+    }
+  }
+
+  &__checkboxesMenu {
+    display: none;
+
+    @media (max-width: $tablet-mobile-between-breakpoint) {
+      display: flex;
+      flex-direction: row-reverse;
+      gap: 4px;
+      padding: 8px 16px;
+      max-height: 32px;
+    }
+  }
+  &__buttonIcon {
+    svg {
+      path {
+        fill: $icon-white;
+      }
+    }
+  }
+
+  &__serviceCard {
+    &:first-child {
+      background: $background-white;
+      outline: 1px solid $border-blue;
+      @include withDesktopHover {
+        &:hover {
+          outline: none;
+        }
+      }
+    }
+  }
+}

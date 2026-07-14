@@ -1,0 +1,15 @@
+include ../../../../components/InfoBlock/index.pug
+include ../../../../components/PhotoCard/index.pug
+
+mixin ourTeamMembers({title="", text="", membersList=[]})
+	// Руководство START
+	section.ourTeamMembers
+		+infoBlock({title, text, className: "ourTeamMembers__textBlock", classNameTitle: "ourTeamMembers__textBlockTitle", classNameText: "ourTeamMembers__textBlockText", isH1: true})
+		// $list список сотрудников
+		.ourTeamMembers__cards
+			each val in membersList
+				// $list карточка сотрудника START
+				+photoCard({...val, className: "ourTeamMembers__photoCard"})
+				// $list карточка сотрудника END
+
+	// Руководство END

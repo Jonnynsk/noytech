@@ -1,0 +1,8 @@
+mixin radioButtonsDots({radioButtons=[], className="", name=""}={})
+    div(class={
+        radioButtonsDots: true,
+        [className]: Boolean(className)})
+        each val in radioButtons
+            div.radioButtonsDots__button
+                input(id=val.id, type='radio', name=name value=val.value checked=val.checked disabled=val.disabled)
+                label(for=val.id) #{val.name}

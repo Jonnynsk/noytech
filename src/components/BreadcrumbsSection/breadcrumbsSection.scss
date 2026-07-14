@@ -1,0 +1,16 @@
+.breadcrumbsSection {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding-top: 16px;
+  padding-inline: $paddings-desktop-horizontal;
+
+  @include tablet-size {
+    padding-inline: $paddings-laptop-horizontal;
+  }
+
+  @include mobile-size {
+    padding-inline: $paddings-mobile-horizontal;
+  }
+}

@@ -1,0 +1,35 @@
+@import "../../../../styles/variables";
+@import "../../../../styles/mixins";
+
+.serviceDetailForm {
+  width: 100%;
+  display: flex;
+  background-color: $background-blue-bg;
+  background-image: url("#{$folder-images}/dots2.png");
+  background-repeat: no-repeat;
+  background-position: right bottom;
+  padding: 92px 64px;
+  flex-direction: column;
+  justify-content: space-between;
+
+  &__textBlockTitle {
+    color: $text-main;
+    margin-bottom: 40px;
+
+    @include mobile-size {
+      margin-bottom: 24px;
+    }
+  }
+
+  &__textBlockText {
+    color: $text-main;
+  }
+
+  @include tablet-size {
+    padding: 64px $paddings-laptop-horizontal;
+  }
+
+  @include mobile-size {
+    padding: 40px $paddings-mobile-horizontal;
+  }
+}

@@ -1,0 +1,266 @@
+.menuItem {
+  position: relative;
+  width: max-content;
+  height: 100%;
+  z-index: $menu-item-z-index;
+
+  &_active {
+    & .menuItem__btnTitle {
+      position: relative;
+
+      &:after {
+        content: '';
+        display: block;
+        position: absolute;
+        left: 0px;
+        right: 0px;
+        bottom: -3px;
+        height: 3px;
+        background: linear-gradient(90deg, rgba(167, 199, 150, 0.00) 6.91%, #A7C796 22.14%, #1CC39A 31.1%, #019FDE 49%, #1CC39A 66.43%, #A7C796 74.44%, rgba(167, 199, 150, 0.00) 91.38%);
+
+        @media only screen and (max-width: 1245px) {
+          bottom: 0;
+        }
+      }
+    }
+  }
+
+  &_showMenu {
+    & .menuItem__btnTitle {
+      color: $text-blue;
+    }
+
+    & .menuItem__icon {
+      path {
+        fill: $background-blue;
+      }
+    }
+  }
+
+  &__icon {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.3s ease;
+    padding-left: 4px;
+
+    svg {
+      path {
+        transition: 0.3s ease;
+      }
+    }
+  }
+
+  &__btnTitle {
+    @include text-small;
+    padding: 9px;
+    margin: 0;
+    cursor: pointer;
+    transition: 0.3s ease;
+    white-space: nowrap;
+
+    @include tablet-size {
+      padding: 8px;
+    }
+
+
+    @include withDesktopHover {
+      &:hover {
+        color: $text-blue;
+
+        .menuItem__icon {
+          svg {
+            path {
+              fill: $text-blue;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  &__menuTransparentWrapper {
+    position: absolute;
+    display: none;
+    width: max-content;
+    flex-direction: column;
+    z-index: 3;
+    top: 0;
+    padding-top: 38px;
+    margin-top: 30px;
+
+    &_right {
+      right: 0;
+      left: auto;
+    }
+  }
+
+  &__menuWrapper {
+    width: max-content;
+    display: flex;
+
+    align-items: center;
+    column-gap: 24px;
+    justify-content: space-between;
+    background-color: $background-white;
+    z-index: 3;
+    padding: 24px;
+    border-radius: 24px;
+    box-shadow: 0px 4px 16px 0px #00000029;
+
+    &:has(.menuItem__menuRight) {
+      min-width: 604px;
+    }
+  }
+
+  &__menuLeft {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 1;
+  }
+
+  &__menuLeftList {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  &__menuLeftListItem {
+    @include h5($text-dark-grey);
+    display: flex;
+    align-items: center;
+    padding: 4px 8px;
+    gap: 8px;
+    transition: 0.3s ease;
+
+    @include withDesktopHover {
+      &:hover {
+        color: $text-blue;
+
+        svg {
+          path {
+            fill: $text-blue;
+          }
+        }
+      }
+    }
+  }
+
+  &__menuRight {
+    width: 252px;
+    position: relative;
+    display: none;
+    flex-direction: column;
+    padding: 16px 24px;
+    background-clip: padding-box;
+    border: 2px solid transparent;
+    border-radius: 16px;
+    background-color: $background-white;
+    align-self: stretch;
+    min-width: 40%;
+
+    &:before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: -1;
+      margin: -2px;
+      border-radius: inherit;
+      background: $gradient-angle;
+    }
+  }
+
+  &__menuRightTitle {
+    @include h4($text-dark-grey);
+    text-align: start;
+    margin-bottom: 24px;
+    white-space: wrap;
+  }
+
+  &__menuRightList {
+    @include text-menu($text-dark-grey);
+    display: flex;
+    max-width: 204px;
+    flex-direction: column;
+    text-align: start;
+    gap: 16px;
+  }
+
+  &__menuRightListItem {
+    transition: 0.3s ease;
+    white-space: wrap;
+
+    @include withDesktopHover {
+      &:hover {
+        color: $text-blue;
+      }
+    }
+  }
+
+  &__wrapperDynamicContent {
+    height: 100%;
+    max-height: 370px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  &__menuRightImg {
+    position: absolute;
+    max-width: 250px;
+    height: auto;
+    max-height: 140px;
+    right: 0;
+    bottom: 0;
+    object-fit: contain;
+  }
+
+  &__list {
+    display: none;
+    position: absolute;
+    z-index: 3;
+    width: max-content;
+    min-width: 100%;
+    padding: 8px 0;
+    right: 0;
+    box-shadow: 0px 4px 16px 0px rgba(0, 0, 0, 0.16);
+    border-radius: 8px;
+    background-color: $background-white;
+
+    &::-webkit-scrollbar {
+      width: 0;
+    }
+
+    -ms-overflow-style: none;
+    overflow: -moz-scrollbars-none;
+  }
+
+  &__listItem {
+    @include text-small;
+    width: 100%;
+    min-width: 71px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+
+    @include withDesktopHover {
+      &:hover {
+        color: $text-blue;
+        background-color: $background-blue-bg;
+      }
+    }
+  }
+
+  &__listLink {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+  }
+}

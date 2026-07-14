@@ -1,0 +1,6 @@
+include ../FormFeedback/index.pug
+include ../../ModalForm/index.pug
+
+mixin modalFeedback({formDataType, dataUrlFrom="", dataUrlDescr=""})
+	+modalForm({title: "Связаться с нами"})
+		+formFeedback({dataUrlFrom, dataUrlDescr, formDataType, captchaId: "modalFeedbackCaptcha"})

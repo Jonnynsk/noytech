@@ -1,0 +1,61 @@
+.mainPath {
+  background-color: $background-blue-bg;
+  padding-block: 92px 101px;
+  position: relative;
+  overflow: hidden;
+
+  @include tablet-size {
+    padding-block: 64px;
+  }
+
+  @include mobile-size {
+    padding-block: 40px;
+  }
+
+  &__path {
+    padding-inline: $paddings-desktop-horizontal;
+
+    @include tablet-size {
+      padding-inline: $paddings-laptop-horizontal;
+    }
+
+    @include mobile-size {
+      padding-inline: $paddings-mobile-horizontal;
+    }
+  }
+
+  &__title {
+    @include h1;
+    text-transform: uppercase;
+
+    @include tablet-size {
+      @include subtitle($text-main);
+    }
+  }
+
+  &__fullPath {
+    margin: 64px 0;
+
+    @include tablet-size {
+      margin: 40px 0;
+    }
+  }
+
+  &__button {
+    @include tablet-size {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+  }
+
+  &__dots {
+    position: absolute;
+    right: 38px;
+    bottom: -171px;
+
+    @include tablet-size {
+      display: none;
+    }
+  }
+}

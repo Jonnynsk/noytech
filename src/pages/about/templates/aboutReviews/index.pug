@@ -1,0 +1,18 @@
+include ../../../../components/SliderButton/index.pug
+include ../../../../components/Button/index.pug
+include ./components/aboutReviewsSlider/index.pug
+
+mixin aboutReviews({title="", reviews=[]}={})
+    // # Блок Отзывы START
+    section.aboutReviews 
+        .aboutReviews__titleButtons 
+            h2.aboutReviews__title #{title}
+            .aboutReviews__buttons     
+                +sliderButton("left", "aboutReviews__sliderButtonLeft js-aboutReviews__sliderButtonLeft")
+                +sliderButton("left", "aboutReviews__sliderButtonRight js-aboutReviews__sliderButtonRight")
+        // $list Слайдер отзывов
+        +aboutReviewsSlider({className: "aboutReviews__slider", reviews})
+        +button({buttonType: "primary", title: "Перейти на страницу отзывов", className: "aboutReviews__button"})
+
+    // # Блок Отзывы END
+

@@ -1,0 +1,81 @@
+.buttonListWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: 8px;
+  background: $background-grey;
+
+  &:has(.buttonList__cross_visible) {
+    .buttonList {
+      padding-right: 8px;
+      background-color: $background-blue;
+    }
+    background-color: $background-blue;
+  }
+}
+
+.buttonList {
+  padding: 14.5px 24px;
+  border-radius: 8px;
+  background: $background-grey;
+  @include h5($text-white);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+
+  @media (max-width: $tablet-breakpoint) {
+    justify-content: center;
+    padding: 8px;
+  }
+
+  &__iconWrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  &__list {
+    width: 254px;
+    padding: 24px;
+    border-radius: 24px;
+    background: $background-white;
+    box-shadow: 0px 4px 16px 0px rgba(0, 0, 0, 0.16);
+    position: absolute;
+    top: 64px;
+    right: 0;
+    display: none;
+    z-index: 10;
+  }
+
+  &__listContent {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__checkbox {
+    gap: 12px;
+    height: 40px;
+    align-items: center;
+  }
+
+  &__checkboxText {
+    @include h5($text-dark-grey);
+  }
+
+  &__cross {
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding-right: 24px;
+
+    &_visible {
+      display: flex;
+    }
+
+    @media (max-width: $tablet-breakpoint) {
+      display: none !important;
+    }
+  }
+}

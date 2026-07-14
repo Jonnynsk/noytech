@@ -1,0 +1,77 @@
+@import "src/styles/variables.scss";
+@import "src/styles/mixins.scss";
+
+.stats {
+  border-radius: 16px;
+  display: flex;
+  justify-content: center;
+  background-color: $background-white;
+  overflow-wrap: break-word;
+
+  &__list {
+    display: flex;
+    gap: 32px;
+    margin: 64px 40px;
+
+    @media only screen and (max-width: $tablet-breakpoint) {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin: 40px 32px;
+      gap: 32px 24px;
+    }
+
+    @media only screen and (max-width: $tablet-mobile-between-breakpoint) {
+      display: flex;
+      flex-direction: column;
+      margin: 24px;
+      gap: 56px;
+    }
+  }
+
+  &__column {
+    display: flex;
+    flex-direction: column;
+    gap: 33px;
+    position: relative;
+    z-index: 1;
+
+    @media only screen and (max-width: $mobile-breakpoint) {
+      gap: 25px;
+    }
+  }
+
+  &__title {
+    @include h2($text-blue);
+    position: relative;
+    max-width: 304px;
+
+    &::before {
+      content: "";
+      position: absolute;
+      height: 1px;
+      max-width: 304px;
+      width: 100%;
+      border-radius: 30px;
+      top: auto;
+      bottom: -16px;
+      background: $background-blue-light;
+    }
+
+    @media only screen and (max-width: $tablet-breakpoint) {
+      @include subtitle($text-blue);
+    }
+
+    @media only screen and (max-width: $tablet-mobile-between-breakpoint) {
+      @include h3($text-blue);
+    }
+  }
+
+  &__text {
+    @include text-small($text-dark-grey);
+    max-width: 304px;
+
+    @media only screen and (max-width: $tablet-breakpoint) {
+      max-width: 316px;
+    }
+  }
+}

@@ -1,0 +1,26 @@
+include ../../../../components/Tabs/tabs.pug
+include ../../../../components/ServiceCard/index.pug
+include ../../../../components/Button/index.pug
+include ../../../../components/ButtonList/index.pug
+
+
+mixin servicesListBlock({title="", tabs=[{title:""}],currentTabId="",serviceCards=[{title: "",isSelected: false, srcIcon:"", srcIconHover:"", list: [{title: ""}]}]}={})
+    // # Услуги START
+    section.servicesListBlock
+        h2.servicesListBlock__title #{title}
+        // $list список табов 
+        // ( ! ) значения data-id аттрибутов у табов должно совпадать с data-id карточек!
+        .servicesListBlock__tabsWrapper
+            +tabs({tabs,currentTabId, className: "servicesListBlock__tabs js-servicesListBlock__tabs"})
+            +buttonList({title: "Еще", checkboxes: tabs.map(i => ({text: i.title,dataId: i.dataId, className: "js-servicesListBlock__checkbox", classNameNativeInput:"js-servicesListBlock__nativeCheckbox"})), className: "js-servicesListBlock__checkboxesMenu servicesListBlock__checkboxesMenu", classNameListContent: "js-servicesListBlock__checkboxesList", classNameIcon: "servicesListBlock__buttonIcon"})
+                include ../../../../../public/icons/arrow-menu.svg
+        // $list Список услуг
+        .servicesListBlock__list.js-servicesListBlock__list
+            each val in serviceCards
+                // @interactive $list-elem Карточка услуги START
+                +serviceCard({...val, className: "js-servicesListBlock__serviceCard servicesListBlock__serviceCard"})
+                // $list-elem Карточка услуги END
+                //  @js
+        +button({buttonType: "primary", title: "Показать все услуги", className: "servicesListBlock__buttonShow", id: "js-servicesListBlock__buttonShow"})
+
+    // # Услуги END 

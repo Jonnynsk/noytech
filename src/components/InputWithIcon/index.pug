@@ -1,0 +1,32 @@
+include ../Input/index.pug
+
+
+
+// @TODO: перенести в документ
+// iconPaintablePart - передавать название части svg, которая окрашена, для правильного отображения в разных состояниях
+// значения: path, stroke, g, circle
+// если будут нужны доп части, то доработать миксин iconState
+
+mixin inputWithIcon({placeholder=``, type="text", iconPaintableParts=[], error ="",  maxLength=100,  className="", id=""} = {})
+    div(class={
+        inputWithIcon: true,
+        inputWithIcon_error: Boolean(error)
+        })
+        +input({placeholder, error, maxLength, className, classNativeInputWrap: "inputWithIcon__wrapper", id, type})
+        span(class={
+            inputWithIcon__iconWrapper: true,
+            inputWithIcon__iconWrapper_path: iconPaintableParts.includes(
+            "path"
+            ),
+            inputWithIcon__iconWrapper_stroke: iconPaintableParts.includes(
+            "stroke"
+            ),
+            inputWithIcon__iconWrapper_g: iconPaintableParts.includes(
+                "g"
+            ),
+            inputWithIcon__iconWrapper_circle: iconPaintableParts.includes(
+                "circle"
+            ),
+            })
+                if block
+                    block

@@ -1,0 +1,17 @@
+include ../../../../components/InfoBlock/index.pug
+include ../../../../components/LinkCard/index.pug
+include ../../../../components/Button/index.pug
+
+mixin careerVacancyList({title="", text="", vacancyList=[]})
+	// Вакансии START
+	section.careerVacancyList
+		+infoBlock({title, text, className: "careerVacancyList__textBlock", classNameTitle: "careerVacancyList__textBlockTitle", classNameText: "careerVacancyList__textBlockText", isH1: true})
+		// $list список вакансий
+		.careerVacancyList__cards
+			each val in vacancyList
+				// $list-elem карточка вакансии START
+				+linkCard({...val, buttonClassName: "js-careerVacancyList__vacancyCardButton", buttonTitle: "Оставить заявку"})  
+				// $list-elem карточка вакансии END
+		a.careerVacancyList__anchor(id="internship") 
+
+	// Вакансии END

@@ -1,0 +1,24 @@
+include ../../../../components/Tabs/tabs.pug
+include ../../../../components/NewsCard/index.pug
+include ../../../../components/Button/index.pug
+include ../../../../components/ButtonList/index.pug
+include ../../../../components/Loader/index.pug
+include ../../../../components/NewsEmpty/index.pug
+
+mixin mainNews({newsTabs=[], newsList=[], allNewsButton={}, newsCheckboxes=[]}={})
+    div.mainNews
+        div.mainNews__top
+            h2.mainNews__title Новости
+            +buttonList({title: "", checkboxes: newsCheckboxes, className: "mainNews__buttonListAdaptive js-mainNews__buttonList", classNameList: "mainNews__buttonListBlock"})
+                img(loading="lazy"  src="%VITE_ROOT_ICONS%/hashTag.svg", class="mainNews__hashtagAdaptive", alt="hashtag")
+        div.mainNews__controls
+            +tabs(newsTabs)
+            +buttonList({title: "Услуга / отрасль", checkboxes: newsCheckboxes, className: "mainNews__buttonList js-mainNews__buttonList"})
+                img(loading="lazy"  src="%VITE_ROOT_ICONS%/hashTag.svg", alt="hashtag")
+        div.mainNews__listWrapper.js-mainNews__listWrapper
+            div(class="mainNews__list js-mainNews__list", data-id="all")
+                each val in newsList
+                    +newsCard(val)
+            +loader("mainNews__loader js-mainNews__loader")
+            +newsEmpty({className: "mainNews__newsEmpty js-mainNews__newsEmpty"})
+        +button(allNewsButton)

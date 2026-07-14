@@ -1,0 +1,84 @@
+@import "../../../../styles/variables";
+@import "../../../../styles/mixins";
+
+.serviceCategoryList {
+  width: 100%;
+  display: flex;
+  background-repeat: no-repeat;
+  padding: 80px 64px;
+  flex-direction: column;
+
+  &__textBlock {
+    max-width: 583px;
+    gap: 0;
+  }
+
+  &__textBlockTitle {
+    margin-bottom: 64px;
+
+    @include tablet-size {
+      margin-bottom: 40px;
+    }
+
+    @include mobile-size {
+      margin-bottom: 24px;
+    }
+  }
+
+  &__textBlockText {
+    color: $text-main;
+  }
+
+  &__cards {
+    display: grid;
+    gap: 32px;
+
+    &_matchTwo {
+      grid-template-columns: repeat(2, 1fr);
+
+      @include desktop-tablet-between-size {
+        grid-template-columns: repeat(1, 1fr);
+      }
+
+      @include mobile-size {
+        grid-template-columns: repeat(1, 1fr);
+      }
+
+      @include tablet-mobile-between-size {
+        grid-template-columns: repeat(1, 1fr);
+      }
+    }
+
+    &_matchThree {
+      grid-template-columns: repeat(3, 1fr);
+
+      @include desktop-tablet-between-size {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+
+      @include tablet-size {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+
+      @include tablet-mobile-between-size {
+        grid-template-columns: repeat(1, 1fr);
+        gap: 16px;
+      }
+
+      @include mobile-size {
+        grid-template-columns: repeat(1, 1fr);
+        gap: 16px;
+      }
+    }
+  }
+
+  @include tablet-size {
+    padding: 64px $paddings-laptop-horizontal 64px;
+  }
+
+  @include mobile-size {
+    padding: 40px $paddings-mobile-horizontal 40px;
+  }
+}

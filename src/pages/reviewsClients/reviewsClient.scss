@@ -1,0 +1,44 @@
+@import "src/styles/variables.scss";
+@import "src/styles/mixins.scss";
+@import "src/styles/global.scss";
+
+@import "src/components/Loader/loader.scss";
+@import "src/components/Modal/modal.scss";
+@import "src/components/Form/FormFeedback/formFeedback.scss";
+@import "src/components/Checkbox/checkbox.scss";
+@import "src/components/AddFileButton/addFileButton.scss";
+@import "src/components/Button/button.scss";
+@import "src/components/File/file.scss";
+@import "src/components/DeleteButton/deleteButton.scss";
+@import "src/components/Breadcrumbs/breadcrumbs.scss";
+@import "src/components/Breadcrumb/breadcrumb.scss";
+@import "src/components/Select/select.scss";
+@import "src/components/Input/input.scss";
+@import "src/components/ReviewBigCard/reviewBigCard.scss";
+@import "src/components/Tag/tag.scss";
+@import "src/components/BreadcrumbsSection/breadcrumbsSection.scss";
+
+// стили для попапа Заявка на сотрудничество и Результирующих попапов --->
+// ! удалены дубликаты - select, file, deleteButton, addFileButton, checkbox, modal
+@import "src/components/ModalForm/modalForm.scss";
+@import "src/components/Form/FormCooperationApplication/formCooperationApplication.scss";
+@import "src/components/Popup/popup.scss";
+// <------ Заявка на сотрудничество
+
+// layout --->
+@import "src/components/MenuItem/menuItem.scss";
+@import "src/components/MenuSelect/menuSelect.scss";
+@import "src/components/Menu/menu.scss";
+@import "src/components/Layout/Header/index.scss";
+@import "src/components/Layout/Footer/index.scss";
+@import "src/components/Layout/layout.scss";
+// <--- layout
+
+@import "./templates/reviewsClientsReviews/reviewsClientsReviews.scss";
+@import "./templates/reviewsClientsFeedback/reviewsClientsFeedback.scss";
+
+.reviewsClients {
+  @include container;
+  display: flex;
+  flex-direction: column;
+}

@@ -1,0 +1,6 @@
+mixin extraCard({title="", text="", icon="", className=""}={})
+  div(class={extraCard: true, [className]: Boolean(className)})
+    img(loading="lazy" src=icon, alt=title, class="extraCard__icon")
+    p.extraCard__title #{title}
+    if text
+      p.extraCard__text #{text}

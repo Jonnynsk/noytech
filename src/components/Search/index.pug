@@ -1,0 +1,10 @@
+include ../../components/InputWithIcon/InputSearch/index.pug
+include ../../components/Button/index.pug
+
+mixin search({className=""}={})
+	div(class=`js-search search ${className}`)
+		.search__upperPart
+			+inputSearch({placeholder: "Ваш запрос...", id: "js-search__input"})
+			+button({buttonType: "primary", icon: "left", className: "js-search__buttonClose search__buttonClose"})
+				img(loading="lazy" src="/icons/close-white.svg")
+		div.search__example #{"Например, FTL экспорт"}

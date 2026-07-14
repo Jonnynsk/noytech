@@ -1,0 +1,32 @@
+mixin tabs({currentTabId="", tabs=[], tabsIconDirection='', className="", classNameTab=""}={})
+    nav(class={tabs: true, [className]: Boolean(className)})
+        if tabs
+        each val in tabs
+            // @interactive $list-elem таб START
+            div(class={
+                tabs__tab: true,
+                ["js-tabs__tab"]: true,
+                tabs__tab_active: val.id === currentTabId,
+                tabs__tab_disabled: val.disabled,
+                tabs__tab_loading: val.loading,
+                tabs__tab_iconRight: tabsIconDirection === 'right',
+                [classNameTab]: Boolean(classNameTab)
+                }
+                data-id=val.dataId)
+
+                    input(class="tabs__hiddenInput js-tabs__hiddenInput", checked=`${val.id === currentTabId}`, type="radio")
+
+                    if val.loading
+                        span.tabs__spinner
+                            img(loading="lazy" src="%VITE_ROOT_ICONS%/spinnerGrey.svg" alt="point")
+
+                    if val.icon && !val.loading
+                        span #{val.icon}
+
+                    if val.icon || !val.loading
+                        label.js-tabs__tabLabel(data-title-short=val.titleShort) #{val.title}
+
+            //$list-elem таб END
+
+
+

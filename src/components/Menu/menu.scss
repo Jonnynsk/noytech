@@ -1,0 +1,305 @@
+$header-width-adaptive: 80px;
+
+.menu {
+  z-index: 10;
+
+  @include tablet-size {
+    flex-direction: column;
+    justify-content: space-between;
+    border-radius: 0 0 16px 16px;
+    padding-bottom: 16px;
+    padding-inline: 16px;
+    background-color: $background-main;
+  }
+
+  @include mobile-size {
+    padding-inline: 8px;
+    padding-bottom: 8px;
+    border-radius: 0 0 12px 12px;
+  }
+
+  &__button {
+    display: none;
+
+    @include tablet-size {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+  }
+
+  &__menu {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    background-color: $background-main;
+    border-radius: 0 0 16px 16px;
+    padding-block: 18px;
+    padding-left: 24px;
+
+    @include tablet-size {
+      display: none;
+    }
+  }
+
+  &__subMenuLink {
+    width: 249px;
+
+    @include tablet-size {
+      width: 100%;
+      border-bottom: 1px solid $background-light;
+
+      &:last-child {
+        border-bottom: none;
+      }
+    }
+  }
+
+  &__link {
+    @include h3($background-super-dark);
+    height: 80px;
+    padding-left: 24px;
+    display: flex;
+    align-items: center;
+    width: 185px;
+    position: relative;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+
+    @include tablet-size {
+      @include text-medium;
+      height: 55px;
+      width: 100%;
+      padding-left: 0;
+    }
+
+    @include mobile-size {
+      @include text-medium;
+    }
+
+    @include withDesktopHover {
+      &:hover {
+        background-color: $background-blue-bg;
+
+        border-radius: 16px;
+
+        @include tablet-size {
+          @include text-small;
+          background-color: transparent;
+        }
+      }
+    }
+  }
+
+  &__linksAdaptive {
+    @include tablet-size {
+      display: flex;
+      align-items: center;
+    }
+  }
+
+  &__linkArrow {
+    display: none;
+
+    @include tablet-size {
+      display: block;
+    }
+  }
+
+  &__subList {
+    width: 1151px;
+    line-height: 16px;
+    position: absolute;
+    left: 249px;
+    top: 0;
+    background-color: $background-main;
+    display: none;
+    border-radius: 0 0 16px 0;
+  }
+
+  &__subListBlocks {
+    padding-block: 45px 24px;
+    margin-left: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 36px 24px;
+    overflow-y: auto;
+    height: 516px;
+    scrollbar-width: thin;
+  }
+
+  &__subListBlock {
+    width: 257px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  &__subListBlockTitle {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  &__subTitle {
+    @include h4;
+    font-size: 20px;
+    padding: 6px;
+
+    @include withDesktopHover {
+      &:hover {
+        background-color: $background-blue-bg;
+        border-radius: 12px;
+
+        @include tablet-size {
+          @include text-small;
+          background-color: transparent;
+        }
+      }
+    }
+  }
+
+  &__subItem {
+    padding: 6px;
+
+    @include withDesktopHover {
+      &:hover {
+        background-color: $background-blue-bg;
+        border-radius: 12px;
+
+        @include tablet-size {
+          @include text-small;
+          background-color: transparent;
+        }
+      }
+    }
+  }
+
+  &__subItemLink {
+    @include text-small($text-dark-grey);
+    font-size: 18px;
+    line-height: 16px;
+  }
+
+  &__menu li:first-child &__subList {
+    display: block;
+
+    @include tablet-size {
+      display: none;
+    }
+  }
+
+  &__menu li:hover &__subList {
+    display: block;
+
+    @include tablet-size {
+      display: none;
+    }
+  }
+
+  &__menuAdaptive {
+    display: none;
+
+    @include tablet-size {
+      display: flex;
+      flex-direction: column;
+    }
+  }
+
+  &__menuAdaptiveMain {
+    display: flex;
+    flex-direction: column;
+    margin-top: 8px;
+
+    @include mobile-size {
+      margin-top: 0;
+    }
+  }
+
+  &__menuAdaptiveButton {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid $border-light-grey;
+    min-height: 56px;
+    position: relative;
+
+    &_active {
+      border-bottom: none;
+
+      &:after {
+        content: '';
+        display: block;
+        position: absolute;
+        bottom: 0;
+        height: 3px;
+        background: linear-gradient(90deg, rgba(167, 199, 150, 0.00) 0%, #A7C796 22.14%, #1CC39A 31.1%, #019FDE 49%, #1CC39A 66.43%, #A7C796 74.44%, rgba(167, 199, 150, 0.00) 100%);
+
+        @include tablet-size {
+          left: 0px;
+          right: 0px;
+        }
+      }
+    }
+
+    &:last-child {
+      border: none;
+    }
+  }
+
+  &__button {
+    margin-top: 12px;
+  }
+
+  &__buttonText {
+    .button__text {
+      font-size: 18px;
+    }
+  }
+
+  &__menuAdaptiveButtonArrow {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+  }
+
+  &__menuAdaptiveLink {
+    @include text-small;
+    font-size: 20px !important;
+  }
+
+  &__menuAdaptiveSubmenu {
+    display: none;
+    flex-direction: column;
+  }
+
+  &__menuAdaptiveSubmenuLang {
+    display: none;
+  }
+
+  &__menuLangItem {
+    border-bottom: 1px solid $border-light-grey;
+
+    &:last-child {
+      border: none;
+    }
+  }
+
+  &__menuAdaptiveButtonLang {
+    &:first-child {
+      &::before {
+        content: url("#{$folder-icons}/arrow-checkbox.svg");
+        width: 24px;
+        height: 24px;
+        background-color: $background-blue;
+        border-radius: 6px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: absolute;
+        right: 24px;
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+include ../DimensionsInput/index.pug
+include ../Input/index.pug
+
+mixin accurateDimensions({className=""}={})
+  .accurateDimensions(class=className)
+    .accurateDimensions__inputs
+      .accurateDimensions__inputsItem
+        .accurateDimensions__count 1
+        +dimensionsInput({
+          placeholder: "Габариты (ДхШхВ), м",
+          triple: true,
+          names: {length: "length", width: "width", height: "height"},
+          idErrorText: "js-accurateDimensions__inputDimensionsError",
+          className: "accurateDimensions__inputDimensions"
+        })
+      .accurateDimensions__inputsLine
+        +input({placeholder: "Объём (м³)", name: "volume", maxLength: 6, idErrorText: "js-accurateDimensions__inputVolumeError", className: "accurateDimensions__inputWrap js-accurateDimensions__inputVolume", disabled: true})
+        +input({placeholder: "Вес 1 места (кг)", name: "weight", maxLength: 6, idErrorText: "js-accurateDimensions__inputWeightError", className: "accurateDimensions__inputWrap js-accurateDimensions__inputWeight"})
+        +input({placeholder: "Одинаковых мест", name: "places", maxLength: 4, idErrorText: "js-accurateDimensions__inputWeightError", className: "accurateDimensions__inputWrap js-accurateDimensions__inputPlaces"})
+        button.accurateDimensions__deleteButton.js-accurateDimensions__deleteButton(type="button")
+          img(src="%VITE_ROOT_ICONS%/close-blue.svg" alt="delete" loading="lazy")
+        button.accurateDimensions__deleteButtonText.js-accurateDimensions__deleteButtonText(type="button") Удалить груз
+

@@ -1,0 +1,6 @@
+include ../../../../components/Form/FormFeedback/index.pug
+
+mixin serviceCategoryForm({title=""})
+	.serviceCategoryForm
+		+infoBlock({title, text, className: "serviceCategoryForm__textBlock", classNameTitle: "serviceCategoryForm__textBlockTitle", classNameText: "serviceCategoryForm__textBlockText", isH1: true})
+		+formFeedback({dataUrlFrom: "", dataUrlDescr: "", theme: "light", formId: "#serviceCategoryForm__form",formDataType:"formfeedback-serviceCategory"})

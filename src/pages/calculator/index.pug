@@ -1,0 +1,44 @@
+include ./templates/calculatorOptions/index.pug
+include ../../components/Form/FormCooperationApplication/modalCooperationApplication.pug
+include ../../components/Form/FormCalculator/modalCalculator.pug
+include ../../components/Form/FormCalculatorOversized/modalCalculatorOversized.pug
+include ../../components/Popup/index.pug
+
+include ../../components/Layout/index.pug
+
+//- data
+- const selectCityFrom = {error: "", placeholder: "Откуда", options: [{value: "moscow", label: "Москва"}]}
+- const selectCityTo = {error: "", placeholder: "Куда доставить", options: [{value: "arkhangelsk", label: "Архангельск"}, {value: "astrakhan", label: "Астрахань"},{value: "barnaul", label: "Барнаул"},{value: "belgorod", label: "Белгород"},{value: "bryansk", label: "Брянск"},{value: "velikiy-novgorod", label: "Великий Новгород"},{value: "vladimir", label: "Владимир"},{value: "volgograd", label: "Волгоград"},{value: "vologda", label: "Вологда"},{value: "voronezh", label: "Воронеж"},{value: "ekaterinburg", label: "Екатеринбург"},{value: "ivanovo", label: "Иваново"},{value: "izhevsk", label: "Ижевск"},{value: "irkutsk", label: "Иркутск"},{value: "kazan", label: "Казань"},{value: "kaluga", label: "Калуга"},{value: "kemerovo", label: "Кемерово"},{value: "kirov", label: "Киров"},{value: "krasnodar", label: "Краснодар"},{value: "krasnoyarsk", label: "Красноярск"},{value: "kurgan", label: "Курган"},{value: "kursk", label: "Курск"},{value: "lipetsk", label: "Липецк"},{value: "magnitogorsk", label: "Магнитогорск"},{value: "moscow", label: "Москва"},{value: "murmansk", label: "Мурманск"},{value: "naberezhnye-chelny", label: "Набережные Челны"},{value: "nizhniy-novgorod", label: "Нижний Новгород"},{value: "novokuznetsk", label: "Новокузнецк"},{value: "novorossiysk", label: "Новороссийск"},{value: "novosibirsk", label: "Новосибирск"},{value: "omsk", label: "Омск"},{value: "orenburg", label: "Оренбург"},{value: "orel", label: "Орёл"},{value: "penza", label: "Пенза"},{value: "perm", label: "Пермь"},{value: "petrozavodsk", label: "Петрозаводск"},{value: "pskov", label: "Псков"},{value: "rostov-na-donu", label: "Ростов-на-Дону"},{value: "ryazan", label: "Рязань"},{value: "samara", label: "Самара"},{value: "piter", label: "Санкт-Петербург"},{value: "saransk", label: "Саранск"},{value: "saratov", label: "Саратов"},{value: "simferopol", label: "Симферополь"},{value: "smolensk", label: "Смоленск"},{value: "sochi", label: "Сочи"},{value: "stavropol", label: "Ставрополь"},{value: "surgut", label: "Сургут"},{value: "syktyvkar", label: "Сыктывкар"},{value: "tambov", label: "Тамбов"},{value: "tver", label: "Тверь"},{value: "tolyatti", label: "Тольятти"},{value: "tomsk", label: "Томск"},{value: "tula", label: "Тула"}, {value: "tyumen", label: "Тюмень"}, {value: "ulan-ude", label: "Улан-Удэ"}, {value: "ulyanovsk", label: "Ульяновск"}, {value: "ufa", label: "Уфа"}, {value: "khabarovsk", label: "Хабаровск"}, {value: "cheboksary", label: "Чебоксары"}, {value: "chelyabinsk", label: "Челябинск"}, {value: "yakutsk", label: "Якутск"}, {value: "yaroslavl", label: "Ярославль"}]}
+- const typesOfCargo = [{text: "Строительная техника", dataId: "construction_equipment"}, {text: "Оборудование", dataId: "equipment"}, {text: "Конструкции (металл/ЖБИ)", dataId: "construction"}, {text: "Сельхозтехника", dataId: "agricultural_equipment"}, {text: "Катер или яхта", dataId: "boat"}, {text: "Бытовка или модуль", dataId: "mobile_home"}, {text: "Контейнер", dataId: "container"}, {text: "Другое", dataId: "other"}]  
+
++layout()
+  .calculator
+    h1.calculator__title Калькулятор автомобильных перевозок в России
+    +calculatorOptions({className: "calculator__options", selectCityFrom, selectCityTo})
+    +modalCooperationApplication({
+      dataUrlFrom: "",
+      dataUrlDescr: "",
+      formDataType: "header-form-calculator",
+      formId: "#applicationForCooperationForm",
+      className: "calculator__cooperationApplicationPopup js-calculator__cooperationApplicationPopup"
+    })
+    +modalCalculator({
+      dataUrlFrom: "",
+      dataUrlDescr: "",
+      formDataType: "calculator-form",
+      formId: "#calculatorForm",
+      className: "calculator__calculatorPopup js-calculator__calculatorPopup"
+    })
+    +modalCalculatorOversized({
+      dataUrlFrom: "",
+      dataUrlDescr: "",
+      formDataType: "calculatorOversized-form",
+      formId: "#calculatorOversizedForm",
+      className: "calculator__calculatorOversizedPopup js-calculator__calculatorOversizedPopup",
+      typesOfCargo
+    })
+    +popup({title: "Спасибо за заявку! Наш менеджер свяжется с вами", className: "calculator__popupConfirm js-resultCalculatorConfirm"})
+    +popup({title: "Ваш запрос успешно отправлен", className: "calculator__popupConfirm js-resultPopupConfirm"})
+    +popup({title: "Ошибка при отправке", type: "error", className: "calculator__popupError js-resultPopupError"})
+
+

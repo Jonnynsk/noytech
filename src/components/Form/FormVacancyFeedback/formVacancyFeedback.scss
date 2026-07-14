@@ -1,0 +1,106 @@
+.formVacancyFeedback {
+  width: 100%;
+  max-width: 832px;
+  container-type: inline-size;
+
+  &__form {
+    width: 100%;
+  }
+
+  &__inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    margin-bottom: 24px;
+
+    @include tablet-size {
+      gap: 24px;
+    }
+
+    @include mobile-size {
+      gap: 16px;
+    }
+  }
+
+  &__inputsLine {
+    display: grid;
+    gap: 32px;
+    grid-template-columns: repeat(2, 1fr);
+
+    @include tablet-size {
+      grid-template-columns: repeat(1, 1fr);
+      gap: 24px;
+    }
+
+    @include mobile-size {
+      gap: 16px;
+    }
+
+    &_full {
+      grid-template-columns: repeat(1, 1fr);
+    }
+  }
+
+  &__checkbox {
+    margin: 40px 0 24px 0;
+
+    @container (max-width:352px) {
+      margin: 24px 0 24px 0;
+    }
+  }
+
+  &__button {
+    width: 100%;
+
+    @container (max-width:720px) {
+      min-width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+
+    @include tablet-size {
+      display: flex;
+      justify-content: center;
+      min-width: 100%;
+    }
+  }
+
+  &__inputWrap {
+    height: 112px;
+    max-height: 112px;
+    resize: none;
+
+    @include tablet-size {
+      height: inherit;
+      max-height: inherit;
+    }
+  }
+
+  &__extraBlock {
+    @include text-small;
+    padding: 16px 24px;
+    background-color: $background-blue-bg;
+    border-radius: 8px;
+    margin-bottom: 24px;
+
+    @include mobile-size {
+      margin-bottom: 16px;
+    }
+  }
+
+  &__fileWrapper {
+    max-width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin: 24px 0;
+
+    &:empty {
+      margin: 0;
+    }
+  }
+
+  &__loader {
+    @include defaultLoader;
+  }
+}

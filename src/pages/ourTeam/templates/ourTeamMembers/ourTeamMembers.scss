@@ -1,0 +1,70 @@
+@import "../../../../styles/variables";
+@import "../../../../styles/mixins";
+
+.ourTeamMembers {
+  width: 100%;
+  display: flex;
+  padding: 80px $paddings-desktop-horizontal;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: $background-main;
+
+  &__textBlock {
+    margin-bottom: 56px;
+
+    @include tablet-size {
+      margin-bottom: 40px;
+    }
+
+    @include mobile-size {
+      margin-bottom: 24px;
+    }
+  }
+
+  &__textBlockTitle,
+  &__textBlockText {
+    color: $text-main;
+  }
+
+  &__photoCard {
+    max-width: 416px;
+
+    @include tablet-mobile-between-size {
+      width: 100%;
+      max-width: 352px;
+    }
+  }
+
+  &__cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+
+    @include desktop-tablet-between-size {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+    }
+
+    @include tablet-size {
+      gap: 32px 24px;
+    }
+
+    @include tablet-mobile-between-size {
+      display: grid;
+      grid-template-columns: repeat(1, 1fr);
+    }
+
+    @include mobile-size {
+      gap: 16px;
+    }
+  }
+
+  @include tablet-size {
+    padding: 64px $paddings-laptop-horizontal;
+  }
+
+  @include mobile-size {
+    padding: 40px $paddings-mobile-horizontal;
+  }
+}

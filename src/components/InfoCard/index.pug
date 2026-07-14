@@ -1,0 +1,6 @@
+mixin infoCard({title="", text="", icon=""}={})
+  div.infoCard
+    img(loading="lazy" src=icon, alt=title)
+    div.infoCard__rightPart
+      p.infoCard__title #{title}
+      p(class={infoCard__text: true, infoCard__text_textExist: text}) #{text}

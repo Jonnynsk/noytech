@@ -1,0 +1,45 @@
+@import "../../styles/variables";
+
+.linkCard {
+  min-height: 184px;
+  padding: 24px;
+  border-radius: 16px;
+  border: 1px solid $border;
+  background: $background-card-bg;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  @include withDesktopHover {
+    &:hover {
+      box-shadow: $shadow;
+      background: $background-white;
+    }
+  }
+
+  &__upperPart {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  &__title {
+    @include h3;
+  }
+
+  &__button {
+    position: absolute;
+    top: 0;
+    right: 0;
+
+    &:hover {
+      @include navigateButtonAnimateHover;
+    }
+  }
+
+  &__icon {
+    object-fit: none;
+  }
+}

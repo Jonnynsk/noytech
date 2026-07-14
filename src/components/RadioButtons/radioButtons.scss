@@ -1,0 +1,43 @@
+.radioButtons {
+  display: flex;
+  width: fit-content;
+
+  &__button {
+    position: relative;
+  }
+
+  &__button label {
+    display: inline-block;
+    cursor: pointer;
+    padding: 20px 24px;
+    background: $background-light-grey;
+    user-select: none;
+    @include h5($text-grey);
+
+    @include tablet-size {
+      padding: 8px 12px;
+    }
+  }
+
+  &__button:first-of-type label {
+    border-top-left-radius: 8px;
+    border-bottom-left-radius: 8px;
+  }
+
+  &__button:last-of-type label {
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+  }
+
+  &__button input[type="radio"] {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+  }
+
+  &__button input[type="radio"]:checked + label {
+    background: $background-blue-light;
+    @include h5($text-dark-grey);
+  }
+}

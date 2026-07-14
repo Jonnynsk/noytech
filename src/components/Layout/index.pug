@@ -1,0 +1,14 @@
+include ./Header/index.pug
+include ./Footer/index.pug
+include ./Cookies/index.pug
+include ../Button/index.pug
+
+mixin layout({scrollThreshold = 100}={})
+    +header(scrollThreshold)
+    div.layout__cookie
+        //+cookies({className: "js-layout__cookie"})
+    if block
+    block
+    +button({buttonType: "primary", icon: true, className: "layout__btnUp js-layout__btnUp"})
+        img(loading="lazy" src="%VITE_ROOT_ICONS%/arrow-up.svg" alt="стрелка вверх")
+    +footer()

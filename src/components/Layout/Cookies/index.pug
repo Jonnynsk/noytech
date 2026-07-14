@@ -1,0 +1,15 @@
+include ../../Button/index.pug
+
+- const buttonCookie = {buttonType: "primary", title: "Продолжить", className: "cookies__acceptButton"}
+
+mixin cookies({className=""}={})
+    div(class={
+        cookies: true,
+        [className]: Boolean(className),
+    })
+        div.cookies__info
+            img.cookies__icon(src="%VITE_ROOT_ICONS%/cookies.svg", alt="cookies")
+            div.cookies__titleWrap
+                h3.cookies__title Мы используем
+                a.cookies__link cookie
+        +button(buttonCookie)

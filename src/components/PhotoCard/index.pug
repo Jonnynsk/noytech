@@ -1,0 +1,7 @@
+mixin photoCard({name="", profession="", image="", className=""})
+	div(class={photoCard: true, [className]: Boolean(className)})
+		.photoCard__upperPart
+			img(loading="lazy" src=image, alt="фото сотрудника", class="photoCard__image")
+		.photoCard__lowerPart
+			p.photoCard__lowerPartTitle #{name}
+			p.photoCard__lowerPartSubtitle #{profession}

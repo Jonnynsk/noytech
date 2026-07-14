@@ -1,0 +1,48 @@
+.casesEmpty {
+  width: 100%;
+  display: none;
+  justify-content: center;
+  align-items: center;
+
+  &_active {
+    display: flex;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  &__title {
+    @include h1;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+
+    @include tablet-size {
+      @include subtitle($text-main);
+      margin-bottom: 8px;
+    }
+  }
+
+  &__text {
+    @include text-large;
+
+    @include tablet-size {
+      @include text-small($text-main);
+    }
+  }
+
+  &__img {
+    padding: 58px 75px;
+
+    @include tablet-size {
+      padding: 34px 75px;
+    }
+
+    @include mobile-size {
+      padding: 24px 93px;
+      height: 159px;
+    }
+  }
+}

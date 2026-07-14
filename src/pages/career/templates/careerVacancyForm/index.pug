@@ -1,0 +1,10 @@
+include ../../../../components/InfoBlock/index.pug
+include ../../../../components/Form/FormVacancyNotFound/index.pug
+
+
+
+mixin careerVacancyForm({dataUrlFrom="", dataUrlDescr="", title="", text="", dataType=""}={})
+    section.careerVacancyForm
+        +infoBlock({title, text, className: "careerVacancyForm__textBlock", isH1: true})
+        +formVacancyNotFound({dataUrlFrom, dataUrlDescr, withSubtitle: false, className: "careerVacancyForm__form", formId: "#careerVacancyPageForm", dataType: dataType})
+        img(loading="lazy" class="careerVacancyForm__lines", src="%VITE_ROOT_IMAGES%/lines-right-2.png", alt="фоновые линии")

@@ -1,0 +1,5 @@
+mixin navigateButton(className="", classNameTitle="")
+  button( class=`navigateButton ${className}`, type='button', aria-label='Перейти')
+    span(class=`navigateButton__title ${classNameTitle}`) Подробнее
+    include ../../../public/icons/arrow-link.svg
+

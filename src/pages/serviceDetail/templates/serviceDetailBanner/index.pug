@@ -1,0 +1,13 @@
+include ../../../../components/InfoBlock/index.pug
+include ../../../../components/InfoCard/index.pug
+include ../../../../components/Banner/index.pug
+
+mixin serviceDetailBanner({title="", text="", upTitle="", infoCards=[], cardTitle=""})
+	section.serviceDetailBanner
+		+banner()
+			+infoBlock({upTitle, title, text, className: "serviceDetailBanner__textBlock", classNameTitle: "serviceDetailBanner__textBlockTitle", classNameText: "serviceDetailBanner__textBlockText", classNameUpTitle: "serviceDetailBanner__textBlockUpTitle", isH1: true})
+			.serviceDetailBanner__cards
+				h4.serviceDetailBanner__cardsTitle #{cardTitle}
+				.serviceDetailBanner__cardsContent
+					each val in infoCards
+						+infoCard(val)

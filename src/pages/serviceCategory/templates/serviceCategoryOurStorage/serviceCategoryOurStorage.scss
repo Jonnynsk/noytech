@@ -1,0 +1,81 @@
+@import "../../../../styles/variables";
+@import "../../../../styles/mixins";
+
+.serviceCategoryOurStorage {
+  width: 100%;
+  display: flex;
+  background-color: $background-super-dark;
+  background-image: url("#{$folder-images}/storage-background.jpg");
+  background-repeat: no-repeat;
+  background-position: right bottom;
+  padding: 92px $paddings-desktop-horizontal;
+  flex-direction: column;
+
+  &__textBlockTitle {
+    color: $text-white;
+    padding: 0;
+    margin-bottom: 64px;
+
+    @include tablet-size {
+      margin-bottom: 40px;
+    }
+
+    @include mobile-size {
+      margin-bottom: 24px;
+    }
+  }
+
+  &__textBlockText {
+    color: $text-white;
+  }
+
+  &__imgWrapper {
+    height: 500px;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    @include tablet-size {
+      height: 586px;
+      width: 100%;
+    }
+
+    @include mobile-size {
+      height: 492px;
+      width: 100%;
+    }
+  }
+
+  &__img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    object-position: right 0px bottom -85px;
+
+    @include tablet-size {
+      object-position: right 0px bottom 0px;
+    }
+  }
+  @include tablet-size {
+    padding: 64px $paddings-laptop-horizontal;
+  }
+
+  @include mobile-size {
+    padding: 40px $paddings-mobile-horizontal;
+  }
+}
+
+.withBannerContentDefault {
+  padding: 40px 64px;
+
+  @include tablet-size {
+    padding: 40px 24px;
+  }
+
+  @include mobile-size {
+    padding: 40px 12px;
+  }
+}

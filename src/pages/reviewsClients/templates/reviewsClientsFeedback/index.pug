@@ -1,0 +1,12 @@
+include ../../../../components/Form/FormFeedback/index.pug
+
+
+mixin reviewsClientsFeedback({title=""}={})
+    // # Связаться с нами START
+    section.reviewsClientFeedback
+        h2.reviewsClientFeedback__title #{title}
+        // @interactive Форма обратной связи
+        +formFeedback({dataUrlFrom: "", dataUrlDescr: "", className: "reviewsClientFeedback__form", formId: "#js-reviewsClientFeedback__form", formDataType:"formfeedback-review-clients"})
+        img(src="%VITE_ROOT_IMAGES%/dots2.png", class="reviewsClientFeedback__dots", loading="lazy")
+
+    // # Связаться с нами END

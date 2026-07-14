@@ -1,0 +1,37 @@
+mixin dimensionsInput( {placeholder="", type="text", error ="", name="", maxLength=undefined, id="", idErrorText="", className="", classNativeInputWrap="", textArea=false, errorIsRelative=false, triple=false, names={}, ids={}}={})
+    div(class={dimensionsInput: true,
+        dimensionsInput_triple: Boolean(triple),
+        input_error: Boolean(error),
+        [className]: Boolean(className),
+        })
+        if triple
+            .dimensionsInput__group
+                input(type=type
+                    name=(names.length || 'length')
+                    placeholder="м"
+                    maxlength=5
+                    class=`dimensionsInput__nativeInput ${classNativeInputWrap}`
+                    id=(ids.length || '')
+                    inputmode="decimal"
+                    autocomplete="off",)
+                img(src="%VITE_ROOT_ICONS%/close-grey.svg" alt="close" loading="lazy" width="16" height="16")
+                input(type=type
+                    name=(names.width || 'width')
+                    placeholder="м"
+                    maxlength=6
+                    class=`dimensionsInput__nativeInput ${classNativeInputWrap}`
+                    id=(ids.width || '')
+                    inputmode="decimal"
+                    autocomplete="off")
+                img(src="%VITE_ROOT_ICONS%/close-grey.svg" alt="close" loading="lazy" width="16" height="16")
+                input(type=type
+                    name=(names.height || 'height')
+                    placeholder="м"
+                    maxlength=6
+                    class=`dimensionsInput__nativeInput ${classNativeInputWrap}`
+                    id=(ids.height || '')
+                    inputmode="decimal"
+                    autocomplete="off")
+            span(class="dimensionsInput__label dimensionsInput__label_show") #{placeholder}
+
+        span(class={dimensionsInput__errorText: true, dimensionsInput__errorText_relative: errorIsRelative}, id=idErrorText) #{error}

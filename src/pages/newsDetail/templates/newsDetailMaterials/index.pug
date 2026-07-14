@@ -1,0 +1,9 @@
+include ../../../../components/Button/index.pug
+include ../../../../components/NewsCard/index.pug
+
+mixin newsDetailMaterials({usefulNewsList=[], buttonShowMore=null}={})
+    section.newsDetailMaterials
+        h2.newsDetailMaterials__title Полезные материалы и мероприятия
+        div.newsDetailMaterials__news
+            each val in usefulNewsList
+                +newsCard(val)

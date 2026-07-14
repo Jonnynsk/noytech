@@ -1,0 +1,6 @@
+include ../FormInternship/index.pug
+include ../../ModalForm/index.pug
+
+mixin modalInternship({formId="", dataType="", dataUrlFrom="", dataUrlDescr=""})
+	+modalForm({title: "Анкета на стажировку", className: "modalInternship js-modalInternship", classNameClose:"js-modalInternship__closeButton"})
+		+formInternship({dataUrlFrom, dataUrlDescr, formId, dataType, captchaId: "modalInternshipCaptcha"})

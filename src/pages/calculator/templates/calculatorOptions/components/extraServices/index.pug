@@ -1,0 +1,8 @@
+include ../../../../../../components/Checkbox/index.pug
+
+mixin extraServices({className=""}={})
+    .extraServices(class=className)
+      .extraServices__title Дополнительные услуги
+      .extraServices__servicesList.js-extraServices__servicesList
+        each val in services 
+          +checkbox({...val, classNameGap: "extraServices__checkbox", classNameText: "extraServices__checkboxText"}) 

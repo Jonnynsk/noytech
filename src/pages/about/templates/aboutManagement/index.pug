@@ -1,0 +1,22 @@
+include ./components/managerCard/index.pug
+include ../../../../components/Button/index.pug
+
+
+mixin aboutManagement({title="", managers=[]}={}) 
+    // # Наше руководство START
+    section.aboutManagement
+        h2.aboutManagement__title #{title}
+        // $list Список руководителей
+        ul.aboutManagement__list.js-aboutManagement__list
+            each val in managers 
+                //$list-elem Карточка руководителя START
+                li
+                    +managerCard({...val})
+                //Карточка руководителя END
+                //- @TODO: не делаем кнопку в первом спринте
+                //- +button({buttonType: "primary", title: "Вся команда", className: "aboutManagement__button"})
+
+    // # Наше руководство END
+
+
+

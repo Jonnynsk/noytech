@@ -1,0 +1,154 @@
+@import "src/styles/variables.scss";
+@import "src/styles/mixins";
+
+.calculatorOptions {
+  border-radius: 16px;
+  background-color: $background-white;
+  padding: 32px;
+  position: relative;
+
+  @include tablet-size {
+    padding: 24px;
+  }
+
+  @include mobile-size {
+    padding: 16px;
+  }
+
+  &__imageCalc {
+    position: absolute;
+    top: 31px;
+    right: 32px;
+    pointer-events: none;
+
+    @include tablet-size {
+      display: none;
+    }
+  }
+
+  &__imageCalcLines {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    pointer-events: none;
+
+    @include tablet-size {
+      display: none;
+    }
+  }
+
+  &__destination {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  &__title {
+    @include text-medium($background-super-dark);
+  }
+
+  &__selects {
+    display: flex;
+    gap: 8px;
+    margin-top: 15px;
+
+    @media (max-width: 455px) {
+      flex-direction: column;
+      gap: 24px;
+    }
+  }
+
+  &__selectBlock {
+    max-width: 356px;
+    width: 100%;
+  }
+
+  &__select {
+    height: 56px;
+  }
+
+  &__radioButtons {
+    margin-top: 24px;
+  }
+
+  &__characteristics {
+    margin-top: 40px;
+  }
+
+  &__tabsWrapper {
+    margin-block: 16px 40px;
+  }
+
+  &__tab {
+
+    @media (max-width: 455px) {
+      box-sizing: border-box;
+      width: calc((100% - 8px) / 2);
+
+      .js-tabs__tabLabel {
+        font-size: 0;
+      }
+
+      .js-tabs__tabLabel::after {
+        content: attr(data-title-short);
+        font-size: 16px;
+        line-height: 24px;
+      }
+    }
+  }
+
+  &__extraServices {
+    margin-top: 40px;
+  }
+
+  &__subtitle {
+    @include h5($text-main);
+  }
+
+  &__generalInputs {
+    display: flex;
+    gap: 8px;
+    margin-top: 24px;
+  }
+
+  &__inputWrap {
+    max-width: 192px;
+  }
+
+  &__dimensionsInputs {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 24px;
+  }
+
+  &__dimensionsInputs .calculatorOptions__inputWrap {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  &__morePlaceButton {
+    margin-top: 24px;
+  }
+
+  &__request {
+    margin-top: 40px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    @media (max-width: 455px) {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  &__requestError {
+    @include text-small($error);
+    display: none;
+
+    &_visible {
+      display: inline-block;
+    }
+  }
+}

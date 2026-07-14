@@ -1,0 +1,6 @@
+include ../../../../components/InfoBlock/index.pug
+
+mixin mainManagement(buttonManagement)
+    section.mainManagement
+        +infoBlock({title: "управление цепями поставок", text: "Откройте новые возможности вашей цепи поставок  с помощью комплексного анализа, выявляющего потенциальные пути ее оптимизации", className: "mainManagement__infoBlock", classNameTitle: "mainManagement__title", classNameText: "mainManagement__text", buttonValues: buttonManagement})
+

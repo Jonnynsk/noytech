@@ -1,0 +1,82 @@
+.servicesStatistics {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 80px 24px;
+  position: relative;
+  overflow-x: hidden;
+
+  @media (max-width: $tablet-breakpoint) {
+    padding-inline: $paddings-laptop-horizontal;
+    padding-block: 64px 40px;
+  }
+
+  @media (max-width: $mobile-breakpoint) {
+    padding-inline: $paddings-mobile-horizontal;
+    padding-block: 40px 24px;
+  }
+
+  &__top {
+    display: flex;
+    z-index: 1;
+  }
+
+  &__title {
+    @include h1;
+    max-width: 780px;
+    text-transform: uppercase;
+    padding: 100px 0 106px 40px;
+
+    @media (max-width: $tablet-breakpoint) {
+      @include subtitle($text-main);
+      padding: 0 0 40px 0;
+      max-width: 370px;
+    }
+
+    @media (max-width: $mobile-breakpoint) {
+      padding: 0 0 24px 0;
+    }
+  }
+
+  &__statistics {
+    position: relative;
+    z-index: 2;
+  }
+
+  &__square {
+    position: absolute;
+    z-index: 3;
+    width: max-content;
+    height: max-content;
+    top: -115px;
+    right: 10px;
+
+    @media (max-width: $tablet-breakpoint) {
+      top: -36px;
+      right: 19px;
+      transform: scale(1.125);
+    }
+
+    @media (max-width: 630px) {
+      display: none;
+    }
+  }
+
+  &__dots {
+    position: absolute;
+    top: 114px;
+    right: 43px;
+    z-index: 1;
+
+    @media (max-width: $tablet-breakpoint) {
+      transform: scale(0.5);
+      right: -241px;
+      top: -18px;
+    }
+
+    @media (max-width: 630px) {
+      right: -333px;
+      top: 18px;
+    }
+  }
+}

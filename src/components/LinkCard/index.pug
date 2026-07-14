@@ -1,0 +1,9 @@
+include ../NavigateButton/NavigateButtonAnimate/index.pug
+
+mixin linkCard({title="", icon="", buttonClassName="", buttonTitle="", dataTypeButton=""})
+  div(class="linkCard js-linkCard")
+    div.linkCard__upperPart
+      img(loading="lazy" src=icon, alt="иконка", class="linkCard__icon")
+      +navigateButtonAnimate({className: `linkCard__button ${buttonClassName}`, buttonTitle: buttonTitle || "Подробнее", dataType: dataTypeButton})
+    h3.linkCard__title #{title}
+

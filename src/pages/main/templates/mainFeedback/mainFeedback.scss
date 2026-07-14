@@ -1,0 +1,52 @@
+.mainFeedback {
+  background-color: $background-blue-bg;
+  padding-block: 75px 91px;
+  position: relative;
+
+  @media only screen and (max-width: $tablet-breakpoint) {
+    padding-block: 48px 64px;
+  }
+
+  @media only screen and (max-width: $mobile-breakpoint) {
+    padding-block: 22px 40px;
+  }
+
+  &__title {
+    @include h1;
+    text-transform: uppercase;
+
+    @media only screen and (max-width: $tablet-breakpoint) {
+      @include subtitle($text-main);
+    }
+
+    @media only screen and (max-width: $mobile-breakpoint) {
+      max-width: 240px;
+    }
+  }
+
+  &__form {
+    padding-inline: $paddings-desktop-horizontal;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+
+    @media only screen and (max-width: $tablet-breakpoint) {
+      padding-inline: $paddings-laptop-horizontal;
+    }
+
+    @media only screen and (max-width: $mobile-breakpoint) {
+      padding-inline: $paddings-mobile-horizontal;
+      gap: 24px;
+    }
+  }
+
+  &__dots {
+    position: absolute;
+    right: -1px;
+    bottom: 0px;
+
+    @media only screen and (max-width: $tablet-breakpoint) {
+      display: none;
+    }
+  }
+}

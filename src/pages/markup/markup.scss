@@ -1,0 +1,62 @@
+@import "src/styles/variables.scss";
+@import "src/styles/mixins.scss";
+@import "src/styles/global.scss";
+
+@import "src/components/Input/input.scss";
+@import "src/components/InfoBlock/infoBlock.scss";
+@import "src/components/InfoCard/infoCard.scss";
+@import "src/components/ExtraCard/extraCard.scss";
+@import "src/components/Breadcrumbs/breadcrumbs.scss";
+@import "src/components/Breadcrumb/breadcrumb.scss";
+@import "src/components/Path/path.scss";
+@import "src/components/SliderButton/sliderButton.scss";
+@import "src/components/Button/button.scss";
+@import "src/components/ReviewCard/reviewCard.scss";
+@import "src/components/Tag/tag.scss";
+@import "src/components/ServiceCard/serviceCard.scss";
+@import "src/components/NavigateButton/navigateButton.scss";
+@import "src/components/Layout/Header/index.scss";
+@import "src/components/Layout/Footer/index.scss";
+@import "src/components/Layout/layout.scss";
+@import "src/components/Menu/menu.scss";
+
+// layout --->
+@import "src/components/Layout/Header/index.scss";
+@import "src/components/Layout/Footer/index.scss";
+@import "src/components/MenuItem/menuItem.scss";
+@import "src/components/MenuSelect/menuSelect.scss";
+// <--- layout
+
+.markup {
+  @include container;
+  display: flex;
+  flex-direction: column;
+  padding-top: 160px;
+
+  @include tablet-size {
+    padding-inline: $paddings-laptop-horizontal;
+    margin-block: 24px;
+    padding-top: 120px;
+  }
+
+  @include mobile-size {
+    padding-inline: $paddings-mobile-horizontal;
+    padding-top: 100px;
+  }
+
+  h1 {
+    @include h1;
+  }
+
+  .markupLink {
+    @include h3;
+    text-decoration: underline;
+    margin-bottom: 24px;
+
+    @include withDesktopHover {
+      &:hover {
+        color: $text-blue;
+      }
+    }
+  }
+}

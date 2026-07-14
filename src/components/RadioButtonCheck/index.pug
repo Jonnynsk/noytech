@@ -1,0 +1,8 @@
+mixin radioButtonCheck({title="", idInput="", radioLink="", className="", classNameLink=""}={})
+    if radioLink
+        div(class={radioButtonCheck: true, [className]: Boolean(className)})
+            a(class={radioButtonCheck__link: true, [classNameLink]: Boolean(classNameLink)}, href=radioLink) #{title}
+    else
+        div(class={radioButtonCheck: true, [className]: Boolean(className)})
+            input(class="radioButtonCheck__hiddenInput", id=idInput, checked=false, type="radio")
+            label(class="radioButtonCheck__title", for=idInput) #{title}

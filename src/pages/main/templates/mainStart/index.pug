@@ -1,0 +1,9 @@
+include ../../../../components/InfoBlock/index.pug
+
+mixin mainStart()
+    section.mainStart
+        img(src="%VITE_ROOT_IMAGES%/dots.png", alt="dots", loading="lazy", class="mainStart__dots")
+        img(src="%VITE_ROOT_IMAGES%/startNoytech.png", alt="noytech", loading="lazy", class="mainStart__noytech")
+        img(src="%VITE_ROOT_IMAGES%/startNoytechMobile.png", alt="noytech", loading="lazy", class="mainStart__noytechMobile")
+        +infoBlock({title: "Начните работу с noytech", text: "Команда работает по принципу «одного окна», где у каждого клиента есть персональный менеджер, нацеленный на поиск лучшего варианта", className: "mainStart__infoBlock", classNameText: "mainStart__text"})
+

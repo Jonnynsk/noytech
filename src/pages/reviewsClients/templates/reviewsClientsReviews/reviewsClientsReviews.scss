@@ -1,0 +1,91 @@
+.reviewsClientsReviews {
+  width: 100%;
+  padding-inline: $paddings-desktop-horizontal;
+  padding-block: 0 80px;
+
+  @include tablet-size {
+    padding-inline: $paddings-laptop-horizontal;
+    padding-block: 0 64px;
+  }
+
+  @include mobile-size {
+    padding-inline: $paddings-mobile-horizontal;
+    padding-block: 0 40px;
+  }
+
+  &__title {
+    @include h1;
+    text-transform: uppercase;
+    margin: 24px 0 40px 0;
+
+    @include tablet-size {
+      @include subtitle($text-main);
+      margin: 24px 0;
+    }
+  }
+
+  &__filters {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 40px;
+
+    @media (max-width: $tablet-mobile-between-2-breakpoint) {
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 24px;
+      gap: 16px;
+    }
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-bottom: 24px;
+
+    @include tablet-size {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px 24px;
+    }
+
+    @media (max-width: $tablet-mobile-middle-breakpoint) {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    @media (max-width: $tablet-mobile-between-2-breakpoint) {
+      gap: 16px;
+    }
+  }
+
+  &__select {
+    max-width: 210px;
+
+    @include tablet-size {
+      max-width: 348px;
+    }
+
+    @include tablet-size {
+      max-width: 352px;
+    }
+  }
+
+  &__buttonMore {
+    padding: 12px 24px;
+
+    @include tablet-size {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+  }
+
+  &__breadcrumbsContainer {
+    @include tablet-size {
+      overflow-y: hidden;
+      overflow-x: scroll;
+    }
+  }
+}

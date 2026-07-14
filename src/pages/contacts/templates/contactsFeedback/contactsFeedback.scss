@@ -1,0 +1,92 @@
+.contactsFeedback {
+  padding-block: 76px 91px;
+  position: relative;
+  padding-inline: $paddings-desktop-horizontal;
+
+  @media only screen and (max-width: $tablet-breakpoint) {
+    padding-block: 46px 64px;
+    padding-inline: $paddings-laptop-horizontal;
+  }
+
+  @media only screen and (max-width: $mobile-breakpoint) {
+    padding-block: 6px 40px;
+    padding-inline: $paddings-mobile-horizontal;
+  }
+
+  &__title {
+    @include h1;
+    text-transform: uppercase;
+
+    @media only screen and (max-width: $tablet-breakpoint) {
+      @include subtitle($text-main);
+    }
+  }
+
+  &__text {
+    @include text-medium($text-dark-grey);
+    max-width: 706px;
+    margin: 24px 0;
+
+    @media only screen and (max-width: $tablet-breakpoint) {
+      @include text-small($text-dark-grey);
+    }
+
+    @media only screen and (max-width: $mobile-breakpoint) {
+      margin: 16px 0 24px 0;
+    }
+  }
+
+  &__lines {
+    position: absolute;
+    right: 0;
+    bottom: -23px;
+    z-index: -1;
+
+    @media only screen and (max-width: $tablet-breakpoint) {
+      display: none;
+    }
+  }
+
+  &__formCooperationApplicaion {
+    margin-top: 40px;
+
+    @media only screen and (max-width: $mobile-breakpoint) {
+      margin-top: 24px;
+    }
+  }
+
+  &__formFeedbackSuggestions {
+    display: none;
+    margin-top: 40px;
+
+    @media only screen and (max-width: $mobile-breakpoint) {
+      margin-top: 24px;
+    }
+  }
+
+  &__formVacancy {
+    display: none;
+    margin-top: 40px;
+
+    @media only screen and (max-width: $mobile-breakpoint) {
+      margin-top: 24px;
+    }
+  }
+
+  &__formInternship {
+    display: none;
+    margin-top: 40px;
+
+    @media only screen and (max-width: $mobile-breakpoint) {
+      margin-top: 24px;
+    }
+  }
+
+  .formCooperationApplication__button,
+  .formVacancyNotFound__button,
+  .formInternship__button,
+  .formFeedbackSuggestions__button {
+    width: max-content;
+    max-width: 100%;
+  }
+}

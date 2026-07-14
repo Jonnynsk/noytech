@@ -1,0 +1,9 @@
+include ../../../../components/InfoBlock/index.pug
+include ../../../../components/LinkCard/index.pug
+
+mixin serviceCategoryOthers({title="", text="", serviceCards=[]})
+	section.serviceCategoryOthers
+		+infoBlock({title, text, className: "serviceCategoryOthers__textBlock", classNameTitle: "serviceCategoryOthers__textBlockTitle",classNameText: "serviceCategoryOthers__textBlockText", isH1: true})
+		div(class={serviceCategoryOthers__cards: true, serviceCategoryOthers__cards_matchTwo: serviceCards.length <= 4, serviceCategoryOthers__cards_matchThree: serviceCards.length > 4})
+			each val in serviceCards
+				+linkCard(val)

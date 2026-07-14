@@ -1,0 +1,13 @@
+include ../../../../components/InfoBlock/index.pug
+include ../../../../components/InfoBlock/index.pug
+include ../../../../components/Path/index.pug
+
+mixin aboutHistory({title="", text="", historyList=[]}={})
+    // # История развития START
+    section.aboutHistory 
+        +infoBlock({title, text, className: "aboutHistory__info", classNameText: "aboutHistory__infoText"})
+        // $list список лет
+        +path({items: historyList, widthItem: 304, columnGap: 32, transferEveryFour: true, isSizeLarge: true})
+
+    // # История развития END
+

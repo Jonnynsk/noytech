@@ -1,0 +1,24 @@
+include ../../components/Layout/index.pug
+include ../../components/Popup/index.pug
+include ../../components/BreadcrumbsSection/index.pug
+include ../../components/Form/FormCooperationApplication/modalCooperationApplication.pug
+
+include ./templates/reviewsClientsReviews/index.pug
+include ./templates/reviewsClientsFeedback/index.pug
+
+- const breadcrumbs = [{title: "Главная страница", last: false}, {title: "О компании", last: false}, {title: "Отзывы", last: true}]
+- const review = {image:"images/mock/news/1.jpg", avatar: "images/mock/ava1.jpg", name: "Ирина Фламенская", jobTitle: "Сотрудник компании",  text:"Команда 3 курса бакалавриата «Логистика в торговой деятельности» в составе: Егор Пичугин (капитан), Алина Кашкина, Виктория Зелинская, , Дмитрий Ружич и Елена Хван стала победителем IX Международного межвузовского студенческого турнира по логистике на английском языке.", tags:[{title: "Складская логистика", background: "blue"},{title: "#отзыв_о_компании", background: "white"}, {title: "#fashion", background: "grey"}, ]};
+- const review1 = {image:"images/mock/news/1.jpg", avatar: "images/mock/ava1.jpg", name: "Ирина Фламенская", jobTitle: "Сотрудник компании",  text:"Команда 3 курса бакалавриата «Логистика в торговой деятельности» в составе: Егор Пичугин (капитан), Алина Кашкина, Виктория Зелинская, , Дмитрий Ружич и Елена Хван стала победителем IX Международного межвузовского студенческого турнира по логистике на английском языке.", tags:[{title: "Складская логистика", background: "blue"}, {title: "Складская логистика", background: "blue"}]};
+- const review2 = {image:"images/mock/news/1.jpg", avatar: "images/mock/ava1.jpg", name: "Ирина Фламенская", jobTitle: "Сотрудник компании",  text:"Команда 3 курса бакалавриата «Логистика в торговой деятельности» в составе: Егор Пичугин (капитан), Алина Кашкина, Виктория Зелинская, , Дмитрий Ружич и Елена Хван стала победителем IX Международного межвузовского студенческого турнира по логистике на английском языке.", tags:[{title: "Складская логистика", background: "blue"}]};
+- const review3 = {image:"images/mock/news/1.jpg", avatar: "images/mock/ava1.jpg", name: "Ирина Фламенская", jobTitle: "Сотрудник компании",  text:"Команда 3 курса бакалавриата «Логистика в торговой деятельности» в составе: Егор Пичугин (капитан), Алина Кашкина, Виктория Зелинская, , Дмитрий Ружич и Елена Хван стала победителем IX Международного межвузовского студенческого турнира по логистике на английском языке.", tags:[{title: "Складская логистика", background: "blue"}]};
+- const review4 = {image:"images/mock/news/1.jpg", avatar: "images/mock/ava1.jpg", name: "Ирина Фламенская", jobTitle: "Сотрудник компании",  text:"Команда 3 курса бакалавриата «Логистика в торговой деятельности» в составе: Егор Пичугин (капитан), Алина Кашкина, Виктория Зелинская, , Дмитрий Ружич и Елена Хван стала победителем IX Международного межвузовского студенческого турнира по логистике на английском языке.", tags:[{title: "Складская логистика", background: "blue"}]};
+- const review5 = {image:"images/mock/news/1.jpg", avatar: "images/mock/ava1.jpg", name: "Ирина Фламенская", jobTitle: "Сотрудник компании",  text:"Команда 3 курса бакалавриата «Логистика в торговой деятельности» в составе: Егор Пичугин (капитан), Алина Кашкина, Виктория Зелинская, , Дмитрий Ружич и Елена Хван стала победителем IX Международного межвузовского студенческого турнира по логистике на английском языке.", tags:[{title: "Складская логистика", background: "blue"}]};
+
++layout()
+    .reviewsClients
+        +breadcrumbsSection({breadcrumbList: breadcrumbs})
+        +reviewsClientsReviews({title: "Отзывы клиентов", list: [review, review1,review2,review3, review4, review5], breadcrumbs})
+        +reviewsClientsFeedback({title: "Оставить отзыв"})
+        +modalCooperationApplication({dataUrlFrom: "", dataUrlDescr: "", formDataType: "header-form-reviewsClient",formId: "#applicationForCooperationForm",className: "reviewsClients__cooperationApplicationPopup js-reviewsClients__cooperationApplicationPopup"})
+        +popup({title: "Ваш запрос успешно отправлен", className: "js-resultPopupConfirm"})
+        +popup({title: "Ошибка при отправке", type: "error", className: "js-resultPopupError"})

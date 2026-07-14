@@ -1,0 +1,41 @@
+.servicesTender {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding-inline: $paddings-desktop-horizontal;
+  padding-block: 140px 168px;
+  background-color: $background-blue-bg;
+
+  @media (max-width: $tablet-breakpoint) {
+    padding-inline: $paddings-laptop-horizontal;
+    padding-block: 64px;
+  }
+
+  @media (max-width: $mobile-breakpoint) {
+    padding-inline: $paddings-mobile-horizontal;
+    padding-block: 40px;
+  }
+
+  &__info {
+    max-width: 850px;
+  }
+
+  &__linesImg {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+
+    @media (max-width: $tablet-breakpoint) {
+      display: none;
+    }
+  }
+
+  &__button {
+    @media (max-width: $tablet-breakpoint) {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+  }
+}

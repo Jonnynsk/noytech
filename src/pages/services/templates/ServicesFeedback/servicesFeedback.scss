@@ -1,0 +1,50 @@
+.servicesFeedback {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background-color: $background-dark-grey;
+  padding-inline: $paddings-desktop-horizontal;
+  padding-block: 92px;
+
+  @media (max-width: $tablet-breakpoint) {
+    padding-inline: $paddings-laptop-horizontal;
+    padding-block: 64px;
+  }
+
+  @media (max-width: $mobile-breakpoint) {
+    padding-inline: $paddings-mobile-horizontal;
+    padding-block: 40px;
+  }
+
+  &__title {
+    @include h1($text-white);
+    text-transform: uppercase;
+    margin-bottom: 40px;
+
+    @media (max-width: $tablet-breakpoint) {
+      @include subtitle($text-white);
+      text-wrap: balance;
+    }
+
+    @media (max-width: $mobile-breakpoint) {
+      margin-bottom: 24px;
+    }
+  }
+
+  &__form {
+    position: relative;
+    z-index: 2;
+  }
+
+  &__dots {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    z-index: 1;
+
+    @media (max-width: $tablet-breakpoint) {
+      display: none;
+    }
+  }
+}

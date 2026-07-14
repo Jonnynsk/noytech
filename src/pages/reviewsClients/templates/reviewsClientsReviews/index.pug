@@ -1,0 +1,20 @@
+include ../../../../components/Select/index.pug
+include ../../../../components/ReviewBigCard/index.pug
+include ../../../../components/Button/index.pug
+
+
+mixin reviewsClientsReviews({title="", list=[], breadcrumbs=[]}={})
+    // # Отзывы клиентов START
+    section.reviewsClientsReviews
+        h1.reviewsClientsReviews__title #{title}
+        .reviewsClientsReviews__filters 
+            +select({className: "reviewsClientsReviews__select", val:{placeholder: "Услуги", options: []}})
+            +select({className: "reviewsClientsReviews__select", val:{placeholder: "Отрасли", options: []}})
+        // $list Список отзывов
+        .reviewsClientsReviews__list
+            each val in list 
+                // $list-elem Отзыв
+                +reviewBigCard({...val})
+        +button({buttonType: "primary", title: "Показать еще", className: "reviewsClientsReviews__buttonMore"})
+
+    // # Отзывы клиентов END

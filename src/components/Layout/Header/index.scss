@@ -1,0 +1,366 @@
+.header__overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s;
+
+  &.is-active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+.header {
+  width: 100%;
+  max-width: 1312px;
+  position: fixed;
+  top: 8px;
+  left: 50%;
+  transform: translate(-50%, 0);
+  background-color: #ffffffde;
+  backdrop-filter: blur(1px);
+  -webkit-backdrop-filter: blur(1px);
+  padding-inline: 24px;
+  padding-block: 16px;
+  border-radius: 16px;
+  transition: transform 0.3s ease-in-out;
+  z-index: 100;
+
+  &_search {
+    border-radius: 16px 16px 0 0;
+  }
+
+  &_active {
+    max-width: 1400px;
+    background-color: $background-main;
+    border-radius: 16px 16px 0 0;
+  }
+
+  @include tablet-size {
+    padding-inline: 16px;
+    padding-block: 7.5px;
+    max-width: 724px;
+  }
+
+  @include mobile-size {
+    padding-inline: 8px;
+    padding-block: 8px;
+    border-radius: 12px;
+    max-width: 351px;
+
+    &_active {
+      border-radius: 12px 12px 0 0;
+    }
+  }
+
+  &__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+
+    @media only screen and (max-width: 1205px) {
+      gap: 12px;
+    }
+
+    @media only screen and (max-width: $tablet-breakpoint) {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+  }
+
+  &__logo {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    margin-top: -2px;
+
+    @media only screen and (max-width: $tablet-breakpoint) {
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    @include tablet-size {
+      gap: 0;
+    }
+
+    &_active {
+      padding-right: 50px;
+    }
+
+    &::before {
+      content: "";
+      width: 1px;
+      height: 17px;
+      background: $background-dark-grey;
+      position: absolute;
+      top: 15px;
+      left: 184px;
+
+      @media only screen and (max-width: 1250px) {
+        left: 176px;
+      }
+
+      @media only screen and (max-width: 1205px) {
+        left: 172px;
+      }
+
+      @include tablet-size {
+        left: 160px;
+        top: 13px;
+      }
+
+      @include mobile-size {
+        display: none;
+      }
+    }
+
+    a {
+      margin-top: 3px;
+    }
+  }
+
+  &__logoImage {
+    @media only screen and (max-width: $tablet-breakpoint) {
+      display: none;
+    }
+  }
+
+  &__logoImageAdaptive {
+    display: none;
+
+    @media only screen and (max-width: $tablet-breakpoint) {
+      display: block;
+    }
+  }
+
+  &__slogan {
+    @include text-small($text-dark-grey);
+    font-size: 13px;
+    line-height: 19px;
+    position: relative;
+    transition:
+      opacity 0.3s ease-in-out,
+      visibility 0.3s ease-in-out;
+    opacity: 1;
+    visibility: visible;
+
+    @media only screen and (max-width: $tablet-breakpoint) {
+      @include text-small($text-dark-grey);
+    }
+
+    @include tablet-size {
+      font-size: 11.34px;
+    }
+
+    @include mobile-size {
+      font-size: 12px;
+    }
+  }
+
+  &__controls {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+
+    @media only screen and (max-width: $tablet-breakpoint) {
+      display: none;
+    }
+
+    &_active {
+      width: 100%;
+      justify-content: flex-end;
+      flex-shrink: 1;
+    }
+  }
+
+  &__controlsAdaptive {
+    display: none;
+
+    @media only screen and (max-width: $tablet-breakpoint) {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+  }
+
+  &__headerAdaptiveButton {
+    padding: 12px 12px;
+
+    span span svg:last-of-type {
+      display: none;
+    }
+
+    @include tablet-size {
+      padding: 10px 10px;
+    }
+
+    @include mobile-size {
+      padding: 12px 12px;
+    }
+  }
+
+  &__requestButton {
+    padding: 12px 32px;
+    flex-shrink: 0;
+
+    @media only screen and (max-width: 1205px) {
+      padding: 12px 20px;
+    }
+  }
+
+  &__searchButton {
+    padding: 12px 20px;
+
+    @media only screen and (max-width: $tablet-breakpoint) {
+      padding: 11px;
+    }
+
+    &:hover {
+      opacity: 0.8;
+    }
+
+    &_activeBackground {
+      background-color: $background-white;
+    }
+
+    &_active {
+      display: none;
+    }
+  }
+
+  &__searchButtonGap {
+    gap: 6px;
+
+    @media only screen and (max-width: $tablet-breakpoint) {
+      gap: 0px;
+    }
+  }
+
+  &__select {
+    width: 59px;
+    margin-inline: 16px 0;
+    flex-shrink: 0;
+
+    @media only screen and (max-width: $tablet-breakpoint) {
+      display: none;
+    }
+
+    &_active {
+      margin-inline: 16px;
+    }
+  }
+
+  &__closeMenuButton {
+    display: none;
+
+    &:hover {
+      opacity: 0.8;
+    }
+
+    &_active {
+      display: block;
+      padding: 0;
+    }
+  }
+
+  &__searchInputMenuWrapper {
+    display: none;
+
+    &_active {
+      display: block;
+      width: 100%;
+      max-width: 809px;
+    }
+  }
+
+  &__burgerButton {
+    padding: 12px 16.5px;
+    background-color: $background-main;
+    margin-left: 1.4%;
+
+    &:hover {
+      opacity: 0.8;
+    }
+
+    span span svg:last-of-type {
+      display: none;
+    }
+
+    @media only screen and (max-width: $tablet-breakpoint) {
+      display: none;
+    }
+
+    &_active {
+      display: none;
+    }
+  }
+
+  &__burgerButtonGap {
+    gap: 10px;
+  }
+
+  &__burgerButtonText {
+    .button__text {
+      @include text-small($text-main);
+    }
+  }
+
+  &__navigation {
+    display: flex;
+    gap: 14px;
+    background-color: $background-main;
+    border-radius: 16px;
+    padding: 3px 24px;
+
+    @media only screen and (max-width: 1245px) {
+      max-width: 600px;
+      overflow-x: auto;
+    }
+
+    @include tablet-size {
+      max-width: 451px;
+      overflow-x: auto;
+      display: flex;
+      flex-wrap: nowrap;
+      padding: 0px 11px;
+      gap: 9px;
+      margin-left: 16px;
+    }
+
+    @include tablet-mobile-between-size {
+      display: none;
+    }
+
+    &_active {
+      display: none;
+    }
+  }
+
+  &__menu {
+    display: none;
+    position: absolute;
+    top: 80px;
+    left: 0;
+    z-index: 101;
+
+    @include tablet-size {
+      top: 56px;
+      width: 100%;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+    }
+
+    @include mobile-size {
+      top: 60px;
+    }
+  }
+
+  &__selectOptionWrapper {
+    z-index: $header-lang-z-index;
+  }
+}

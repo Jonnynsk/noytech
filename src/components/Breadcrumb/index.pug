@@ -1,0 +1,9 @@
+mixin breadcrumb(val)
+    li(class={breadcrumb: true, [val.className]: Boolean(val.className)})
+        if val.last
+            span(class={breadcrumb__last: true, 'js-breadcrumb__last': true, [val.classNameLast]: Boolean(val.classNameLast)}) #{val.title}
+        else 
+            if val.isButton 
+                button(class={breadcrumb__link: true, [val.classNameButton]: Boolean(val.classNameButton)}, id=val.buttonId) #{val.title}
+            else
+                a(class='breadcrumb__link' href="/") #{val.title}

@@ -1,0 +1,17 @@
+include ../Button/index.pug
+
+mixin infoBlock({upTitle="", title="", text="", className="", classNameTitle="", classNameText="", classNameUpTitle="", buttonValues=null, isH1 = false, isH2 = false, id=""}={})
+  div(id=id class=`infoBlock ${className}`)
+    if upTitle
+      h5(class=`infoBlock__title ${classNameUpTitle}`) #{upTitle}
+    if isH1
+      h1(class=`infoBlock__title ${classNameTitle}`) #{title}
+    else if isH2
+      h2(class=`infoBlock__title ${classNameTitle}`) #{title}
+    else
+      h2(class=`infoBlock__title ${classNameTitle}`) #{title}
+    if text
+      p(class=`infoBlock__text ${classNameText}`) #{text}
+    if buttonValues
+      // @interactive
+      +button(buttonValues)

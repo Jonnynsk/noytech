@@ -1,0 +1,6 @@
+include ../FormCalculatorOversized/index.pug
+include ../../ModalForm/index.pug
+
+mixin modalCalculatorOversized({className="", formId="", formDataType="", dataUrlFrom="", dataUrlDescr="", typesOfCargo=[]})
+	+modalForm({title: "Оставить заявку (негабаритный груз)", className: "modalCalculatorOversized js-modalCalculatorOversized", classNameClose: "js-modalCalculatorOversized__closeButton"})
+		+formCalculatorOversized({formId, formDataType, dataUrlFrom, dataUrlDescr, captchaId: "modalCalculatorOversizedCaptcha", typesOfCargo})

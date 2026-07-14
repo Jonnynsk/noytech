@@ -1,0 +1,6 @@
+mixin socialLinks({className=""}={})
+    div(class={socialLinks: true, [className]: Boolean(className)})
+        a(href="", class="socialLinks__link")
+            img(loading="lazy"  src="%VITE_ROOT_ICONS%/social/vk.svg", alt="vk")
+        a(href="", class="socialLinks__link")
+            img(loading="lazy"  src="%VITE_ROOT_ICONS%/social/telegram.svg", alt="telegram")

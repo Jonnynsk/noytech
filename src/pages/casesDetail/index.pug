@@ -1,0 +1,27 @@
+include ../../components/Layout/index.pug
+include ../../components/BreadcrumbsSection/index.pug
+include ./templates/casesDetailMainBlock/index.pug
+include ../../components/Form/FormCooperationApplication/modalCooperationApplication.pug
+include ../../components/Popup/index.pug
+
+- const breadcrumbsList = [{title: "Главная", last: false}, {title:"Кейсы", last: false}, {title: "Страница новости", last: true}]
+- const mainBlockInfo = [{title: "Задачи", list: ["Принять судно с грузом: катушки с кабелем и абсорберы", "Оформить временную зону таможенного контроля для груза", "Поиск и фрахт необходимого количества ТС для перевозки 2 884,5м³ груза", "Оборудовать транспортные средства креплениями для фиксации катушек с кабелем", "Оформить документы для въезда автомобилей в зону СВХ"]}, {title: "Что сделали", list: ["Подготовили автотранспорт к перевозке груза", "Погрузили в Находке абсорбер и катушки с кабелем на автомобили", "Оформили документы на перевозку груза без его таможенного оформления", "Перевезли груз из Находки в Магнитогорск в режиме ВТТ"]}, {title: "Результат", list: ["Срок доставки до г. Магнитогорск: 54 дня", "Вес партии брутто: 1 130 252 кг.", "Стоимость доставки: 47 000 000 руб."]}]
+- const infoBlockInfo = {serviceName: "Автоперевозки", serviceDataId: "autoP", industryName: "Электроника", regionName: "Шеньян - Москва"}
+- const buttonOrder = {buttonType: "primary", title: "Заказать услугу", className: "casesDetailMainBlock__orderButton js-casesDetailMainBlock__orderButton",}
+- const buttonShare = {buttonType: 'secondary', title: 'Поделиться', icon: true, className: "js-casesDetailMainBlock__shareButton casesDetailMainBlock__shareButton", classNameGap: "casesDetailMainBlock__shareButtonGap"}
+
++layout()
+  .casesDetail
+    +breadcrumbsSection({breadcrumbList: breadcrumbsList})
+    .casesDetail__content
+      +casesDetailMainBlock({buttonOrder, buttonShare, title: "Перевозка абсорберов и партии катушек с кабелем", mainBlockInfo, infoBlockInfo})
+    +modalCooperationApplication({
+        dataUrlFrom: "",
+        dataUrlDescr: "",
+        formDataType: "header-form-newDetail",
+        formId: "#applicationForCooperationForm",
+        className: "casesDetail__cooperationApplicationPopup js-casesDetail__cooperationApplicationPopup"
+    })
+    +popup({title: "Ваш запрос успешно отправлен", className: "casesDetail__popupConfirm js-resultPopupConfirm"})
+    +popup({title: "Ошибка при отправке", type: "error", className: "casesDetail__popupError js-resultPopupError"})
+

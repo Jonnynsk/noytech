@@ -1,0 +1,15 @@
+include ../../../../components/InfoBlock/index.pug
+include ../../../../components/ServiceCard/index.pug
+include ../../../../components/Button/index.pug
+
+
+mixin mainServices(services=[], buttonServices=null, buttonServicesAdaptive=null)
+    section.mainServices
+        div.mainServices__infoBlock
+            +infoBlock({title: "логистические услуги", text: "Выбирайте подходящий тип перевозки конкретным видом транспорта до хранения и доставки в конечную цепочку", classNameTitle: "mainServices__title", classNameText: "mainServices__text", buttonValues: buttonServices})
+            img(loading="lazy" src='%VITE_ROOT_IMAGES%/logistic.png', alt='logistic', class="mainServices__image")
+            img(loading="lazy" src='%VITE_ROOT_IMAGES%/logistic-tablet.png', alt='logistic', class="mainServices__imageTablet")
+        div.mainServices__cards
+            each val in services
+                +serviceCard(val)
+        +button(buttonServicesAdaptive)

@@ -1,0 +1,80 @@
+@import "src/styles/variables.scss";
+@import "../../../../styles/mixins";
+
+.serviceDetailBanner {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  &__textBlock {
+    max-width: 792px;
+    margin-bottom: 84px;
+
+    @include tablet-size {
+      margin-bottom: 24px;
+    }
+
+    @include mobile-size {
+      margin-bottom: 92px;
+    }
+  }
+
+  &__textBlockTitle,
+  &__textBlockText {
+    color: $text-white;
+  }
+
+  &__textBlockText {
+    @include tablet-size {
+      max-width: 500px;
+    }
+  }
+
+  &__textBlockUpTitle {
+    @include text-large;
+    color: $text-white;
+    margin-bottom: 7px;
+
+    @include tablet-size {
+      @include text-small;
+      color: $text-white;
+    }
+
+    @include mobile-size {
+      @include text-small;
+      color: $text-white;
+    }
+  }
+
+  &__cards {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__cardsContent {
+    display: flex;
+    gap: 32px;
+
+    @include tablet-size {
+      @include subtitle-adaptive;
+      overflow-x: scroll;
+      margin-right: -$paddings-laptop-horizontal;
+      margin-left: -$paddings-laptop-horizontal;
+      padding: 0 $paddings-laptop-horizontal;
+      gap: 8px;
+    }
+  }
+
+  &__cardsTitle {
+    @include subtitle;
+    color: $text-white;
+    margin-bottom: 40px;
+
+    @include tablet-size {
+      @include h3;
+      color: $text-white;
+      margin-bottom: 24px;
+    }
+  }
+}

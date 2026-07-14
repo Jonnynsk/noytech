@@ -1,0 +1,6 @@
+include ../Breadcrumb/index.pug
+
+mixin breadcrumbs(breadcrumbList=[], classWrapper="")
+    ul(class=`breadcrumbs js-breadcrumbs ${classWrapper}`)
+        each val in breadcrumbList
+            +breadcrumb(val)

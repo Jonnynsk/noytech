@@ -1,0 +1,130 @@
+$backgroundColorLabel: $background-white;
+
+.input {
+  position: relative;
+  display: block;
+  width: 100%;
+  border-radius: 8px;
+  height: max-content;
+ 
+  &_error {
+    .input__label {
+      color: $text-main;
+    }
+
+    .input__nativeInput {
+      border: 2px solid $error;
+      padding: 14px 22px;
+
+      @include withDesktopHover {
+        &:hover {
+          border: 2px solid $error;
+          &:focus {
+            border: 2px solid $error;
+          }
+        }
+      }
+
+      &:focus {
+        border: 2px solid $error;
+      }
+    }
+  }
+
+  &__label {
+    display: none;
+
+    &_show {
+      @include text-label($text-grey);
+      padding: 0 8px;
+      position: absolute;
+      display: block;
+      top: -8px;
+      left: 16px;
+      background-color: $backgroundColorLabel;
+    }
+  }
+
+  &__nativeInput {
+    @include text-small;
+    width: inherit;
+    border-radius: inherit;
+    background-color: transparent;
+    padding: 15px 23px;
+    max-height: 56px;
+    border: 1px solid $border-light-grey;
+    transition: 0.2s ease;
+    box-sizing: border-box;
+    background-color: $background-white;
+
+    &::-ms-reveal {
+      display: none;
+    }
+
+    ::-ms-clear {
+      display: none;
+    }
+
+    &::placeholder {
+      @include text-small($text-grey);
+    }
+
+    @include withDesktopHover {
+      &:hover {
+        border: 1px solid $border-dark-grey;
+
+        & ~ .input__label {
+          color: $text-dark-grey;
+        }
+      }
+    }
+
+    &:focus {
+      outline: 1px solid $border-black;
+      border: 1px solid $border-black;
+
+      & ~ .input__label {
+        color: $text-main;
+      }
+    }
+
+    &:disabled {
+      border: 1px solid $border-light-grey;
+      color: $text-light-grey;
+      padding: 15px 23px;
+
+      &::placeholder {
+        color: $text-light-grey;
+      }
+
+      & ~ .input__label {
+        color: $text-light-grey;
+      }
+    }
+
+    &:not(&:placeholder-shown) {
+      & ~ .input__label {
+        @include text-label($text-grey);
+        padding: 0 8px;
+        position: absolute;
+        display: block;
+        top: -8px;
+        left: 16px;
+        background-color: $backgroundColorLabel;
+      }
+    }
+  }
+
+  &__errorText {
+    @include text-label($error);
+    display: flex;
+    position: absolute;
+    height: min-content;
+    left: 0;
+    padding-top: 4px;
+
+    &_relative {
+      position: relative;
+    }
+  }
+}

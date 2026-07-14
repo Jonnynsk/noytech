@@ -1,0 +1,191 @@
+@import "src/styles/variables.scss";
+@import "src/styles/mixins.scss";
+@import "src/styles/global.scss";
+
+@import "src/components/Loader/loader.scss";
+@import "src/components/Input/input.scss";
+@import "src/components/Breadcrumbs/breadcrumbs.scss";
+@import "src/components/Breadcrumb/breadcrumb.scss";
+@import "src/components/Button/button.scss";
+@import "src/components/Tag/tag.scss";
+@import "src/components/Tabs/tabs.scss";
+@import "src/components/Checkbox/checkbox.scss";
+@import "src/components/ButtonList/buttonList.scss";
+@import "src/components/CasesCard/casesCard.scss";
+@import "src/components/Pagination/pagination.scss";
+@import "src/components/Menu/menu.scss";
+@import "src/components/Layout/layout.scss";
+@import "src/components/MenuSelect/menuSelect.scss";
+@import "src/components/MenuItem/menuItem.scss";
+// стили для попапа Заявка на сотрудничество и Результирующих попапов --->
+// ! убран дублирующийся стиль - checkbox
+@import "src/components/Modal/modal.scss";
+@import "src/components/Popup/popup.scss";
+@import "src/components/Select/select.scss";
+@import "src/components/ModalForm/modalForm.scss";
+@import "src/components/Form/FormCooperationApplication/formCooperationApplication.scss";
+@import "src/components/File/file.scss";
+@import "src/components/DeleteButton/deleteButton.scss";
+@import "src/components/AddFileButton/addFileButton.scss";
+// <------ Заявка на сотрудничество
+
+// layout --->
+@import "src/components/Layout/Header/index.scss";
+@import "src/components/Layout/Footer/index.scss";
+@import "src/components/MenuItem/menuItem.scss";
+@import "src/components/MenuSelect/menuSelect.scss";
+// <--- layout
+@import "src/components/CasesEmpty/casesEmpty.scss";
+
+.cases {
+  @include container;
+  display: flex;
+  flex-direction: column;
+  padding-inline: $paddings-desktop-horizontal;
+  margin-block: 120px 80px;
+
+  @include tablet-size {
+    padding-inline: $paddings-laptop-horizontal;
+    margin-block: 80px 64px;
+  }
+
+  @include mobile-size {
+    padding-inline: $paddings-mobile-horizontal;
+    margin-block: 80px 40px;
+  }
+
+  &__titleWrapper {
+    position: relative;
+    width: max-content;
+    margin-top: 24px;
+    height: max-content;
+  }
+
+  &__title {
+    @include h1;
+    text-transform: uppercase;
+    display: contents;
+
+    @include tablet-size {
+      @include subtitle($text-main);
+
+    }
+  }
+
+  &__counter {
+    @include text-large($text-grey);
+    position: relative;
+    display: inline-flex;
+    bottom: 36px;
+
+    @include tablet-size {
+      @include text-small($text-grey);
+      bottom: 24px;
+      margin-right: 8px;
+    }
+  }
+
+  &__filters {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 24px 0 40px 0;
+
+    @include mobile-size {
+      margin-bottom: 24px;
+    }
+  }
+
+  &__list {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px 32px;
+
+    @include tablet-size {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px 24px;
+    }
+
+    @media (max-width: $tablet-mobile-between-2-breakpoint) {
+      grid-template-columns: repeat(1, 1fr);
+      place-items: center;
+    }
+
+    @include mobile-size {
+      gap: 16px;
+    }
+  }
+
+  &__buttonPagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-top: 40px;
+
+    @include tablet-size {
+      flex-direction: column;
+      align-items: center;
+      margin-top: 24px;
+      gap: 24px;
+    }
+  }
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  &__tabs {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+
+    @media (max-width: $tablet-mobile-between-breakpoint) {
+      margin-right: 8px;
+      max-width: 50%;
+      flex-wrap: nowrap;
+    }
+  }
+
+  &__checkboxesMenu {
+    display: none;
+
+    @media (max-width: $tablet-mobile-between-breakpoint) {
+      display: flex;
+      flex-direction: row-reverse;
+      gap: 4px;
+      padding: 8px 8px;
+      max-height: 32px;
+    }
+  }
+  &__buttonIcon {
+    svg {
+      path {
+        fill: $icon-white;
+      }
+    }
+  }
+
+  &__buttonShow {
+    display: none;
+    @media (max-width: $tablet-breakpoint) {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      margin-top: 24px;
+    }
+
+    &_active {
+      display: flex;
+    }
+  }
+
+  &__loader {
+    @include defaultLoader;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+  }
+}

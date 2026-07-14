@@ -1,0 +1,229 @@
+.footer {
+  &__content {
+    background-color: $background-super-dark;
+    padding-block: 136px 40px;
+    padding-inline: $paddings-desktop-horizontal;
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    max-width: $maxWidthContainer;
+    margin: 0 auto;
+
+    @media only screen and (max-width: $tablet-breakpoint) {
+      padding-block: 40px;
+      padding-inline: $paddings-laptop-horizontal;
+    }
+
+    @media only screen and (max-width: $mobile-breakpoint) {
+      padding-block: 40px;
+      padding-inline: $paddings-mobile-horizontal;
+    }
+  }
+
+  &__main {
+    display: flex;
+    gap: 191px;
+
+    @media only screen and (max-width: $tablet-breakpoint) {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+  }
+
+  &__logoDesktop {
+    @media only screen and (max-width: $tablet-breakpoint) {
+      display: none;
+    }
+  }
+
+  &__logoLaptop {
+    display: none;
+
+    @media only screen and (max-width: $tablet-breakpoint) {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  }
+
+  &__contacts {
+    @include text-small($text-light-grey);
+    max-width: 428px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 53px;
+
+    @media only screen and (max-width: $tablet-breakpoint) {
+      margin-top: 40px;
+    }
+
+    @media only screen and (max-width: $mobile-breakpoint) {
+      margin-top: 32px;
+    }
+  }
+
+  &__linksBlock {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 64px 80px;
+    z-index: 1;
+
+    @media only screen and (max-width: $tablet-breakpoint) {
+      display: none;
+    }
+  }
+
+  &__navBlock {
+    width: 224px;
+  }
+
+  &__navBlockSocial {
+    width: 100%;
+    max-width: 224px;
+
+    @include tablet-size {
+      max-width: 100%;
+    }
+  }
+
+  &__linkTitle {
+    @include h3($text-white);
+  }
+
+  &__links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    @include text-small($text-light-grey);
+    margin-top: 16px;
+  }
+
+  &__link {
+    @include withDesktopHover {
+      &:hover {
+        @include text-small($text-white);
+      }
+    }
+  }
+
+  &__bottom {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    @include text-small($text-light-grey);
+    border-top: 1px solid rgba(117, 123, 138, 0.4);
+    padding-top: 39px;
+    padding-left: 4px;
+    margin-top: 68px;
+    z-index: 2;
+
+    @media only screen and (max-width: $tablet-breakpoint) {
+      border-top: none;
+      margin-top: 36px;
+      padding-top: 0px;
+    }
+
+    p {
+      z-index: 1;
+    }
+  }
+
+  &__image {
+    position: absolute;
+    width: 572px;
+    height: 514px;
+    bottom: 0;
+    left: 0;
+    z-index: 1;
+    background-image: url("#{$folder-images}/footer-left.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: inherit;
+    background-blend-mode: multiply;
+
+    @media only screen and (max-width: $tablet-breakpoint) {
+      display: none;
+    }
+  }
+
+  &__accordion {
+    display: none;
+
+    @media only screen and (max-width: $tablet-breakpoint) {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      margin-top: 40px;
+      gap: 20px;
+    }
+  }
+
+  &__accordionHeader {
+    position: relative;
+    cursor: pointer;
+    @include h3($text-white);
+    border-bottom: 1px solid $background-grey;
+    height: 48px;
+  }
+
+  &__accordionHeader.active {
+    border-bottom: none;
+  }
+
+  &__accordionHeader::after {
+    content: url("#{$folder-icons}/arrowAccordion.svg");
+    position: absolute;
+    right: 0;
+  }
+
+  &__accordionHeader.active::after {
+    content: url("#{$folder-icons}/arrowAccordion.svg");
+    transform: rotate(180deg);
+  }
+
+  &__accordionBody {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.2s ease-out;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: -16px;
+  }
+
+  &__accordionContent {
+    @include text-small($text-white);
+
+    &:last-child {
+      border-bottom: 1px solid $background-grey;
+      padding-bottom: 14px;
+    }
+  }
+
+  &__social {
+    margin-top: 16px;
+  }
+
+  &__subscribeSocialBlock {
+    max-width: 256px;
+
+    @media only screen and (max-width: $tablet-breakpoint) {
+      max-width: 100%;
+      margin-bottom: 20px;
+    }
+  }
+
+  &__recaptchaWrap {
+    margin-top: 40px;
+    @include text-label($text-white);
+  }
+  &__recaptchaLink {
+    text-decoration: underline;
+
+    &:hover {
+      text-decoration: none;
+    }
+  }
+}

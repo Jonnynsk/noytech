@@ -1,0 +1,55 @@
+@import "src/styles/variables.scss";
+@import "src/styles/mixins.scss";
+
+.file {
+  border-radius: 8px;
+  background: $background-card-bg;
+  display: flex;
+  gap: 7px;
+  padding: 8px 24px 8px 8px;
+  width: fit-content;
+  position: relative;
+
+  @include withDesktopHover {
+    &:hover {
+      background: $background-blue-bg;
+
+      .file__delete {
+        background: $background-blue-bg;
+        border: 1px solid $border-white;
+
+        svg {
+          stroke: $background-blue;
+        }
+      }
+    }
+  }
+  .file__delete {
+    &:active {
+      svg {
+        stroke: $button-active;
+      }
+    }
+  }
+
+  &__title {
+    @include h5($text-blue);
+    @include three-dots;
+    width: 101px;
+  }
+
+  &__size {
+    @include text-label($text-blue);
+  }
+
+  &__delete {
+    position: absolute;
+    right: -8px;
+    top: -8px;
+    border-radius: 40px;
+    height: 24px;
+    width: 24px;
+    display: flex;
+    align-items: center;
+  }
+}

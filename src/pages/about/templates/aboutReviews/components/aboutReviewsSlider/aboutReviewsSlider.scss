@@ -1,0 +1,29 @@
+.aboutReviewsSlider {
+  display: flex;
+  width: 100%;
+  position: relative;
+
+  .swiper-slide {
+    max-width: 568px;
+
+    @media (max-width: $tablet-breakpoint) {
+      max-width: 680px;
+    }
+    @media (max-width: $tablet-mobile-between-breakpoint) {
+      max-width: 317px;
+    }
+  }
+
+  &__reviewCard {
+    margin: 6px 0;
+
+    @media (max-width: $tablet-breakpoint) {
+      max-width: none;
+      margin: 0;
+    }
+
+    @media (max-width: $tablet-mobile-between-breakpoint) {
+      width: 317px;
+    }
+  }
+}

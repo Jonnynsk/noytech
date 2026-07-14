@@ -1,0 +1,45 @@
+include ../../Form/FormSubscribeMini/index
+include ../../SocialLinks/index
+
+- const footerLinks = [{title: "О компании", links: [{title: "О нас", link: ""}, {title: "Команда", link: ""}, {title: "Кейсы", link: ""}, {title: "Отзывы", link: ""}, {title: "Ассоциация и ТПП", link: ""}, {title: "Маршруты", link: ""}, {title: "Вопросы и ответы", link: ""}, {title: "Контакты", link: ""}]}, {title: "Услуги", links: [{title: "Автоперевозки", link: ""}, {title: "Морские перевозки", link: ""}, {title: "Авиаперевозки", link: ""}, {title: "Складская логистика", link: ""}, {title: "Таможенное оформление", link: ""}, {title: "Проектная логистика", link: ""}, {title: "Технический импорт", link: ""}, {title: "4 PL", link: ""}]}, {title: "Новости", links: [{title: "Новости компании", link: ""}, {title: "СМИ о Noytech", link: ""}, {title: "Мероприятия", link: ""}, {title: "Мнение эксперта", link: ""}]}, {title: "Карьера", links: [{title: "Работа в NOYTECH", link: ""}, {title: "Вакансии", link: ""}, {title: "Стажировки", link: ""}]}, {title: "Документы", links: [{title: "Специальная оценка условий труда", link: ""}, {title: "Мероприятия по улучшению условий труда", link: ""}, {title: "Кодекс поведения", link: ""}, {title: "Политика обработки cookies", link: ""}, {title: "Политика конфиденциальности", link: ""}]}]
+
+mixin footer()
+  footer.footer
+    div.footer__content
+      div.footer__image
+      div.footer__main
+        div
+          img.footer__logoDesktop(src="/icons/noytechLight.svg", alt="noytechLight")
+          img.footer__logoLaptop(src="/icons/LogoLaptop.svg", alt="LogoLaptop")
+          div.footer__contacts
+            p +7 495 795 20 00
+            p 129090, Россия, г. Москва, Олимпийский проспект 14, Бизнес-центр «Даймонд Холл»,
+              br
+              | 8-ой этаж
+
+        div.footer__linksBlock
+          each val in footerLinks
+            div.footer__navBlock
+              p.footer__linkTitle #{val.title}
+              div.footer__links
+                each link in val.links
+                  a.footer__link(href=link.link) #{link.title}
+          div.footer__subscribeSocialBlock
+            +formSubscribeMini({dataUrlFrom: "", dataUrlDescr: "", className: "footer__navBlock", formId: "#formSubscribeMini" })
+            +socialLinks({className:"footer__social"})
+
+        div.footer__accordion
+          div.footer__subscribeSocialBlock
+            +formSubscribeMini({dataUrlFrom: "", dataUrlDescr: "", className: "footer__navBlock footer__navBlockSocial", formId: "#formSubscribeMiniAdaptive" })
+            +socialLinks({className:"footer__social"})
+          each val in footerLinks
+            div.footer__accordionHeader.js-footer__accordionHeader #{val.title}
+            div.footer__accordionBody
+              each link in val.links
+                div.footer__accordionContent
+                  a(href=link.link) #{link.title}
+
+      div.footer__bottom
+        p ©2024 Noytech
+        //- @TODO: раскомментировать, когда появится соответствующая страница
+        //- p Карта сайта

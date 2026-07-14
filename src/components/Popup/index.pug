@@ -1,0 +1,11 @@
+include ../Modal/index.pug
+include ../../components/Button/index.pug
+
+mixin popup({title="", type="confirm", className=""}={})
+	+modal({classModalContent: "popup", classModal: `popup__wrapper js-popup ${className}`  })
+		if type === "confirm"
+			img(loading="lazy" src="/icons/confirm-icon.svg", alt="иконка в попапе", class="popup__icon")
+		if type === "error"
+			img(loading="lazy" src="/icons/error-icon.svg", alt="иконка в попапе")
+		span.popup__title.js-popup__title #{title}
+		+button({buttonType: "primary", title: "Продолжить", className: "popup__button js-popup__button"})

@@ -1,0 +1,20 @@
+include ../../../../components/InfoBlock/index.pug
+include ../../../../components/InfoCard/index.pug
+include ../../../../components/Banner/index.pug
+
+
+mixin aboutBanner({title="", text="", infoCards=[]}={})
+    // # NOYTECH в цифрах START
+    section.aboutBanner 
+        +banner()
+            +infoBlock({title, text, isH1: true, className: "aboutBanner__info", classNameText: "aboutBanner__text", classNameTitle: "aboutBanner__title"})
+            // $list список статистики
+            .aboutBanner__cards
+                .aboutBanner__cardsContent
+                    each val in infoCards
+                        // $list-elem карточка статистики START
+                        +infoCard(val)
+                        // $list-elem карточка статистики END
+
+        // # NOYTECH в цифрах END
+

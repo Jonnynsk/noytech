@@ -1,0 +1,20 @@
+// widthItem: number; - ширина итема (по параграфу) на дизайне
+// columnGap: number; - отсуп между итемами на дизайне
+- const getMaxWidth = (items, widthItem, columnGap) => { if (items.length <=4) {return items.length * widthItem + (items.length - 1) * columnGap} else {return (4 * widthItem + (4- 1) * columnGap) - widthItem - columnGap}};
+- const iconMarginLeft = 8;
+
+mixin path({items=[],widthItem=256, columnGap=16, transferEveryFour=false, isSizeLarge=false }={})
+    div(class={path: true, path_transferEveryFour: transferEveryFour})
+
+        ul(class="path__items",
+            style={ ["grid-column-gap"]: `${columnGap}px`})
+            if items
+            each val in items
+                // $list-elem Элемент пути START
+                li(class="path__item", style=transferEveryFour ? undefined : { width: `${widthItem}px`})
+                    span.path__itemIcon
+                        img(loading="lazy" src="%VITE_ROOT_ICONS%/point.svg", alt="point")
+                    .path__itemTextTitle
+                        h3.path__itemTitle #{val.title}
+                        p.path__itemText(class={path__itemText_sizeLarge: isSizeLarge}) #{val.text}
+                // $list-elem Элемент пути END

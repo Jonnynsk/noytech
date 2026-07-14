@@ -1,0 +1,23 @@
+@import "../../../../styles/variables";
+@import "../../../../styles/mixins";
+
+.serviceDetailText {
+  width: 100%;
+  max-width: 976px;
+  display: flex;
+  padding: 92px $paddings-desktop-horizontal;
+  flex-direction: column;
+  @include globalEditableText;
+
+  @include tablet-size {
+    padding: 64px $paddings-laptop-horizontal;
+  }
+
+  @include mobile-size {
+    padding: 40px $paddings-mobile-horizontal;
+  }
+}
+
+.withGlobalEditableText {
+  @include globalEditableText;
+}

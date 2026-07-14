@@ -1,0 +1,75 @@
+.navigateButtonAnimate {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+
+  &:active {
+    .navigateButtonAnimate__wrapper {
+      background-color: $button-active;
+      transition: none;
+
+      svg {
+        fill: $background-white;
+      }
+    }
+  }
+
+  @include withDesktopHover {
+    &:hover {
+      @include navigateButtonAnimateHover;
+    }
+  }
+
+  &__wrapper {
+    @include h5($text-white);
+    width: 48px;
+    height: 48px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 12px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    border-radius: 8px;
+    background-color: $background-white;
+    text-wrap: nowrap;
+  }
+
+  &__title {
+    @include h5($text-white);
+    padding: 16px 10px 16px 12px;
+    display: block;
+    width: max-content;
+    text-wrap: nowrap;
+
+    &_showAnimate {
+      animation: titleShow 0.3s ease-in;
+    }
+
+    &_hideAnimate {
+      animation: titleHide 0.3s ease-in;
+    }
+
+    &_show {
+      opacity: 1;
+      visibility: visible;
+      right: 48px;
+    }
+  }
+
+  &__icon {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    text-wrap: nowrap;
+    margin-left: 12px;
+
+    svg {
+      fill: $background-blue;
+    }
+  }
+}

@@ -1,0 +1,188 @@
+.swiper {
+  width: 100%;
+  height: 750px;
+  position: relative;
+
+  @include tablet-size {
+    height: 536px;
+  }
+
+  @media only screen and (max-width: $tablet-mobile-slider) {
+    height: 596px;
+  }
+
+  @media only screen and (max-width: $tablet-mobile-between-breakpoint) {
+    height: 700px;
+  }
+
+  @include mobile-size {
+    height: 716px;
+  }
+
+  &__background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    object-fit: cover;
+  }
+
+  video {
+    border-radius: 16px;
+    mix-blend-mode: lighten;
+    -webkit-mix-blend-mode: lighten;
+  }
+
+  &__image {
+    max-width: 571px;
+    max-height: 571px;
+    margin-left: 72px;
+    margin-top: 80px;
+    flex-shrink: 0;
+
+    @media only screen and (max-width: 1250px) {
+      margin-left: 0;
+    }
+
+    @include tablet-size {
+      max-width: 368px;
+      max-height: 368px;
+      margin-top: 80px;
+    }
+
+    @media only screen and (max-width: $tablet-mobile-slider) {
+      margin-top: 50px;
+    }
+
+    @media only screen and (max-width: $tablet-mobile-between-breakpoint) {
+      margin-top: 0;
+    }
+
+    @include mobile-size {
+      max-width: 264px;
+      max-height: 264px;
+    }
+  }
+
+  &__slide {
+    display: flex !important;
+
+    @media only screen and (max-width: $tablet-mobile-slider) {
+      flex-direction: column !important;
+    }
+  }
+
+  &__infoBlock {
+    margin-top: 166px;
+    padding-inline: $paddings-desktop-horizontal;
+    z-index: 3;
+
+    @include tablet-size {
+      margin-top: 110px;
+      padding-inline: $paddings-laptop-horizontal;
+    }
+
+    @include mobile-size {
+      margin-top: 100px;
+      padding-inline: $paddings-mobile-horizontal;
+    }
+  }
+
+  &__title {
+    @include text-large($text-white);
+    cursor: default;
+
+    @include tablet-size {
+      @include text-small($text-white);
+    }
+  }
+
+  &__text {
+    @include h1($text-white);
+    text-transform: uppercase;
+    max-width: 600px;
+    margin-top: 40px;
+    cursor: default;
+
+    @include tablet-size {
+      @include subtitle($text-white);
+      max-width: 335px;
+      margin-top: 25px;
+    }
+
+    @media only screen and (max-width: $tablet-mobile-slider) {
+      @include h3($text-white);
+      max-width: 600px;
+    }
+
+    @include mobile-size {
+      @include subtitle($text-white);
+      max-width: 300px;
+      margin-top: 16px;
+    }
+  }
+
+  &__buttonPrev::after,
+  &__buttonNext::after {
+    display: none;
+  }
+
+  &__controls {
+    display: flex;
+    justify-content: space-between;
+    width: 116px;
+    position: absolute;
+    right: 64px;
+    bottom: 64px;
+    z-index: 3;
+
+    @media only screen and (max-width: $tablet-breakpoint) {
+      right: 24px;
+      bottom: 52px;
+    }
+
+    @media only screen and (max-width: $mobile-breakpoint) {
+      right: 12px;
+      bottom: 24px;
+    }
+  }
+
+  &__buttonPrev {
+    position: relative;
+  }
+
+  &__buttonNext {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  &__buttonNextProgress {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+
+    &::before {
+      content: url("#{$folder-icons}/arrow-btn.svg");
+      position: absolute;
+      transform: rotate(180deg);
+    }
+  }
+
+  &__buttonNextProgress svg {
+    border-radius: 50%;
+    fill: $background-white;
+  }
+
+  &__infoBlockButton {
+    margin-top: 16px;
+  }
+}

@@ -1,0 +1,8 @@
+include ../../../../components/InfoBlock/index.pug
+include ../../../../components/LinkCard/index.pug
+
+mixin serviceCategoryOurStorage({title="", photo=""})
+	section.serviceCategoryOurStorage
+		+infoBlock({title, text: "", className: "serviceCategoryOurStorage__textBlock", classNameTitle: "serviceCategoryOurStorage__textBlockTitle", classNameText: "serviceCategoryOurStorage__textBlockText", isH1: true})
+		.serviceCategoryOurStorage__imgWrapper
+			img(loading="lazy" src=photo, alt="фотография склада", class="serviceCategoryOurStorage__img")

@@ -1,0 +1,56 @@
+.contactCard {
+  background-color: $background-white;
+  padding: 32px 32px 24px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  max-width: 416px;
+
+  @include tablet-size {
+    padding: 24px;
+    max-width: 348px;
+  }
+
+  @include mobile-size {
+    max-width: 352px;
+  }
+
+  &__icon {
+    width: 92px;
+
+    @include tablet-size {
+      width: 40px;
+    }
+  }
+
+  &__title {
+    @include h3;
+    margin-top: 32px;
+
+    @include tablet-size {
+      @include subtitle-adaptive();
+      margin-top: 25px;
+    }
+  }
+
+  &__subtitle {
+    @include text-small($text-dark-grey);
+    margin-top: 15px;
+  }
+
+  &__schedule {
+    @include text-small($text-dark-grey);
+    margin-top: 8px;
+  }
+
+  &__link {
+    @include text-small($text-dark-grey);
+    margin-top: 8px;
+    text-decoration: underline;
+
+    &:hover {
+      text-decoration: none;
+      cursor: pointer;
+    }
+  }
+}

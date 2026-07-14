@@ -1,0 +1,18 @@
+include ../../../../components/InfoBlock/index.pug
+include ../../../../components/ExtraCard/index.pug
+
+mixin mainLogistics({title="", cards=[], breadcrumbs=[]}={})
+  section.mainLogistics
+    video.mainLogistics__video.mainLogistics__video(
+      src="/video/advantages1440.mp4"
+      autoplay
+      loop
+      muted
+      playsinline
+    )
+    .mainLogistics__content
+      .mainLogistics__infoWrapper
+        +infoBlock({title, className: "mainLogistics__info", classNameTitle: "mainLogistics__title"})
+      .mainLogistics__list
+          each val in cards
+            +extraCard({...val, className: "mainLogistics__card"})

@@ -1,0 +1,58 @@
+
+include ../../components/Tabs/tabs.pug
+include ../../components/ButtonList/index.pug
+include ../../components/NewsCard/index.pug
+include ../../components/Button/index.pug
+include ../../components/Breadcrumbs/index.pug
+include ../../components/Pagination/index.pug
+include ../../components/Form/FormCooperationApplication/modalCooperationApplication.pug
+include ../../components/Popup/index.pug
+include ../../components/Loader/index.pug
+include ../../components/NewsEmpty/index.pug
+
+include ../../components/Layout/index.pug
+
+
+- const _tabs = [{title: "Все", dataId: "news"}, {title: "Новости компании", dataId: "news-company"}, {title: "СМИ о нас", dataId: "mass-media"}, {title: "Мероприятие", dataId: "event"}, {title: "Мнение эксперта", dataId: "expert"}]
+- const _tagsMenu = [{text: "fashion", dataId: "fash"}, {text: "Правила грузоперевозок", dataId: "pravila"}, {text: "Новые виды услуг", dataId: "vidy"}]
+- const _news = [{image: "images/mock/news/1.jpg", title: "Перевозки габаритного груза из Африки в Азию",text: "Перевозки габаритного груза из Африки в Азию", dateString: "20 ноября 2023", tags: [{title: "Новости компании", background: "white"}, {title: "#fashion", background: "grey"}]}, {image: "images/mock/news/2.jpg", title: "Семинар «Грузовые перевозки»", dateString: "10 ноября 2023", text: "Перевозки габаритного груза из Африки в Азию",tags: [{title: "Новости компании", background: "white"}, {title: "#fashion", background: "grey"}]}, {image: "images/mock/news/3.jpg", title: "X5 Group потянулась в Сибирь", text: "Перевозки габаритного груза из Африки в Азию", dateString: "2 ноября 2023", tags: [{title: "Складская логистика", background: "white"}, {title: "#fashion", background: "grey"}]}]
+- const _news2 = [{image: "images/mock/news/1.jpg", title: "Перевозки габаритного груза из Африки в Азию",text: "Перевозки габаритного груза из Африки в Азию", dateString: "20 ноября 2023", tags: [{title: "Новости компании", background: "white"}, {title: "#fashion", background: "grey"}]}, {image: "images/mock/news/2.jpg", title: "Семинар «Грузовые перевозки»", dateString: "10 ноября 2023", text: "Перевозки габаритного груза из Африки в Азию",tags: [{title: "Новости компании", background: "white"}, {title: "#fashion", background: "grey"}]}, {image: "images/mock/news/3.jpg", title: "X5 Group потянулась в Сибирь", text: "Перевозки габаритного груза из Африки в Азию", dateString: "2 ноября 2023", tags: [{title: "Складская логистика", background: "white"}, {title: "#fashion", background: "grey"}]}]
+- const _news3 = [{image: "images/mock/news/1.jpg", title: "Перевозки габаритного груза из Африки в Азию",text: "Перевозки габаритного груза из Африки в Азию", dateString: "20 ноября 2023", tags: [{title: "Новости компании", background: "white"}, {title: "#fashion", background: "grey"}]}, {image: "images/mock/news/2.jpg", title: "Семинар «Грузовые перевозки»", dateString: "10 ноября 2023", text: "Перевозки габаритного груза из Африки в Азию",tags: [{title: "Новости компании", background: "white"}, {title: "#fashion", background: "grey"}]}, {image: "images/mock/news/3.jpg", title: "X5 Group потянулась в Сибирь", text: "Перевозки габаритного груза из Африки в Азию", dateString: "2 ноября 2023", tags: [{title: "Складская логистика", background: "white"}, {title: "#fashion", background: "grey"}]}]
+- const _breadcrumbsList = [{title: "Главная", last: false}, {title:"Новости", last: false}, {title:"Все", last: true}]
+
++layout()
+    .news
+        +breadcrumbs(_breadcrumbsList, "js-news__breadcrumbs")
+        .news__header
+            .news__titleWrapper
+                h1.news__title
+                    span.js-news__title Новости
+                span.news__counter.js-news__counter 9
+            //  @interactive Выпадающий список с чекбоксами адаптив
+            +buttonList({title: "", checkboxes: _tagsMenu, className: "news__buttonListMobile", classNameIcon: "news__buttonListIcon"})
+                img(loading="lazy"  src="%VITE_ROOT_ICONS%/hashTag.svg", class="news__hashtagMobile", alt="hashtag")
+
+        .news__filters
+            // АКТИВНЫЙ класс для таба tabs__tab_active
+            // $list список табов START
+            +tabs({tabs: _tabs, currentTabId: "all", className: "news__tabsWrapper", classNameTab: "news__tab"})
+            // $list список табов END
+            //  @interactive Выпадающий список с чекбоксами адаптив
+            +buttonList({title: "Услуга / отрасль", checkboxes: _tagsMenu, className: "news__buttonList"})
+                img(loading="lazy"  src="%VITE_ROOT_ICONS%/hashTag.svg", alt="hashtag")
+
+        // $list список новостей START
+        .news__listWrapper.js-news__listWrapper
+            div(class="news__list js-news__list", data-id="all")
+                each val in _news.concat(_news2, _news3)
+                    +newsCard({...val, showText: true})
+            +newsEmpty({className: "news__newsEmpty js-news__newsEmpty"})
+            +loader("news__loader js-news__loader")
+
+
+        .news__buttonPagination
+            // @interactive Кнопка Показать еще
+            +button({buttonType: "primary", title: "Показать еще", className: "news__buttonShow js-news__buttonShow"})
+        +modalCooperationApplication({dataUrlFrom: "", dataUrlDescr: "", formDataType: "header-form-news",formId: "#applicationForCooperationForm",className: "news__cooperationApplicationPopup js-news__cooperationApplicationPopup"})
+        +popup({title: "Ваш запрос успешно отправлен", className: "news__popupConfirm js-resultPopupConfirm"})
+        +popup({title: "Ошибка при отправке", type: "error", className: "news__popupError js-resultPopupError"})

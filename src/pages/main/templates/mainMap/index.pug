@@ -1,0 +1,30 @@
+include ../../../../components/Button/index.pug
+
+mixin mainMap({mapPins=[], buttonMap=null}={})
+    div.mainMap
+        div.mainMap__lottie.js-mainMap__lottie(data-lottie-path="/images/line.json")
+        div.mainMap__top
+            h2.mainMap__title Мы на карте
+            div.mainMap__pinButtonWrapper
+                div.mainMap__pin
+                    img.mainMap__pinIcon(src="%VITE_ROOT_ICONS%/mapPin.svg", alt="mapPin")
+                    p.mainMap__description Расположение наших складов позволяет доставлять грузы в любую точку мира
+                +button(buttonMap)
+        div.mainMap__map
+            div.mainMap__mapImageBlock
+                img(loading="lazy" src="%VITE_ROOT_IMAGES%/map.png", alt="map", class="mainMap__mapImage")
+                img(loading="lazy" src="%VITE_ROOT_IMAGES%/mapMobile.png", alt="map", class="mainMap__mapImageMobile")
+                each val in mapPins
+                    div.mainMap__tooltip.js-mainMap__tooltip(
+                        data-top=val.location.top
+                        data-left=val.location.left
+                        data-top-adaptive=val.locationAdaptive.top
+                        data-left-adaptive=val.locationAdaptive.left
+                    )
+                        img.mainMap__pinShadow.js-mainMap__pinShadow(src="%VITE_ROOT_ICONS%/blue-shadow.svg", alt="blue-shadow")
+                        img(loading="lazy" src=val.icon, alt=val.title, class="mainMap__tooltipIcon")
+                        div.mainMap__tooltipBlock.js-mainMap__tooltipBlock
+                            div.mainMap__tooltipBeak.js-mainMap__tooltipBeak
+                                include ../../../../../public/icons/tooltipBeak.svg
+                            h3.mainMap__tooltipTitle #{val.title}
+                            p.mainMap__tooltipText #{val.text}

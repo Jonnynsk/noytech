@@ -1,0 +1,9 @@
+include ../DeleteButton/index.pug
+
+mixin file({title="", fileSize="", })
+  div.file
+    include ../../../public/icons/blueIcons/file.svg
+    div.file__info
+      p.file__title #{title}
+      p.file__size #{fileSize}
+    +deleteButton("file__delete")

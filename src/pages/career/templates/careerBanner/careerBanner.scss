@@ -1,0 +1,57 @@
+@import "src/styles/variables.scss";
+@import "../../../../styles/mixins";
+
+.careerBanner {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  &__textBlock {
+    max-width: 580px;
+    margin-bottom: 74px;
+
+    @include tablet-size {
+      margin-bottom: 24px;
+    }
+  }
+
+  &__textBlockTitle,
+  &__textBlockText {
+    color: $text-white;
+  }
+
+  &__textBlockUpTitle {
+    @include text-large;
+    color: $text-white;
+
+    @include tablet-size {
+      @include text-small;
+      color: $text-white;
+    }
+
+    @include mobile-size {
+      @include text-small;
+      color: $text-white;
+    }
+  }
+
+  &__cards {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__cardsContent {
+    display: flex;
+    gap: 32px;
+
+    @include tablet-size {
+      @include subtitle-adaptive;
+      overflow-x: scroll;
+      margin-right: -$paddings-laptop-horizontal;
+      margin-left: -$paddings-laptop-horizontal;
+      padding: 0 $paddings-laptop-horizontal;
+      gap: 8px;
+    }
+  }
+}

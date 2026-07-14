@@ -1,0 +1,102 @@
+@import "../Tag/tag.scss";
+@import "../NavigateButton/navigateButton.scss";
+
+.reviewCard {
+  display: block;
+  width: 100%;
+  max-width: 568px;
+  background-color: $background-card-bg;
+  border: 1px solid $border;
+  border-radius: 16px;
+  padding: 23px;
+  transition: 0.3s ease;
+
+  @include withDesktopHover {
+    &:hover {
+      border: 1px solid transparent;
+      background-color: $background-white;
+      box-shadow: $shadow;
+
+      .reviewCard__button {
+        @include navigateButtonAnimateHover;
+      }
+    }
+  }
+
+  &__header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  &__user {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+
+    @media (max-width: $tablet-mobile-between-breakpoint) {
+      gap: 16px;
+    }
+  }
+
+  &__avatar {
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    flex-shrink: 0;
+
+    @media (max-width: $tablet-mobile-between-breakpoint) {
+      width: 48px;
+      height: 48px;
+    }
+  }
+
+  &__nameWrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    @media (max-width: $tablet-mobile-between-breakpoint) {
+      gap: 0;
+    }
+  }
+
+  &__name {
+    @include h3;
+
+    @media (max-width: $tablet-mobile-between-breakpoint) {
+      @include h4;
+    }
+  }
+
+  &__jobTitle {
+    @include text-small($text-dark-grey);
+  }
+
+  &__tags {
+    margin-top: 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+
+    @media (max-width: $tablet-mobile-between-breakpoint) {
+      margin-top: 16px;
+      gap: 8px;
+    }
+  }
+
+  &__text {
+    margin-top: 16px;
+    @include text-small($text-dark-grey);
+  }
+
+  &__button {
+    @media (max-width: $tablet-mobile-between-breakpoint) {
+      display: none !important;
+    }
+  }
+}

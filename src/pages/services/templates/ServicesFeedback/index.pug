@@ -1,0 +1,12 @@
+include ../../../../components/Form/FormFeedback/index.pug
+
+
+mixin servicesFeedback({title=""}={})
+    // # Связаться с нами START
+    section.servicesFeedback
+        h2.servicesFeedback__title #{title}
+        // @interactive Форма обратной связи
+        +formFeedback({dataUrlFrom: "", dataUrlDescr: "", theme: "dark", formId: "#servicesFeedback__form",formDataType:"formfeedback-services", className: "servicesFeedback__form"})
+        img(src="%VITE_ROOT_IMAGES%/services-dots.png", class="servicesFeedback__dots", loading="lazy")
+
+    // # Связаться с нами END

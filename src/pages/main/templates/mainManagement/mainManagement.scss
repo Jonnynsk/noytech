@@ -1,0 +1,72 @@
+.mainManagement {
+  min-height: 550px;
+  background-image: url("#{$folder-images}/management.jpeg");
+  background-repeat: no-repeat;
+  display: flex;
+  justify-content: flex-end;
+  background-color: $background-dark-grey;
+  background-position: bottom left;
+
+  @media only screen and (max-width: $tablet-breakpoint) {
+    min-height: 440px;
+    background-image: url("#{$folder-images}/managementTablet.jpeg");
+  }
+
+  @media only screen and (max-width: 714px) {
+    min-height: 612px;
+    justify-content: center;
+    background-image: url("#{$folder-images}/managementMobile.jpeg");
+  }
+
+  @media only screen and (max-width: $mobile-breakpoint) {
+    min-height: 612px;
+    background-image: url("#{$folder-images}/managementMobile.jpeg");
+    padding-inline: $paddings-mobile-horizontal;
+  }
+
+  &__infoBlock {
+    max-width: 625px;
+    margin: 93px 79px 93px 0;
+
+    @media only screen and (max-width: $tablet-breakpoint) {
+      max-width: 320px;
+      margin: 14px 24px 64px 0;
+    }
+
+    @media only screen and (max-width: 714px) {
+      max-width: none;
+      margin: 14px 24px 316px 24px;
+    }
+
+    @media only screen and (max-width: $mobile-breakpoint) {
+      max-width: 355px;
+      width: 100%;
+      margin: 0 0 316px 0;
+    }
+  }
+
+  &__title,
+  &__text {
+    color: $text-white;
+
+    @media only screen and (max-width: $tablet-breakpoint) {
+      max-width: 348px;
+    }
+
+    @media only screen and (max-width: 714px) {
+      max-width: none;
+    }
+
+    @media only screen and (max-width: $mobile-breakpoint) {
+      max-width: 375px;
+      width: 100%;
+    }
+  }
+
+  &__button {
+    @media only screen and (max-width: $mobile-breakpoint) {
+      max-width: 352px;
+      width: 100%;
+    }
+  }
+}

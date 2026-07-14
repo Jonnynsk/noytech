@@ -1,0 +1,6 @@
+include ../FormVacancyNotFound/index.pug
+include ../../ModalForm/index.pug
+
+mixin modalVacancyNotFound({dataUrlFrom="", dataUrlDescr="", formId="", dataType=""})
+	+modalForm({title: "Анкета на вакансию",  className: "modalVacancyNotFound js-modalVacancyNotFound", classNameClose:"js-modalVacancyNotFound__closeButton", classNameTitle: "formVacancyNotFound__modalVacancyTitle"})
+		+formVacancyNotFound({dataUrlFrom, dataUrlDescr, formId, dataType, withVacancyName: true, captchaId: "modalVacancyNotFoundCaptcha"})

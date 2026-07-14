@@ -1,0 +1,30 @@
+.aboutHistory {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding-block: 92px 65px;
+  padding-inline: $paddings-desktop-horizontal;
+  background-color: $background-blue-bg;
+
+  @media (max-width: $tablet-breakpoint) {
+    padding-inline: $paddings-laptop-horizontal;
+    padding-block: 64px;
+    overflow-x: hidden;
+  }
+
+  @media (max-width: $tablet-mobile-between-breakpoint) {
+    padding-inline: $paddings-mobile-horizontal;
+    padding-block: 40px;
+  }
+
+  &__info {
+    margin-bottom: 64px;
+    @media (max-width: $tablet-breakpoint) {
+      margin-bottom: 40px;
+    }
+  }
+
+  &__infoText {
+    max-width: 650px;
+  }
+}

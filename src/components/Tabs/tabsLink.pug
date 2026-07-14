@@ -1,0 +1,22 @@
+mixin tabsLink({currentTabId="", tabs=[], tabsIconDirection=''}={})
+    nav.tabs
+        if tabs
+        each val in tabs
+            a(href=val.link ? val.link : "", class={
+                tabs__tab: true,
+                tabs__tab_active: val.id === currentTabId,
+                tabs__tab_disabled: val.disabled,
+                tabs__tab_loading: val.loading,
+                tabs__tab_iconRight: tabsIconDirection === 'right'})
+
+                if val.loading
+                    span.tabs__spinner
+                        img(loading="lazy"  src="%VITE_ROOT_ICONS%/spinnerGrey.svg", alt="point")
+                if val.icon && !val.loading
+                   span #{val.icon}
+
+                if val.icon || !val.loading
+                   span #{val.title}
+
+
+

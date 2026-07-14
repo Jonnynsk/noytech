@@ -1,0 +1,10 @@
+mixin statsBlock(statistics=[], className="")
+    div(class={stats: true, [className]: Boolean(className)})
+        // $list список статистики
+        ul.stats__list
+            each val in statistics 
+                // $list-elem элемент статистики START
+                li.stats__column
+                    p.stats__title #{val.title}
+                    p.stats__text #{val.text}
+                // $list-elem элемент статистики END

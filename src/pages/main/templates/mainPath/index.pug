@@ -1,0 +1,11 @@
+include ../../../../components/Path/index.pug
+include ../../../../components/Button/index.pug
+
+mixin mainPath(fullPath=[], buttonPath)
+    section.mainPath
+        div.mainPath__path
+            h2.mainPath__title Путь клиента
+            div.mainPath__fullPath
+                +path({items: fullPath, widthItem: 256})
+            +button(buttonPath)
+        img(loading="lazy" src='%VITE_ROOT_IMAGES%/dots2.png', alt='dots', class="mainPath__dots")

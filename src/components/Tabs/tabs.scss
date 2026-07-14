@@ -1,0 +1,117 @@
+@mixin disableStates($background: $background-grey) {
+  cursor: no-drop;
+
+  .tabs__hiddenInput {
+    cursor: no-drop;
+  }
+
+  @include withDesktopHover {
+    &:hover {
+      background-color: $background;
+    }
+  }
+
+  &:active {
+    background-color: $background;
+  }
+}
+
+.tabs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  &__tab {
+    position: relative;
+    @include h5($text-grey);
+    display: flex;
+    gap: 8px;
+    padding: 16px 24px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    background-color: $background-like-border;
+    cursor: pointer;
+    transition: 0.3s ease;
+    flex-shrink: 0;
+
+    @media (max-width: $tablet-breakpoint) {
+      padding: 8px 16px;
+    }
+
+    @include withDesktopHover {
+      &:hover {
+        background-color: $background-middle-grey;
+      }
+    }
+
+    &:active {
+      background-color: $background-white-grey;
+    }
+
+    @media (max-width: $tablet-breakpoint) {
+      padding: 8px 16px;
+    }
+
+    &_disabled {
+      @include disableStates;
+      background-color: $background-card-bg;
+      color: $text-light-grey;
+
+      svg {
+        path {
+          fill: $background-light;
+        }
+      }
+
+      @include withDesktopHover {
+        &:hover {
+          background-color: $background-card-bg;
+          color: $text-light-grey;
+        }
+      }
+    }
+
+    &_loading {
+      @include disableStates($background-like-border);
+      background-color: $background-like-border;
+    }
+
+    &_active {
+      color: $text-white;
+      background-color: $background-blue;
+
+      @include withDesktopHover {
+        &:hover {
+          background-color: $background-blue-middle;
+        }
+      }
+
+      &:active {
+        background-color: $background-white-blue;
+      }
+    }
+
+    &_active &_loading {
+      background-color: $background-blue-light;
+      @include disableStates($background-blue-light);
+    }
+
+    &_iconRight {
+      display: flex;
+      flex-direction: row-reverse;
+    }
+  }
+
+  &__hiddenInput {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    cursor: pointer;
+  }
+
+  &__spinner {
+    @include spin;
+  }
+}

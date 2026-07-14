@@ -1,0 +1,14 @@
+
+include ../../../../../../components/ReviewCard/index.pug
+
+mixin aboutReviewsSlider({className="", reviews = []}={})
+    div(class={aboutReviewsSlider: true, [className]: Boolean(className)})
+        .swiper.swiper-js-aboutReviewsSlider
+            .swiper-wrapper
+                each val in reviews
+                    .swiper-slide
+                        // $list-elem Карточка отзыва START
+                        +reviewCard({...val, className: "aboutReviewsSlider__reviewCard"})
+                        // $list-elem Карточка отзыва END
+
+

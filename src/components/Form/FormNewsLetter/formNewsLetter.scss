@@ -1,0 +1,77 @@
+.formNewsLetter {
+  position: relative;
+
+  &__text {
+    @include text-medium($text-dark-grey);
+    margin-top: 24px;
+
+    @include tablet-size {
+      @include text-small($text-dark-grey);
+    }
+
+    @include mobile-size {
+      margin-top: 15px;
+    }
+  }
+
+  &__input {
+    max-width: 668px;
+    margin-top: 23px;
+
+    @include tablet-size {
+      margin-top: 40px;
+      max-width: 720px;
+    }
+
+    @include mobile-size {
+      margin-top: 24px;
+    }
+  }
+
+  &__conditions {
+    margin-top: 24px;
+    @include text-small($text-grey);
+    max-width: 640px;
+
+    @include tablet-size {
+      margin-top: 40px;
+    }
+
+    @include mobile-size {
+      margin-top: 24px;
+    }
+  }
+
+  &__textLink {
+    @include h5($text-blue);
+    cursor: pointer;
+    transition: 0.3s ease;
+
+    @include withDesktopHover {
+      &:hover {
+        opacity: 0.8;
+      }
+    }
+  }
+
+  &__checkbox {
+    margin: 40px 0 24px;
+    max-width: 640px;
+
+    @include mobile-size {
+      margin: 32px 0 24px;
+    }
+  }
+
+  &__subscribeButton {
+    @include tablet-size {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+  }
+
+  &__loader {
+    @include defaultLoader;
+  }
+}

@@ -1,0 +1,31 @@
+include ../../components/Layout/index.pug
+include ../../components/Popup/index.pug
+
+include ./templates/serviceCategoryBanner/index.pug
+include ./templates/serviceCategoryList/index.pug
+include ./templates/serviceCategoryOurStorage/index.pug
+include ./templates/serviceCategoryForm/index.pug
+include ./templates/serviceCategoryOthers/index.pug
+include ./templates/serviceCategoryText/index.pug
+include ../../components/Form/FormCooperationApplication/modalCooperationApplication.pug
+
+include ../../components/BreadcrumbsSection/index.pug
+
+- let infoCards = [{title: "Страны присутствия", text: "123 страны", icon: "/icons/whiteIcons/globus.svg"}, {title: "Большие объемы заявок", text: "123 заявки в секунду", icon: "/icons/whiteIcons/cargo.svg"}, {title: "Большие объемы грузов", text: "123 тонны минимум", icon: "/icons/whiteIcons/cargo.svg"}, {title: "Кол-во грузовых перевозок", text: "123 перевозки в секунду", icon: "/icons/whiteIcons/bus.svg"}]
+- let breadcrumbList = [{last: false, title: "Главная страница"}, {last: false, title: "Услуги"}, {last: true, title: "Складская логистика"}]
+- let servicesCards = [{title: "Автоперевозки", icon: "/icons/blueIcons/people.svg", buttonTitle:"Связаться с нами", buttonClassName: "js-buttonForModalCooperation"}, {title: "Морские перевозки", icon: "/icons/blueIcons/people.svg"}, {title: "Складская логистика", icon: "/icons/blueIcons/people.svg"}, {title: "Таможенное оформление", icon: "/icons/blueIcons/people.svg"}, {title: "Автоперевозки", icon: "/icons/blueIcons/people.svg"}]
+- let otherServicesCards = [{title: "Автоперевозкии", icon: "/icons/blueIcons/people.svg"}, { buttonClassName: "js-buttonForModalCooperation",buttonTitle:"Связаться с нами", title: "Морские перевозкии", icon: "/icons/blueIcons/people.svg"}, {title: "Складская логистика", icon: "/icons/blueIcons/people.svg"}, {title: "Таможенное оформление", icon: "/icons/blueIcons/people.svg"}, {title: "Автоперевозки", icon: "/icons/blueIcons/people.svg"}]
+
+
++layout()
+    .serviceCategory
+        +serviceCategoryBanner({title: "Складская логистика", text: `Мы слышим своего клиента, вникаем в его задачи и особенности ведения бизнеса в современных условиях`, infoCards: infoCards, cardTitle: "Обладаем нужными ресурсами"})
+        +breadcrumbsSection({breadcrumbList})
+        +serviceCategoryList({title: "Услуги", serviceCards: servicesCards})
+        +serviceCategoryOurStorage({title: "Наш склад", photo: "images/storage-photo-big.jpg"})
+        +serviceCategoryText({text: "Мы в Noytech Supply Chain Solutions мы приложим все усилия, чтобы решить задачи вашей цепочки поставок, а вы сможете сосредоточиться на том, что действительно важно — развитии компании и достижении поставленных целей"})
+        +serviceCategoryForm({title: "Связаться с нами"})
+        +serviceCategoryOthers({title: "Другие категории услуг", text: "В Noytech Supply Chain Solutions мы приложим все усилия, чтобы решить задачи вашей цепочки поставок, а вы сможете сосредоточиться на том, что действительно важно — развитии компании и достижении поставленных целей", serviceCards: otherServicesCards})
+        +modalCooperationApplication({dataUrlFrom: "", dataUrlDescr: "", formDataType: "header-form-serviceCategory",formId: "#applicationForCooperationForm",className: "serviceCategory__cooperationApplicationPopup js-serviceCategory__cooperationApplicationPopup"})
+        +popup({title: "Ваш запрос успешно отправлен", className: "js-resultPopupConfirm"})
+        +popup({title: "Ошибка при отправке", type: "error", className: "js-resultPopupError"})

@@ -1,0 +1,142 @@
+.buttonShareWrapper {
+  width: 100%;
+  position: relative;
+}
+
+.buttonShare {
+  width: 100%;
+  padding: 12px 32px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid $background-blue;
+  background:
+    linear-gradient($background-main, $background-main) padding-box,
+    linear-gradient(90deg, #019fde 0%, #0caec2 51.76%, #1cc39a 100%) border-box;
+  transition: all 0.3s ease;
+  @include h4($text-blue);
+
+  &::before {
+    background: $gradient-middle;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    position: relative;
+  }
+
+  @include withDesktopHover {
+    &:hover {
+      border: 1px solid #0000;
+
+      stop {
+        transition: 0.3s ease;
+      }
+
+      &:hover stop:first-child {
+        stop-color: $svg-first-color;
+      }
+
+      &:hover stop:last-child {
+        stop-color: $svg-second-color;
+      }
+
+      .button__text {
+        color: rgba(0, 0, 0, 0);
+      }
+    }
+  }
+
+  &:active {
+    @include buttonSecondaryActive;
+    .button__text {
+      @include h4($button-active);
+    }
+  }
+
+  &:disabled {
+    border: 1px solid $background-grey;
+
+    .button__text {
+      @include h4($text-grey);
+    }
+
+    stop:first-child {
+      stop-color: $background-grey;
+    }
+
+    stop:last-child {
+      stop-color: $background-grey;
+    }
+    @include withDesktopHover {
+      &:hover stop:first-child {
+        stop-color: $background-grey;
+      }
+
+      &:hover stop:last-child {
+        stop-color: $background-grey;
+      }
+    }
+  }
+
+  &__content {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    &_position {
+      flex-direction: row-reverse;
+    }
+  }
+
+  &__text {
+    @include h4($text-blue);
+    background: $gradient-middle;
+    background-clip: text;
+    -webkit-background-clip: text;
+    transition: 0.3s ease;
+  }
+
+  &__icon {
+    stop:first-child {
+      stop-color: $background-blue;
+    }
+
+    stop:last-child {
+      stop-color: $background-blue;
+    }
+
+    @include centered;
+  }
+}
+
+.sharePopup {
+  position: absolute;
+  display: none;
+  background-color: $background-white;
+  margin-top: 8px;
+  border-radius: 16px;
+  padding: 16px;
+  min-width: 100%;
+  z-index: 60;
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    row-gap: 16px;
+  }
+
+  &__listItemLink {
+    @include text-small;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: max-content;
+
+    @include withDesktopHover {
+      &:hover {
+        opacity: 0.8;
+      }
+    }
+  }
+}

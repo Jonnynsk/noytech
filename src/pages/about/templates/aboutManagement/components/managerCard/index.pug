@@ -1,0 +1,7 @@
+mixin managerCard({img="", name="", text="", className=""}={})
+    // @js
+    article(class={managerCard: true, ["js-managerCard"]: true, [className]: Boolean(className)})
+        span.managerCard__imgWrapper
+            img(loading="lazy" src=img, alt="аватарка", class="managerCard__img")
+        h4.managerCard__name #{name}
+        p.managerCard__text.js-managerCard__text #{text}

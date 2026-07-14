@@ -1,0 +1,9 @@
+include ../../../../components/InfoBlock/index.pug
+
+mixin servicesTender({title="", text="", buttonValues={}}={})
+    // # Участвуем в тендерах START
+    section.servicesTender 
+        +infoBlock({title, text, buttonValues: {...buttonValues, className: "js-servicesTender__button servicesTender__button"}, className: "servicesTender__info"})
+        img(src="%VITE_ROOT_IMAGES%/lines-right.png", class="servicesTender__linesImg", loading="lazy")
+
+    // # Участвуем в тендерах END

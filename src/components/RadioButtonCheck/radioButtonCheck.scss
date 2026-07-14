@@ -1,0 +1,39 @@
+.radioButtonCheck {
+  position: relative;
+  width: 100%;
+  display: flex;
+  padding: 16px 0;
+
+  &__hiddenInput {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    top: 0;
+    cursor: pointer;
+
+    &:checked {
+      &::after {
+        content: url("#{$folder-icons}/checkbox.svg");
+        display: flex;
+        width: 100%;
+        height: 100%;
+        justify-content: flex-end;
+        align-items: center;
+      }
+    }
+  }
+
+  &__title {
+    @include text-small;
+    position: relative;
+    z-index: 1;
+    left: 0;
+  }
+
+  &__link {
+    @include text-small;
+    width: 100%;
+    height: 100%;
+  }
+}

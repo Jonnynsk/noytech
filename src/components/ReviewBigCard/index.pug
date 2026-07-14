@@ -1,0 +1,16 @@
+include ../Tag/index.pug
+
+mixin reviewBigCard({image="", avatar="", name="", jobTitle="", text="", tags=[]} = {})
+  article.reviewBigCard.js-reviewBigCard
+    img(loading="lazy" src=image, alt="отзыв", class='reviewBigCard__img')
+    div.reviewBigCard__content
+      div.reviewBigCard__userText
+        div.reviewBigCard__user
+          img(loading="lazy" class="reviewBigCard__avatar", src=avatar)
+          p.reviewBigCard__nameWrapper
+            span.reviewBigCard__name #{name}
+            span.reviewBigCard__jobTitle #{jobTitle}
+        p(class='reviewBigCard__text js-reviewBigCard__text') #{text}
+      div.reviewBigCard__tags
+        each tag in tags
+          +tag(tag.title, tag.background)

@@ -1,0 +1,24 @@
+include ../../../../components/SliderButton/index.pug
+include ../../../../components/Button/index.pug
+
+mixin mainSlider(mainSlides=[])
+  div.swiper.js-mainSwiper
+    div.swiper-wrapper.js-mainSwiper__wrapper
+      each val in mainSlides
+        div.swiper-slide.swiper__slide
+          img.swiper__background(src=val.backgroundImage, alt="background-image")
+          div.swiper__infoBlock
+            h2.swiper__title #{val.title}
+            h1.swiper__text #{val.text}
+            if val.isButton
+              +button({title: val.buttonTitle, buttonType: "primary", className: "swiper__infoBlockButton", link: val.buttonLink})
+          if val.isVideo
+            video.swiper__image(src=val.videoPath, autoplay, loop, muted, playsinline)
+          else
+            img.swiper__image(src=val.image alt=val.alt)
+    div.swiper__controls
+      +sliderButton("left", "swiper__buttonPrev js-swiper__buttonPrev")
+      button(class="swiper__buttonNext js-swiper__buttonNext")
+        span.swiper__buttonNextProgress.js-swiper__buttonNextProgress
+          svg(viewbox='0 0 48 48')
+            circle(cx='24' cy='24' r='20') 

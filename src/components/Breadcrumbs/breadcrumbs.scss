@@ -1,0 +1,9 @@
+.breadcrumbs {
+  display: flex;
+  @include text-small;
+  color: $text-grey;
+  list-style-type: none;
+  height: 24px;
+  overflow-x: auto;
+  overflow-y: hidden;
+}

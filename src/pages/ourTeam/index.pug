@@ -1,0 +1,22 @@
+include ../../components/Layout/index.pug
+include ./templates/ourTeamBanner/index.pug
+include ./templates/ourTeamMembers/index.pug
+include ./templates/ourTeamJoin/index.pug
+include ../../components/Form/FormCooperationApplication/modalCooperationApplication.pug
+include ../../components/Popup/index.pug
+
+include ../../components/BreadcrumbsSection/index.pug
+
+- let breadcrumbList = [{last: false, title: "Главная страница"}, {last: false, title: "О компании"}, {last: true, title: "Наша команда"}]
+- let membersList = [{image: "images/peopleMocks/member1.png", name: "Соломонов Максим", profession: "Директор по развитию"}, {image: "images/peopleMocks/member4.png", name: "Кайназарова Оксана", profession: "Бухгалтер"}, {image: "images/peopleMocks/member3.png", name: "Витюгова Юлия", profession: "Топ менеджер"}, {image: "images/peopleMocks/member2.png", name: "Соломонов Максим", profession: "Директор по развитию"}, {image: "images/peopleMocks/member5.png", name: "Кайназарова Оксана", profession: "Бухгалтер"}, {image: "images/peopleMocks/member6.png", name: "Витюгова Юлия", profession: "Топ менеджер"},]
+- let vacancyList = [{title: "Автоперевозки", icon: "/icons/blueIcons/people.svg"}, {title: "Кладовщик", icon: "/icons/blueIcons/people.svg"}, {title: "Комплектовщик", icon: "/icons/blueIcons/people.svg"}, {title: "Рекрутер (удаленно)", icon: "/icons/blueIcons/people.svg"}, {title: "Системный аналитик", icon: "/icons/blueIcons/people.svg"}, {title: "Водитель погрузчика", icon: "/icons/blueIcons/people.svg"}, {title: "Секретарь директора", icon: "/icons/blueIcons/people.svg"}, {title: "Старший кладовщик", icon: "/icons/blueIcons/people.svg"}]
+
++layout()
+	.ourTeam
+		+ourTeamBanner({title: "Наша команда", text: "Команда в NOYTECH - это коллектив профессионалов, готовых предоставить вам высококачественные логистические решения для эффективного развития вашего бизнеса."})
+		+breadcrumbsSection({breadcrumbList})
+		+ourTeamMembers({title: "Руководство", membersList})
+		+ourTeamJoin({title: "Присоединиться к нам", vacancyList})
+		+modalCooperationApplication({dataUrlFrom: "", dataUrlDescr: "", formDataType: "header-form-ourTeam",formId: "#applicationForCooperationForm",className: "ourTeam__cooperationApplicationPopup js-ourTeam__cooperationApplicationPopup"})
+		+popup({title: "Ваш запрос успешно отправлен", className: "ourTeam__popupConfirm js-resultPopupConfirm"})
+		+popup({title: "Ошибка при отправке", type: "error", className: "ourTeam__popupError js-resultPopupError"})

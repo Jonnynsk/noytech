@@ -1,0 +1,242 @@
+$mapTooltipPosition: 647px;
+
+.mainMap {
+  padding-inline: $paddings-desktop-horizontal;
+  padding-block: 124px 65px;
+  position: relative;
+
+  @media only screen and (max-width: $tablet-breakpoint) {
+    padding-inline: 0;
+    padding-block: 64px 40px;
+  }
+
+  @media only screen and (max-width: $mobile-breakpoint) {
+    padding-block: 40px 47px;
+  }
+
+  &__lottie {
+    position: absolute;
+    top: 0;
+    right: 35px;
+    width: 100%;
+
+    @media only screen and (max-width: $tablet-breakpoint) {
+      right: 18px;
+    }
+
+    @media only screen and (max-width: 430px) {
+      right: 10px;
+    }
+  }
+
+  &__top {
+    display: flex;
+    justify-content: space-between;
+
+    @media only screen and (max-width: $tablet-breakpoint) {
+      flex-direction: column;
+    }
+  }
+
+  &__title {
+    @include h1;
+    text-transform: uppercase;
+
+    @media only screen and (max-width: $tablet-breakpoint) {
+      padding-inline: $paddings-laptop-horizontal;
+      @include subtitle($text-main);
+    }
+
+    @media only screen and (max-width: $mobile-breakpoint) {
+      padding-inline: $paddings-mobile-horizontal;
+    }
+  }
+
+  &__pin {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    @include text-small;
+
+    @media only screen and (max-width: $tablet-breakpoint) {
+      padding-inline: $paddings-laptop-horizontal;
+    }
+
+    @media only screen and (max-width: $mobile-breakpoint) {
+      padding-inline: 0;
+    }
+  }
+
+  &__pinIcon {
+    @media only screen and (max-width: $tablet-breakpoint) {
+      display: none;
+    }
+  }
+
+  &__description {
+    max-width: 328px;
+
+    @media only screen and (max-width: $mobile-breakpoint) {
+      max-width: 352px;
+      @include text-small($text-dark-grey);
+      padding-inline: $paddings-mobile-horizontal;
+    }
+  }
+
+  &__map {
+    position: relative;
+  }
+
+  &__mapImageBlock {
+    display: flex;
+    justify-content: center;
+  }
+
+  &__mapImage {
+    @media only screen and (max-width: $tablet-breakpoint) {
+      width: 100%;
+      height: auto;
+      margin-top: 15px;
+    }
+
+    @media only screen and (max-width: $mapTooltipPosition) {
+      display: none;
+    }
+  }
+
+  &__mapImageMobile {
+    display: none;
+
+    @media only screen and (max-width: $mapTooltipPosition) {
+      display: block;
+      width: 100%;
+    }
+  }
+
+  &__tooltip {
+    width: 56px;
+    height: 56px;
+    position: absolute;
+
+    @media only screen and (max-width: $mapTooltipPosition) {
+      width: 48px;
+      height: 48px;
+    }
+  }
+
+  &__tooltipIcon {
+    cursor: pointer;
+
+    @media only screen and (max-width: $mapTooltipPosition) {
+      width: 48px;
+      height: 48px;
+    }
+  }
+
+  &__pinShadow {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.7s;
+    top: -6px;
+    left: -6px;
+    width: 68px;
+    height: 65px;
+    z-index: -1;
+
+    @media only screen and (max-width: $mapTooltipPosition) {
+      width: 60px;
+      height: 60px;
+    }
+
+    &.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+
+  &__tooltipBlock {
+    visibility: hidden;
+    position: absolute;
+    border-radius: 16px;
+    top: -25px;
+    left: 60px;
+    background-color: $background-white;
+    box-shadow: 0px 4px 16px 0px rgba(0, 0, 0, 0.16);
+    padding: 16px;
+    width: fit-content;
+    z-index: 1;
+
+    @media only screen and (max-width: $tablet-breakpoint) {
+      width: 230px;
+    }
+  }
+
+  &__tooltipBeak {
+    position: absolute;
+    left: -7px;
+    top: 45px;
+  }
+
+  &__tooltipTitle {
+    @include h3;
+  }
+
+  &__tooltipText {
+    @include text-small($text-dark-grey);
+    width: 230px;
+    margin-top: 3px;
+
+    @media only screen and (max-width: $tablet-breakpoint) {
+      width: 100%;
+      max-width: 230px;
+    }
+  }
+
+  &__tooltip:hover &__tooltipBlock {
+    visibility: visible;
+  }
+
+  &__tooltip:hover &__pinShadow {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  &__tooltipAdaptive:hover &__tooltipBlock {
+    visibility: visible;
+  }
+
+  &__tooltipAdaptive:hover &__pinShadow {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  &__button {
+    max-height: 48px;
+
+    @media only screen and (max-width: $tablet-breakpoint) {
+      margin-left: 24px;
+    }
+
+    @media only screen and (max-width: $mobile-breakpoint) {
+      margin-left: 12px;
+      max-width: 237px;
+      width: 100%;
+    }
+  }
+
+  &__pinButtonWrapper {
+    width: 50%;
+    display: flex;
+    align-items: center;
+    gap: 67px;
+
+    @media only screen and (max-width: $tablet-breakpoint) {
+      width: 100%;
+      gap: 16px;
+      flex-direction: column;
+      align-items: flex-start;
+      margin-top: 16px;
+    }
+  }
+}

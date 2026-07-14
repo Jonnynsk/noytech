@@ -1,0 +1,27 @@
+
+// регулировать ширину селекта, передавая класс
+mixin menuSelect({val={options: []}, className="", classNameOptionsWrapper=""} = {})
+    div(class={["js-menu-select"]: true,
+        menuSelect: true,
+        [className]: Boolean(className),
+            }
+        id=val.id)
+        input(
+            class="js-menuSelect__input menuSelect__input"
+            placeholder=val.placeholder
+            data-value=""
+            readonly
+        )
+        button.menuSelect__iconButton.js-menuSelect__iconButton
+            include ../../../public/icons/arrow-menu.svg
+        ul(class={menuSelect__optionsWrapper: true, ["js-menuSelect__optionsWrapper"]: true,  [classNameOptionsWrapper]: Boolean(classNameOptionsWrapper)})
+            each item in val.options
+                if (item.link)
+                    li(class="js-menuSelect__option menuSelect__option menuSelect__option_withLink"   
+                        data-value=item.value
+                            )
+                        a(class="menuSelect__link js-menuSelect__link", href="https://noytech-front.dev.pyrobyte.ru/") #{item.label}
+                else
+                    li(class="js-menuSelect__option menuSelect__option"   
+                        data-value=item.value
+                            ) #{item.label}

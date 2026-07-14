@@ -1,0 +1,52 @@
+.breadcrumb {
+  display: flex;
+  white-space: nowrap;
+
+  &:nth-last-child(n + 2)::after {
+    content: url("#{$folder-icons}/breadcrumb-black.png");
+    position: relative;
+    top: 3px;
+    left: 1px;
+  }
+
+  &:nth-last-child(n + 3)::after {
+    content: url("#{$folder-icons}/breadcrumb-grey.png");
+    position: relative;
+    top: 3px;
+    left: 0;
+  }
+
+  &__link {
+    @include text-small($text-grey);
+    position: relative;
+    padding: 0 16px;
+
+    @include withDesktopHover {
+      &:hover {
+        color: $text-dark-grey;
+      }
+    }
+  }
+
+  &:first-of-type a {
+    padding-left: 0;
+  }
+
+  &:first-of-type span {
+    padding-left: 0;
+  }
+
+  &__last {
+    padding-left: 17px;
+    white-space: nowrap;
+    @include text-small;
+
+    @include tablet-size {
+      padding-right: 16px;
+    }
+
+    @include mobile-size {
+      padding-right: 16px;
+    }
+  }
+}

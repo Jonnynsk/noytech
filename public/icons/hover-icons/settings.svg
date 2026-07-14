@@ -1,0 +1,18 @@
+<svg width="158" height="99" viewBox="0 0 158 99" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#filter0_d_2005_6393)">
+<rect width="90" height="90" rx="15" transform="matrix(0.866044 0.499967 -0.866044 0.499967 78.9395 1)" fill="#CFD2D8"/>
+</g>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M98.6076 30.1867L107.181 35.1359L103.053 38.4715C104.172 39.5475 104.997 40.7003 105.636 42.0222L112.425 42.8366L112.398 49.8611L105.395 50.5838C104.73 51.9211 103.931 53.0586 102.786 54.1499L106.886 57.224L98.2586 62.2045L92.5077 59.8375C90.6172 60.4985 88.6468 60.9597 86.3304 61.344L84.8656 65.2637L72.6977 65.2794L71.4733 61.2523C69.1835 60.8834 67.1867 60.407 65.3229 59.7615L59.758 62.0212L51.185 57.072L55.3122 53.7364C54.1941 52.6604 53.3688 51.5076 52.7299 50.1857L45.967 49.3866L45.8079 42.4697L52.8105 41.7471C53.4763 40.4098 54.2751 39.2723 55.4201 38.1809L51.5331 34.9839L60.1602 30.0034L65.9112 32.3704C67.8016 31.7094 69.772 31.2482 72.0884 30.8638L73.5532 26.9442L85.7211 26.9285L86.9455 30.9556C89.2353 31.3245 91.2322 31.8009 93.0959 32.4464L98.6076 30.1867ZM90.3794 39.6709C96.5296 43.2214 96.5291 48.9701 90.3783 52.521C84.2274 56.0719 74.2695 56.0722 68.1193 52.5217C61.9691 48.9711 61.9696 43.2224 68.1204 39.6715C74.2713 36.1206 84.2292 36.1204 90.3794 39.6709Z" fill="white"/>
+<defs>
+<filter id="filter0_d_2005_6393" x="-7.16226" y="-3.07869" width="172.203" height="106.309" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="4.07869"/>
+<feGaussianBlur stdDeviation="4.07869"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.87451 0 0 0 0 0.882353 0 0 0 0 0.898039 0 0 0 0.5 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_2005_6393"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_2005_6393" result="shape"/>
+</filter>
+</defs>
+</svg>

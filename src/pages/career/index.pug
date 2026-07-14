@@ -1,0 +1,32 @@
+include ./templates/careerBanner/index.pug
+include ./templates/careerVacancyList/index.pug
+include ./templates/careerInternship/index.pug
+include ./templates/careerTextBlock/index.pug
+include ./templates/careerVacancyForm/index.pug
+include ../../components/Form/FormCooperationApplication/modalCooperationApplication.pug
+include ../../components/Form/FormVacancyNotFound/modalVacancyNotFound.pug
+include ../../components/Form/FormInternship/modalInternship.pug
+include ../../components/Popup/index.pug
+
+
+include ../../components/BreadcrumbsSection/index.pug
+include ../../components/Layout/index.pug
+
+- let infoCards = [{title: "Стабильная зарплата", icon: "/icons/whiteIcons/money.svg"}, {title: "Профессиональный рост", icon: "/icons/whiteIcons/increase.svg"}, {title: "Работа в международной компании", icon: "/icons/whiteIcons/globus.svg"}]
+- let breadcrumbList = [{last: false, title: "Главная страница"}, {last: true, title: "Карьера"}]
+- let vacancyList = [{title: "Системный аналитик", icon: "/icons/blueIcons/diagram.svg", dataTypeButton: "Системный аналитик"}, {title: "Проджект менеджер", icon: "/icons/blueIcons/manager.svg", dataTypeButton: "Проджект менеджер"}, {title: "Менеджер по управлению проектами", icon: "/icons/blueIcons/manager.svg", dataTypeButton: "Менеджер по управлению проектами"}, {title: "Рабочий склада", icon: "/icons/blueIcons/worker.svg", dataTypeButton: "Рабочий склада"}, {title: "Водитель погрузчика", icon: "/icons/blueIcons/loaderCar.svg", dataTypeButton: "Водитель погрузчика"}, {title: "Оператор", icon: "/icons/blueIcons/operator.svg", dataTypeButton: "Оператор"}, {title: "Специалист по инвентаризации", icon: "/icons/blueIcons/boxes.svg", dataTypeButton: "Специалист по инвентаризации"},{title: "Кладовщик", icon: "/icons/blueIcons/cart.svg", dataTypeButton: "Кладовщик"},{title: "Комплектовщик", icon: "/icons/blueIcons/shelf.svg", dataTypeButton: "Комплектовщик"}]
+- let internshipList = [{title: "Оплачиваемая стажировка", icon: "/icons/blueIcons/shield.svg"}, {title: "Помощь в обучении", icon: "/icons/blueIcons/connection.svg"}, {title: "Практический опыт", icon: "/icons/blueIcons/portfel.svg"},]
+
++layout()
+	.career
+		+careerBanner({title: "Карьера", text: `Успешность компании зависит от успеха и сотрудничества всех ее сотрудников, которые работают вместе с единой целью и действуют как единая команда`, cardTitle: "Обладаем нужными ресурсами", infoCards: infoCards})
+		+breadcrumbsSection({breadcrumbList})
+		+careerTextBlock()
+		+careerVacancyList({title: "Вакансии", vacancyList: vacancyList, breadcrumbList})
+		+careerInternship({title: "Стажировка", text: "Успешность компании зависит от успеха и сотрудничества всех ее сотрудников, которые работают вместе с единой целью и действуют как единая команда. Noytech придерживается этого принципа во всех аспектах своей работы с персоналом.", internshipList: internshipList})
+		+careerVacancyForm({title: "Не нашли вакансию?", text: "Заполняйте форму, а мы попробуем подобрать вариант", dataType: "careerPage"})
+		+modalCooperationApplication({dataUrlFrom: "", dataUrlDescr: "", formDataType: "header-form-career",formId: "#applicationForCooperationForm",className: "career__cooperationApplicationPopup js-career__cooperationApplicationPopup"})
+		+modalVacancyNotFound({formId: "#vacancyNotFoundForm"})
+		+modalInternship({dataUrlFrom: "", dataUrlDescr: "", formId: "#formInternship"})
+		+popup({title: "Ваш запрос успешно отправлен", className: "career__popupConfirm js-resultPopupConfirm"})
+		+popup({title: "Ошибка при отправке", type: "error", className: "career__popupError js-resultPopupError"})

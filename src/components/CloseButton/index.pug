@@ -1,0 +1,3 @@
+mixin closeButton({className=""}={})
+	button(class={closeButton: true, [className]: Boolean(className)})
+		img(loading="lazy" src="icons/close-big.svg", alt="иконка закрытия", class="closeButton__icon")

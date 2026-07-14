@@ -1,0 +1,220 @@
+$svgPointWidth: 32px;
+$svgSeplineWidth: 1405px;
+$border-sepline-size: 2px;
+$row-gap-lines: 225px;
+
+@mixin itemsTablet {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+
+@mixin itemTablet {
+  width: calc(100% - $svgPointWidth) !important;
+  max-width: 768px;
+  display: flex;
+  flex-direction: row;
+  gap: 24px;
+}
+
+@mixin itemMobile {
+  gap: 12px;
+}
+
+@mixin itemsAfterTablet {
+  position: absolute;
+  height: calc(100% + 64px);
+  width: 2px;
+  background: $background-blue;
+  top: calc($svgPointWidth / 2);
+  left: calc($svgPointWidth / 4 - 1px);
+  z-index: 1;
+}
+
+@mixin itemsAfterMobile {
+  left: calc($svgPointWidth / 2 - 1px);
+}
+
+.path {
+  max-width: 100%;
+  position: relative;
+  width: max-content;
+
+  &__items {
+    position: relative;
+    width: 100%;
+    display: grid;
+    grid-auto-flow: column;
+
+    @media (max-width: $tablet-breakpoint) {
+      @include itemsTablet();
+    }
+  }
+
+  &__item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+
+    @media (max-width: $tablet-breakpoint) {
+      @include itemTablet();
+    }
+
+    @media (max-width: $mobile-breakpoint) {
+      @include itemMobile();
+    }
+
+    &:not(&:last-child) {
+      &::after {
+        position: absolute;
+        content: "";
+        width: calc(100% + $svgPointWidth / 2);
+        height: $border-sepline-size;
+        background: $gradient-line;
+        top: calc($svgPointWidth / 2);
+        left: calc($svgPointWidth / 2);
+        z-index: 1;
+
+        @media (max-width: $tablet-breakpoint) {
+          @include itemsAfterTablet();
+        }
+
+        @media (max-width: $mobile-breakpoint) {
+          @include itemsAfterMobile();
+        }
+      }
+    }
+  }
+
+  &_transferEveryFour {
+    .path__items {
+      position: relative;
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(
+        auto-fill,
+        minmax($row-gap-lines, max-content)
+      );
+      grid-auto-rows: minmax(($row-gap-lines, max-content));
+      z-index: 2;
+      row-gap: $row-gap-lines;
+      grid-auto-flow: row;
+
+      @media (max-width: $tablet-breakpoint) {
+        @include itemsTablet();
+      }
+    }
+
+    .path__item {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+
+      @media (max-width: $tablet-breakpoint) {
+        @include itemTablet();
+      }
+
+      @media (max-width: $mobile-breakpoint) {
+        @include itemMobile();
+      }
+
+      &:not(&:last-child) {
+        &::after {
+          position: absolute;
+          content: "";
+          width: calc(100% + $svgPointWidth / 2);
+          height: 2px;
+          background: $gradient-line;
+          top: calc($svgPointWidth / 2);
+          left: calc($svgPointWidth / 2);
+          z-index: 1;
+
+          @media (max-width: $tablet-breakpoint) {
+            @include itemsAfterTablet();
+          }
+
+          @media (max-width: $mobile-breakpoint) {
+            @include itemsAfterMobile();
+          }
+        }
+      }
+
+      &:nth-child(4n + 4) {
+        &:not(&:last-child) {
+          &::after {
+            position: absolute;
+            content: "";
+            top: calc($svgPointWidth / 2);
+            left: calc(100% - $svgSeplineWidth + $svgPointWidth * 1.5);
+            width: $svgSeplineWidth;
+            height: 100%;
+            border: $border-sepline-size solid $background-blue;
+            border-radius: 70px;
+            background: none;
+            clip-path: polygon(76% 0, 100% 0, 100% 100%, 5% 100%);
+
+            @media (max-width: $tablet-breakpoint) {
+              @include itemsAfterTablet();
+              clip-path: none;
+              border-radius: 0;
+              border: none;
+            }
+
+            @media (max-width: $mobile-breakpoint) {
+              @include itemsAfterMobile();
+            }
+          }
+
+          &::before {
+            position: absolute;
+            content: "";
+            top: calc(100% + $svgPointWidth / 2 + 1.5px);
+            bottom: 0;
+            left: calc(100% - $svgSeplineWidth + $svgPointWidth * 1.5);
+            width: $svgSeplineWidth;
+            height: calc($row-gap-lines - 3px);
+            border: 2px solid $background-blue;
+            background: none;
+            border-radius: 70px;
+
+            border-radius: 60px;
+            clip-path: polygon(0 0, 40% 0, 3% 100%, 0% 100%);
+          }
+        }
+      }
+    }
+  }
+
+  &__itemTitle {
+    @include h3;
+    margin-top: 19px;
+    display: flex;
+
+    @media (max-width: $tablet-breakpoint) {
+      @include subtitle-adaptive;
+      margin-top: 0;
+    }
+  }
+
+  &__itemText {
+    @include text-small($text-dark-grey);
+    margin-top: 8px;
+    display: flex;
+
+    &_sizeLarge {
+      font-size: 20px;
+      line-height: 26px;
+    }
+  }
+
+  &__itemIcon {
+    position: relative;
+    margin-left: -8px;
+    z-index: 2;
+
+    @media (max-width: $mobile-breakpoint) {
+      margin-left: 0;
+    }
+  }
+}

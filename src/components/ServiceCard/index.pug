@@ -1,0 +1,17 @@
+include ../NavigateButton/NavigateButtonAnimate/index.pug
+
+mixin serviceCard({title="", list=[], srcIcon="", srcIconHover="", isSelected=false, className="", dataId = "", buttonTitle="", buttonClassName=""}={})
+  div(class={serviceCard: true, ["js-serviceCard"]:true, [className]: Boolean(className)}, data-id=dataId)
+    div(class={
+      serviceCard__content: true,
+      })
+      .serviceCard__leftPart
+        .serviceCard__iconWrapper
+          img(loading="lazy" src=srcIcon, alt="иконка", class="serviceCard__icon")
+          img(loading="lazy" src=srcIconHover, alt="иконка", class="serviceCard__iconHover")
+        h3.serviceCard__title #{title}
+        ul.serviceCard__list
+          each item in list
+            li.serviceCard__listItem
+              a(href="/", class="serviceCard__listItemLink") #{item}
+      +navigateButtonAnimate({className: `serviceCard__linkButton ${buttonClassName}`, buttonTitle: buttonTitle || "Подробнее" })

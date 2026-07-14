@@ -1,0 +1,10 @@
+include ../Modal/index.pug
+include ../Form/FormJoinTender/index.pug
+include ../CloseButton/index.pug
+
+mixin modalForm({title="",className ="", classNameTitle="", classNameClose=""})
+	+modal({classModalContent: "modalForm", classModal:className })
+		.modalForm__upperPart
+			div(class=`modalForm__title ${classNameTitle}`) #{title}
+			+closeButton({className: classNameClose})
+		block

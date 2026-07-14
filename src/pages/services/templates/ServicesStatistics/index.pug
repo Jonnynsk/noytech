@@ -1,0 +1,17 @@
+include ../../../../components/StatsBlock/index.pug
+
+mixin servicesStatistics({title="", statistics=[]}={})
+    // # Мы обладаем нужными ресурсами START
+    section.servicesStatistics      
+        .servicesStatistics__top
+            h2.servicesStatistics__title #{title}
+            img(src="%VITE_ROOT_IMAGES%/dots.png", class="servicesStatistics__dots", loading="lazy")
+        img(src="%VITE_ROOT_IMAGES%/statistics-square.png",
+            class="servicesStatistics__square",
+            srcset="%VITE_ROOT_IMAGES%/statistics-square.png 1440w, %VITE_ROOT_IMAGES%/statistics-square-adaptive.png 768px"
+            sizes="(max-width: 768px) 768px, 1440px"
+            loading="lazy")
+        if statistics
+        +statsBlock(statistics, "servicesStatistics__statistics")
+
+    // # Мы обладаем нужными ресурсами END

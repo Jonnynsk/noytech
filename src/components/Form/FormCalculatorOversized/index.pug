@@ -1,0 +1,30 @@
+include ../../Input/index.pug
+include ../../AddFileButton/index.pug
+include ../../Checkbox/index.pug
+include ../../Button/index.pug
+include ../../File/index.pug
+include ../../Loader/index.pug
+
+// formDataCode - для служебного использования, переключение видимости формы в зависимости от таба и тд
+mixin formCalculatorOversized({theme="light", className="", formDataType="", dataUrlFrom="", dataUrlDescr="", formId="", dataCode="", dataTitle="", captchaId="formCalculatorOversizedCaptcha", typesOfCargo=[]}={})
+	div(class={formCalculatorOversized: true, [className]:Boolean(className)}, data-code=dataCode, data-title=dataTitle)
+		.formCalculatorOversized__warning Ваш груз негабаритный. Точные расчеты сделает менеджер
+		form(class="formCalculatorOversized__form", data-url-from=dataUrlFrom, data-url-descr=dataUrlDescr, data-type=formDataType, id=formId, action="/", enctype='multipart/form-data')
+			.formCalculatorOversized__typesOfCargo
+				.formCalculatorOversized__typesOfCargoTitle Какой груз надо перевезти
+				.formCalculatorOversized__typesOfCargoList
+					each val in typesOfCargo 
+						+checkbox({...val, classNameGap: "formCalculatorOversized__checkboxCargo", classNameText: "formCalculatorOversized__checkboxTextCargo"})  
+			.formCalculatorOversized__inputs
+				.formCalculatorOversized__inputsLine
+					+input({placeholder: "Имя*", name: "name", maxLength: 100, idErrorText: "js-formCalculatorOversized__inputNameError"})
+					+input({placeholder: "Номер телефона*",name: "phone",maxLength: 100, id:"js-formCalculatorOversized__inputPhone", idErrorText: "js-formCalculatorOversized__inputPhoneError"})
+				.formCalculatorOversized__inputsLine.formCalculatorOversized__inputsLine_full
+					+input({placeholder: "E-mail*",name: "email",maxLength: 100,   idErrorText: "js-formCalculatorOversized__inputEmailError"})
+				.formCalculatorOversized__inputsLine.formCalculatorOversized__inputsLine_full.formCalculatorOversized__inputsLineComment
+					+input({placeholder: "Напишите ваши пожелания",name: "comment", maxLength: 1000,  idErrorText: "js-formCalculatorOversized__inputCommentError", classNativeInputWrap: "formCalculatorOversized__inputWrap", textArea: true})
+			.formCalculatorOversized__fileWrapper.js-formCalculatorOversized__fileWrapper
+			+checkbox({text: "Даю согласие на обработку моих", theme, textLink: "персональных данных", className:"formCalculatorOversized__checkbox", name: "consent", inputId: "js-formCalculatorOversized__checkbox", errorId: "js-formCalculatorOversized__checkboxError"})
+			div(id=captchaId)
+			+button({buttonType: "primary", title: "Отправить", nativeType: "submit",  className: "js-formCalculatorOversized__button formCalculatorOversized__button"})
+			+loader("js-formCalculatorOversized__loader formCalculatorOversized__loader")

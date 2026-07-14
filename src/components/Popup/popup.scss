@@ -1,0 +1,43 @@
+@import "../../styles/mixins";
+@import "../../styles/variables";
+
+.popup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  max-width: 800px;
+
+  &__wrapper {
+    display: none;
+  }
+
+  &__icon {
+    height: 80px;
+    width: 80px;
+  }
+
+  &__title {
+    @include h2;
+    text-align: center;
+
+    @include tablet-size {
+      @include h3;
+    }
+  }
+
+  @include tablet-size {
+    max-width: 640px;
+  }
+
+  @include mobile-size {
+    max-width: 352px;
+  }
+
+  &__button {
+    width: 100%;
+    max-width: 174px;
+    display: flex;
+    justify-content: center;
+  }
+}

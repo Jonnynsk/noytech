@@ -1,0 +1,40 @@
+include ../../../../components/Button/index.pug
+include ../../../../components/ButtonShare/index.pug
+
+mixin casesDetailMainBlock({title="", mainBlockInfo=[], infoBlockInfo={}, buttonOrder=null, buttonShare=null})
+  .casesDetailMainBlock
+    h1.casesDetailMainBlock__title #{title}
+
+    .casesDetailMainBlock__contentWrap
+      .casesDetailMainBlock__mainInfo
+        each val in mainBlockInfo
+          section.casesDetailMainBlock__section
+            h2.casesDetailMainBlock__sectionTitle #{val.title}
+            ul
+              each item in val.list
+                li #{item}
+
+      .casesDetailMainBlock__infoBlock
+        .casesDetailMainBlock__infoBlockItem.casesDetailMainBlock__infoBlockItem_noPaddingTop
+          .casesDetailMainBlock__infoBlockItemImage
+            img(loading="lazy" src="%VITE_ROOT_ICONS%/bigIcons/star.svg", alt="звезда")
+          .casesDetailMainBlock__infoBlockContent
+            h3.casesDetailMainBlock__infoBlockItemTitle Услуга
+            a.casesDetailMainBlock__infoBlockItemValueColored #{infoBlockInfo.serviceName}
+        .casesDetailMainBlock__infoBlockItem
+          .casesDetailMainBlock__infoBlockItemImage
+            img(loading="lazy" src="%VITE_ROOT_ICONS%/bigIcons/case.svg", alt="звезда")
+          .casesDetailMainBlock__infoBlockContent
+            h3.casesDetailMainBlock__infoBlockItemTitle Отрасль
+            .casesDetailMainBlock__infoBlockItemValue #{infoBlockInfo.industryName}
+        .casesDetailMainBlock__infoBlockItem.casesDetailMainBlock__infoBlockItem_noBorder
+          .casesDetailMainBlock__infoBlockItemImage
+            img(loading="lazy" src="%VITE_ROOT_ICONS%/bigIcons/globus.svg", alt="звезда")
+          .casesDetailMainBlock__infoBlockContent
+            h3.casesDetailMainBlock__infoBlockItemTitle Регион
+            .casesDetailMainBlock__infoBlockItemValue #{infoBlockInfo.regionName}
+    div.casesDetailMainBlock__buttons
+      +button(buttonOrder)
+      +buttonShare(buttonShare)
+
+

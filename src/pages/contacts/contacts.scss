@@ -1,0 +1,52 @@
+@import "src/styles/variables.scss";
+@import "src/styles/mixins.scss";
+@import "src/styles/global.scss";
+
+@import "src/components/Loader/loader.scss";
+@import "src/components/Input/input.scss";
+@import "src/components/MenuSelect/menuSelect.scss";
+@import "src/components/MenuItem/menuItem.scss";
+@import "src/components/Button/button.scss";
+@import "src/components/Form/FormFeedback/formFeedback.scss";
+@import "src/components/Tabs/tabs.scss";
+@import "src/components/Breadcrumbs/breadcrumbs.scss";
+@import "src/components/Breadcrumb/breadcrumb.scss";
+@import "src/components/ContactCard/contactCard.scss";
+@import "src/components/RadioButtons/radioButtons.scss";
+@import "src/components/Select/select.scss";
+@import "src/components/Checkbox/checkbox.scss";
+@import "src/components/AddFileButton/addFileButton.scss";
+@import "src/components/Layout/Header/index.scss";
+@import "src/components/Layout/Footer/index.scss";
+@import "src/components/Layout/layout.scss";
+@import "src/components/BreadcrumbsSection/breadcrumbsSection.scss";
+
+// стили для попапа Заявка на сотрудничество и Результирующих попапов --->
+// ! дублирующие стили убраны: select, checkbox, addFileButton
+// они есть выше
+@import "src/components/Modal/modal.scss";
+@import "src/components/Popup/popup.scss";
+@import "src/components/ModalForm/modalForm.scss";
+@import "src/components/Form/FormCooperationApplication/formCooperationApplication.scss";
+@import "src/components/File/file.scss";
+@import "src/components/DeleteButton/deleteButton.scss";
+// <------ Заявка на сотрудничество
+@import "src/components/Form/FormVacancyNotFound/formVacancyNotFound.scss";
+@import "src/components/Form/FormInternship/formInternship.scss";
+@import "src/components/Form/FormFeedbackSuggestions/formFeedbackSuggestions.scss";
+
+@import "./templates/contactsInfo/contactsInfo.scss";
+@import "./templates/contactsFeedback/contactsFeedback.scss";
+
+.contacts {
+  @include container;
+  margin-block: 120px 80px;
+
+  @include tablet-size {
+    margin-block: 120px 64px;
+  }
+
+  @include mobile-size {
+    margin-block: 100px 40px;
+  }
+}

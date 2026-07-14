@@ -1,0 +1,5 @@
+mixin navigateButtonAnimate({className="", classNameTitle="", buttonTitle="Подробнее", dataType=""}={})
+    button( class=`navigateButtonAnimate ${className}`, type='button', aria-label='Перейти', data-type=dataType)
+        span.navigateButtonAnimate__wrapper #{buttonTitle}
+            span.navigateButtonAnimate__icon.js-navigateButtonAnimate__icon
+                include ../../../../public/icons/arrow-link.svg

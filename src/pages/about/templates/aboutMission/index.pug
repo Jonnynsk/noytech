@@ -1,0 +1,24 @@
+include ../../../../components/InfoBlock/index.pug
+include ../../../../components/ExtraCard/index.pug
+
+mixin aboutMission({title="", text="", cards=[], breadcrumbs=[]}={})
+    // # Наша миссия START
+    section.aboutMission
+        .aboutMission__infoImgWrapper
+            +infoBlock({title, text, className: "aboutMission__info"})
+            // @TODO: посмотреть srcset или подмену картинки на бэке
+            .aboutMission__imgWrapper
+                img(src="%VITE_ROOT_IMAGES%/startNoytech.png", alt="квадрат", loading="lazy", class="aboutMission__square")
+                img(src="%VITE_ROOT_IMAGES%/startNoytechMobile.png", alt="квадрат", loading="lazy", class="aboutMission__squareMobile")
+                img(src="%VITE_ROOT_IMAGES%/dots.png", alt="фон", loading="lazy", class="aboutMission__dots")
+                img(src="%VITE_ROOT_IMAGES%/dots-adaptive.png", alt="фон", loading="lazy", class="aboutMission__dotsAdaptive")
+
+        h3.aboutMission__subtitle Наши ценности
+        // $list список ценностей
+        .aboutMission__list
+            each val in cards
+                // $list-elem карточка ценности START
+                +extraCard({...val, className: "aboutMission__card"})
+                // $list-elem карточка ценности END
+
+    // # Наша миссия END

@@ -1,0 +1,19 @@
+include ../Tag/index.pug
+
+mixin casesCard({image="", title="", text="", dateOrigin="", dateString="", categories=[], showText=true, className=""} = {})
+	article.casesCard
+		a(class={casesCard__inner: true, ["js-casesCard"]:true, [className]: Boolean(className)})
+			img(loading="lazy" src=image, alt=title, class='casesCard__img')
+			div.casesCard__content
+				.casesCard__textContent
+					time(datetime=dateOrigin, class='casesCard__time') #{dateString}
+					h3(class={
+						casesCard__title: true,
+						["js-casesCard__title"]: true,
+						casesCard__title_bottomMargin: !showText,
+					}) #{title}
+					if showText
+						p(class='casesCard__text js-casesCard__text') #{text}
+				div.casesCard__tags
+					each category in categories
+						+tag(category, "white")

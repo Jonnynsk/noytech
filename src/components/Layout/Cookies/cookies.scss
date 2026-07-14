@@ -1,0 +1,71 @@
+.cookies {
+  border-radius: 16px;
+  background: $background-white;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 800px;
+
+  @include tablet-size {
+    max-width: 297px;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px;
+    position: relative;
+  }
+
+  @include mobile-size {
+    max-width: 351px;
+  }
+
+  &__info {
+    font-size: 24px;
+    display: flex;
+    gap: 16px;
+  }
+
+  &__icon {
+    @include tablet-size {
+      width: 24px;
+      height: 24px;
+    }
+  }
+
+  &__titleWrap {
+    display: flex;
+    flex-direction: row;
+    gap: 6px;
+  }
+
+  &__title {
+    @include h3;
+
+    @include tablet-size {
+      @include h4;
+    }
+  }
+
+  &__acceptButton {
+    @include tablet-size {
+      margin-top: 16px;
+      width: 100%;
+    }
+  }
+
+  &__link {
+    @include h3;
+    text-decoration: underline;
+    cursor: pointer;
+
+    @include tablet-size {
+      @include h4;
+      text-decoration: underline;
+    }
+
+    &:hover {
+      text-decoration: none;
+    }
+  }
+}

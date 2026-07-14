@@ -1,0 +1,5 @@
+include ../index.pug
+
+mixin inputSearch({placeholder="", error ="",  maxLength=100, className="", id=""} = {})
+    +inputWithIcon({placeholder, error,  maxLength,  className, id})
+        img(loading="lazy" src="%VITE_ROOT_ICONS%/searchInput.svg", alt="лупа")

@@ -1,0 +1,69 @@
+include ../Button/index.pug
+include ../Breadcrumbs/index.pug
+include ../RadioButtonCheck/index.pug
+
+- const burgerLinks = [{title: "О компании", id:"menu__menuAdaptive_about",  href:"/about.html", menu: [{title: "Автоперевозки", subMenu: ["FTL/LTL экспорт/импорт", "FTL / LTL перевозки внутри страны", "Внутригородские перевозки", "Логистика выставок и мероприятий", "Логистика выставок и мероприятий", "Мультимодальные перевозки",]}]}, {title: "Услуги",id:"menu__menuAdaptive_services", href:"/services.html", menu: [{title: "Автоперевозки", icon: "icons/menuIcons/auto.svg", subMenu: ["FTL/LTL экспорт/импорт", "FTL / LTL перевозки внутри страны", "Внутригородские перевозки", "Логистика выставок и мероприятий", "Логистика выставок и мероприятий", "Мультимодальные перевозки",]}, {title: "Морские перевозки", icon: "icons/menuIcons/boat.svg", subMenu: ["FCL/LCL", "Мультимодальная доставка грузов (дверь-дверь)", "Морские и железнодорожные перевозки", "Бронирование контейнеров", "Страхование грузов"]},  {title: "Авиаперевозки", icon: "icons/menuIcons/avia.svg", subMenu: ["Доставка генеральных грузов (стандартные авиаперевозки)", "Чартерные перевозки", "Комбинированные перевозки Sea-Air", "Перевозка опасных грузов"]}, {title: "Складская логистика", icon: "icons/menuIcons/stock.svg", subMenu: ["Упаковка грузов", "Хранение товаров", "Паллетное хранение", "Временное хранение", "Подготовка к отгрузке"]}, {title: "Таможенное оформление", icon: "icons/menuIcons/customs.svg", subMenu: ["Товарная номенклатура", "Таможенный представитель", "Электронное декларирование", "Таможенное оформление экспорта", "Таможенное оформление испорта"]}, {title: "4 PL", icon: "icons/menuIcons/4pl.svg", subMenu: ["Управление цепью поставок", "Контрактное управление", "Технологические решения", "Оптимизация и улучшение процессов", "Управление рисками и безопасностью"]},  {title: "Проектная логистика", icon: "icons/menuIcons/project.svg", subMenu: ["Автомобилестроение", "Фармацевтика", "Алкоголь", "Энергетика"]}, {title: "Технический импорт", icon: "icons/menuIcons/import.svg", subMenu: ["Внутрироссийские перевозки", "Международные перевозки", "Импортные перевозки", "Экспортные перевозки", "Транзитные перевозки"]}, {title: "Страхование грузов", icon: "icons/menuIcons/insurance.svg", subMenu: ["Генеральные грузы", "Опасные грузы", "Сборные грузы", "Негабаритные грузы", "Автомобили и спец. техника"]}, {title: "Индустриальные решения", icon: "icons/menuIcons/industrial.svg", subMenu: ["Автомобилестроение", "Фармацевтика", "Алкоголь", "Энергетика", "High Tech"]}, {title: "3 PL", icon: "icons/menuIcons/boat.svg", subMenu: ["Внутрироссийские перевозки", "Международные перевозки", "Импортные перевозки", "Экспортные перевозки", "Транзитные перевозки"]}, {title: "Консалтинг", icon: "icons/menuIcons/boat.svg", subMenu: ["Генеральные грузы", "Опасные грузы", "Сборные грузы", "Негабаритные грузы", "Автомобили и спец. техника"]}, {title: "Отраслевое решение", icon: "icons/menuIcons/boat.svg", subMenu: ["Автомобилестроение", "Фармацевтика", "Алкоголь", "Энергетика", "High Tech"]}, {title: "По направлению", icon: "icons/menuIcons/boat.svg", subMenu: ["Внутрироссийские перевозки", "Международные перевозки", "Импортные перевозки", "Экспортные перевозки", "Транзитные перевозки"]}, {title: "По типу груза", icon: "icons/menuIcons/boat.svg", subMenu: ["Генеральные грузы", "Опасные грузы", "Сборные грузы", "Негабаритные грузы", "Автомобили и спец. техника"]}]}, {title: "Кейсы", href:"/cases.html", id:"menu__menuAdaptive_cases", menu: [{title: "Автоперевозки", subMenu: ["FTL/LTL экспорт/импорт", "FTL / LTL перевозки внутри страны", "Внутригородские перевозки", "Логистика выставок и мероприятий", "Логистика выставок и мероприятий", "Мультимодальные перевозки",]}]}, {title: "Новости",id:"menu__menuAdaptive_news", href:"/news.html", menu: [{title: "Автоперевозки", subMenu: ["FTL/LTL экспорт/импорт", "FTL / LTL перевозки внутри страны", "Внутригородские перевозки", "Логистика выставок и мероприятий", "Логистика выставок и мероприятий", "Мультимодальные перевозки"]}]}, {title: "Карьера",id:"menu__menuAdaptive_career",href:"/career.html", menu: [{title: "Автоперевозки", subMenu: ["FTL/LTL экспорт/импорт", "FTL / LTL перевозки внутри страны", "Внутригородские перевозки", "Логистика выставок и мероприятий", "Логистика выставок и мероприятий", "Мультимодальные перевозки"]}]}, {title: "Контакты", id:"menu__menuAdaptive_contacts",  href:"/contacts.html", menu: [{title: "Автоперевозки", subMenu: ["FTL/LTL экспорт/импорт", "FTL / LTL перевозки внутри страны", "Внутригородские перевозки", "Логистика выставок и мероприятий", "Логистика выставок и мероприятий", "Мультимодальные перевозки",]}]} ]
+- const buttonMenuRequest = {buttonType: 'primary', nativeType:"button", title: 'Оставить заявку', className: "menu__button js-menu__adaptiveMenubButtonCooperation", classNameText: "menu__buttonText"}
+- const breadcrumbsMenu = [{title: "Меню", last: false, isButton: true, classNameButton: "js-menu__breadcrumbMenu"}, {title: "Услуги", last: true, isButton: false},]
+
+mixin menu({className=""}={})
+    div(class={
+        menu: true,
+        [className]:Boolean(className)
+    })
+        //весь контент выпадающего меню десктоп
+        ul.menu__menu
+            each link in burgerLinks
+                li.menu__subMenuLink
+                    div.menu__linksAdaptive
+                        a.menu__link #{link.title}
+                    ul.menu__subList
+                        div.menu__subListBlocks
+                            each sub in link.menu
+                                div.menu__subListBlock
+                                    .menu__subListBlockTitle
+                                        if sub.icon
+                                            img.menu__subListBlockIcon(src=sub.icon, alt=sub.title)
+                                        a.menu__subTitle(href="#") #{sub.title}
+                                    each item in sub.subMenu
+                                        li.menu__subItem
+                                            a.menu__subItemLink(href="#") #{item}
+        // весь контент выпадающего АДАПТИВ
+        .menu__menuAdaptive
+            .menu__menuAdaptiveMain.js-menu__menuAdaptiveMain
+                ul.menu__menuAdaptiveLinks
+                    each val in burgerLinks
+                        li(class="menu__linksAdaptive menu__menuAdaptiveButton")
+                            a(class="menu__menuAdaptiveLink", href=val.href) #{val.title}
+                            button(class="menu__menuAdaptiveButtonArrow js-menu__menuAdaptiveButtonArrow", id=val.id)
+                                img.menu__linkArrow(src="icons/adaptiveMenuArrow.svg" alt="arrow")
+                    li(class="menu__linksAdaptive menu__menuAdaptiveButton js-menu__menuAdaptiveButtonArrow" id="menu__menuAdaptive_lang")
+                        button.menu__link Язык
+                        img.menu__linkArrow(src="icons/adaptiveMenuArrow.svg" alt="arrow")
+                +button(buttonMenuRequest)
+            each val in burgerLinks
+                div(class="menu__menuAdaptiveSubmenu js-menu__menuAdaptiveSubmenu", id=val.id)
+                    +breadcrumbs([{title: "Меню", last: false, isButton: true, buttonId: val.id, classNameButton: "menu__menuAdaptiveLink js-menu__breadcrumbMenu"}, {title: val.title, last: true, isButton: false, classNameLast: "menu__menuAdaptiveLink"}])
+                    ul.menu__menuAdaptiveLinks
+                        li.menu__linksAdaptive.menu__menuAdaptiveButton
+                            a.menu__link Пункт субменю
+                            img.menu__linkArrow(src="icons/adaptiveMenuArrow.svg" alt="arrow")
+                        li.menu__linksAdaptive.menu__menuAdaptiveButton
+                            a.menu__link Морские перевозки
+                            img.menu__linkArrow(src="icons/adaptiveMenuArrow.svg" alt="arrow")
+                        li.menu__linksAdaptive.menu__menuAdaptiveButton
+                            a.menu__link Авиаперевозки
+                            img.menu__linkArrow(src="icons/adaptiveMenuArrow.svg" alt="arrow")
+                        li.menu__linksAdaptive.menu__menuAdaptiveButton
+                            a.menu__link Складская логистика
+                            img.menu__linkArrow(src="icons/adaptiveMenuArrow.svg" alt="arrow")
+                        li.menu__linksAdaptive.menu__menuAdaptiveButton
+                            a.menu__link Таможенное оформление
+                            img.menu__linkArrow(src="icons/adaptiveMenuArrow.svg" alt="arrow")
+            div(class="menu__menuAdaptiveSubmenuLang js-menu__menuAdaptiveSubmenu" id="menu__menuAdaptive_lang")
+                +breadcrumbs([{title: "Меню", last: false, isButton: true, classNameButton: "menu__menuAdaptiveLink js-menu__breadcrumbMenu", buttonId: "menu__menuAdaptive_lang"}, {title: "Язык", last: true, isButton: false,  classNameLast: "menu__menuAdaptiveLink"}])
+                ul.menu__menuAdaptiveLinks
+                    li.menu__linksAdaptive.menu__menuAdaptiveButton.menu__menuAdaptiveButtonLang
+                        +radioButtonCheck({title: "RU", radioLink: "https://noytech-front.dev.pyrobyte.ru", idInput:"rulang", className: "menu__menuLangItem", classNameLink: "menu__menuAdaptiveLink"})
+                    li.menu__linksAdaptive.menu__menuAdaptiveButton.menu__menuAdaptiveButtonLang
+                        +radioButtonCheck({title: "EN", radioLink: "https://noytech-front.dev.pyrobyte.en", idInput:"enlang", className: "menu__menuLangItem", classNameLink: "menu__menuAdaptiveLink"})

@@ -1,0 +1,24 @@
+include ../../Input/index.pug
+include ../../AddFileButton/index.pug
+include ../../Checkbox/index.pug
+include ../../Button/index.pug
+include ../../File/index.pug
+include ../../Loader/index.pug
+
+// formDataCode - для служебного использования, переключение видимости формы в зависимости от таба и тд
+mixin formCalculator({theme="light", className="", formDataType="", dataUrlFrom="", dataUrlDescr="", formId="", dataCode="", dataTitle="", captchaId="formCalculatorCaptcha"}={})
+	div(class={formCalculator: true, [className]:Boolean(className)}, data-code=dataCode, data-title=dataTitle)
+		form(class="formCalculator__form", data-url-from=dataUrlFrom, data-url-descr=dataUrlDescr, data-type=formDataType, id=formId, action="/", enctype='multipart/form-data')
+			.formCalculator__inputs
+				.formCalculator__inputsLine
+					+input({placeholder: "Имя*", name: "name", maxLength: 100, idErrorText: "js-formCalculator__inputNameError"})
+					+input({placeholder: "Номер телефона*",name: "phone",maxLength: 100, id:"js-formCalculator__inputPhone", idErrorText: "js-formCalculator__inputPhoneError"})
+				.formCalculator__inputsLine.formCalculator__inputsLine_full
+					+input({placeholder: "E-mail*",name: "email",maxLength: 100,   idErrorText: "js-formCalculator__inputEmailError"})
+				.formCalculator__inputsLine.formCalculator__inputsLine_full.formCalculator__inputsLineComment
+					+input({placeholder: "Напишите ваши пожелания",name: "comment", maxLength: 1000,  idErrorText: "js-formCalculator__inputCommentError", classNativeInputWrap: "formCalculator__inputWrap", textArea: true})
+			.formCalculator__fileWrapper.js-formCalculator__fileWrapper
+			+checkbox({text: "Даю согласие на обработку моих", theme, textLink: "персональных данных", className:"formCalculator__checkbox", name: "consent", inputId: "js-formCalculator__checkbox", errorId: "js-formCalculator__checkboxError"})
+			div(id=captchaId)
+			+button({buttonType: "primary", title: "Отправить", nativeType: "submit",  className: "js-formCalculator__button formCalculator__button"})
+			+loader("js-formCalculator__loader formCalculator__loader")

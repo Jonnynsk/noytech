@@ -1,0 +1,13 @@
+include ../../Input/index.pug
+include ../../Button/index.pug
+include ../../Loader/index.pug
+
+mixin formSubscribeMini({ className="", dataUrlFrom="", dataUrlDescr="", formId="", dataType=""}={})
+    div(class={formSubscribeMini: true, [className]: Boolean(className)})
+        h4.formSubscribeMini__title Подпишись на рассылку
+        form(class="formSubscribeMini__form", data-url-from=dataUrlFrom, data-url-descr=dataUrlDescr, id=formId, data-type=dataType,  action="https://jsonplaceholder.typicode.com/posts", enctype='multipart/form-data')
+            +input({placeholder: "Email", name: "email", maxLength: 100, idErrorText: "js-formSubscribeMini__inputEmailError", errorIsRelative: true})
+            p.formSubscribeMini__text Нажимая кнопку “Подписаться”, вы даете согласие на обработку персональных данных
+            div(id="formSubscribeMiniCaptcha")
+            +button({buttonType: "primary", title: "Подписаться",nativeType: "submit",  className: "formSubscribeMini__button js-formSubscribeMini__button"})
+            +loader("js-formSubscribeMini__loader formSubscribeMini__loader")

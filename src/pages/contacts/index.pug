@@ -1,0 +1,24 @@
+include ../../components/Layout/index.pug
+include ../../components/BreadcrumbsSection/index.pug
+include ./templates/contactsInfo/index.pug
+include ./templates/contactsFeedback/index.pug
+include ../../components/Form/FormCooperationApplication/modalCooperationApplication.pug
+include ../../components/Popup/index.pug
+
+//- data
+- const breadcrumbs = [{title: "Главная страница", last: false}, {title: "Контакты", last: true}]
+- const radioTypes = [{id: 1, name: "Офис", value: "office"}, {id: 2, name: "Склад", value: "storage"}]
+- const radioShowTypes = [{id: 3, name: "На карте", value: "map"}, {id: 4, name: "Списком", value: "list"}]
+- const selectCountry = {error: "", placeholder: "Страна", options: []}
+- const selectCity = {error: "", placeholder: "Город", options: []}
+- const cardsOffices = [{country: "Russia", city: "Moscow", title: "г. Москва, ул. Адмирала Руднева 4, этаж 5, кабинет 5", subtitle: "Головной офис", phone: "8 (903) 681-17-47"}, {country: "Russia", city: "Moscow", title: "г. Москва, ул. Адмирала Руднева 4, этаж 5, кабинет 5", subtitle: "Головной офис", phone: "8 (903) 681-17-47"}, {country: "Russia", city: "Moscow", title: "г. Москва, ул. Адмирала Руднева 4, этаж 5, кабинет 5", subtitle: "Головной офис", phone: "8 (903) 681-17-47"}, {country: "Russia", city: "Barnaul",title: "г. Москва, ул. Адмирала Руднева 4, этаж 5, кабинет 5", subtitle: "Головной офис", phone: "8 (903) 681-17-47"}, {country: "Belarus", city: "Minsk",title: "г. Москва, ул. Адмирала Руднева 4, этаж 5, кабинет 5", subtitle: "Головной офис", phone: "8 (903) 681-17-47"}, {country: "Belarus", city: "Minsk", title: "г. Москва, ул. Адмирала Руднева 4, этаж 5, кабинет 5", subtitle: "Головной офис", phone: "8 (903) 681-17-47"}]
+- const cardsStorages = [{country: "Russia", city: "Moscow", title: "г. Москва, ул. Адмирала Руднева 4, этаж 5, кабинет 5", subtitle: "Склад", phone: "8 (903) 681-17-47"}, {country: "Russia", city: "Moscow", title: "г. Москва, ул. Адмирала Руднева 4, этаж 5, кабинет 5", subtitle: "Склад", phone: "8 (903) 681-17-47"}, {country: "Russia", city: "Moscow", title: "г. Москва, ул. Адмирала Руднева 4, этаж 5, кабинет 5", subtitle: "Склад", phone: "8 (903) 681-17-47"}, {country: "Russia", city: "Barnaul",title: "г. Москва, ул. Адмирала Руднева 4, этаж 5, кабинет 5", subtitle: "Склад", phone: "8 (903) 681-17-47"}, {country: "Belarus", city: "Minsk",title: "г. Москва, ул. Адмирала Руднева 4, этаж 5, кабинет 5", subtitle: "Склад", phone: "8 (903) 681-17-47"}, {country: "Belarus", city: "Minsk", title: "г. Москва, ул. Адмирала Руднева 4, этаж 5, кабинет 5", subtitle: "Склад", phone: "8 (903) 681-17-47"}]
+
++layout()
+    .contacts
+        +breadcrumbsSection({breadcrumbList: breadcrumbs})
+        +contactsInfo({cardsOffices, cardsStorages, breadcrumbs, selectCountry, selectCity, radioTypes, radioShowTypes})
+        +contactsFeedback({dataUrlFrom: "", dataUrlDescr: "", formCooperationId: "#contactsFormCooperation", formVacancyId: "#contactsFormVacany", formInternshipId: "#contactsFormInternship", formFeedbackSuggestionsId: "#contactsFormFeedbackSuggestions"})
+        +modalCooperationApplication({dataUrlFrom: "", dataUrlDescr: "", formDataType: "header-form-contacts",formId: "#applicationForCooperationForm",className: "contacts__cooperationApplicationPopup js-contacts__cooperationApplicationPopup"})
+        +popup({title: "Ваш запрос успешно отправлен", className: "contacts__popupConfirm js-resultPopupConfirm"})
+        +popup({title: "Ошибка при отправке", type: "error", className: "contacts__popupError js-resultPopupError"})

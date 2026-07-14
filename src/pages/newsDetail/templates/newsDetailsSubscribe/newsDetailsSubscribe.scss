@@ -1,0 +1,36 @@
+.newsDetailsSubscribe {
+  padding-inline: $paddings-desktop-horizontal;
+  padding-block: 141px 80px;
+  background-color: $background-blue-bg;
+  position: relative;
+
+  @include tablet-size {
+    padding-inline: $paddings-laptop-horizontal;
+    padding-block: 64px;
+  }
+
+  @include mobile-size {
+    padding-inline: $paddings-mobile-horizontal;
+    padding-block: 40px;
+  }
+
+  &__title {
+    @include h1;
+    max-width: 888px;
+    text-transform: uppercase;
+
+    @include tablet-size {
+      @include subtitle($text-main);
+    }
+  }
+
+  &__lines {
+    position: absolute;
+    right: 0px;
+    bottom: -48px;
+
+    @include tablet-size {
+      display: none;
+    }
+  }
+}

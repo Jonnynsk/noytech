@@ -1,0 +1,7 @@
+mixin addFileButton({title="", id="", errorId="", name="", rror="", multiple = false})
+  label.addFileButton
+    input(type='file', name=name, accept='', multiple=multiple, id=id)
+    span.addFileButton__icon
+      img(loading="lazy" src="%VITE_ROOT_ICONS%/add-file.svg", alt="скрепка")
+    span.addFileButton__title #{title}
+    span(class="addFileButton__error", id=errorId) #{error}

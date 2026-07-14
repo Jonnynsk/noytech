@@ -1,0 +1,16 @@
+include ../../../../components/InfoBlock/index.pug
+include ../../../../components/StatsBlock/index.pug
+
+mixin mainStatistics(statistics=[])
+    // # NOYTECH в цифрах START
+    section.mainStatistics
+        div.mainStatistics__infoBlock
+            +infoBlock({title: "Noytech в цифрах", text: "Мы сопровождаем бизнес на протяжении всей цепочки поставок и даем возможность для легкого перемещения", classNameTitle: "mainStatistics__title", classNameText: "mainStatistics__text"})
+        // $$link-elem-env
+        img(loading="lazy" src="%VITE_ROOT_IMAGES%/statistics-square.png", alt='statistics', class="mainStatistics__image")
+        // $$link-elem-env
+        img(loading="lazy" src="%VITE_ROOT_IMAGES%/dots.png", alt='dots', class="mainStatistics__dots")
+        div.mainStatistics__statsBlock
+            +statsBlock(statistics)
+
+    // # NOYTECH в цифрах END

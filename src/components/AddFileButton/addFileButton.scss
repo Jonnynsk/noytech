@@ -1,0 +1,88 @@
+@import "src/styles/variables.scss";
+@import "src/styles/mixins.scss";
+
+.addFileButton {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  height: 24px;
+  width: fit-content;
+
+  input {
+    @include visually-hidden;
+  }
+
+  @include withDesktopHover {
+    &:hover {
+      stop:first-child {
+        stop-color: $svg-first-color;
+      }
+
+      stop:last-child {
+        stop-color: $svg-second-color;
+      }
+
+      .addFileButton__title {
+        background: $gradient-middle;
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+    }
+  }
+
+  &:active {
+    stop:first-child {
+      stop-color: $button-active;
+    }
+
+    stop:last-child {
+      stop-color: $button-active;
+    }
+
+    .addFileButton__title {
+      @include h5($background-blue);
+      background: $background-blue;
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  }
+
+  &__icon {
+    stop:first-child {
+      stop-color: $background-blue;
+    }
+
+    stop:last-child {
+      stop-color: $background-blue;
+    }
+  }
+
+  &__title {
+    @include h5($text-blue);
+
+    @include withDesktopHover {
+      &:hover {
+        background: $gradient-middle;
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+    }
+  }
+
+  &__error {
+    @include text-label($error);
+    display: flex;
+    width: max-content;
+    position: absolute;
+    height: min-content;
+    left: 0;
+    padding-top: 4px;
+    top: 100%;
+    align-self: flex-end;
+  }
+}

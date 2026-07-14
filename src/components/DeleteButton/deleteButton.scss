@@ -1,0 +1,16 @@
+@import "src/styles/variables.scss";
+
+.deleteButton {
+  border-radius: 40px;
+  border: 1px solid $border;
+  background: $background-card-bg;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  svg {
+    stroke: $background-grey;
+  }
+}

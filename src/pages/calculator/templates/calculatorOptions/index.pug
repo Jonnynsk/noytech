@@ -1,0 +1,45 @@
+include ../../../../components/Select/index.pug
+include ../../../../components/Button/index.pug
+include ../../../../components/RadioButtonsDots/index.pug
+include ../../../../components/Tabs/tabs.pug
+include ../../../../components/Input/index.pug
+include ../../../../components/AccurateDimensions/index.pug
+include ./components/extraServices/index.pug
+
+- const radiosFrom = [{id: "calc-radio-from-terminal", name: "От терминала", value: "terminal"}, {id: "calc-radio-from-door", name: "От двери", value: "door"}] 
+- const radiosTo = [{id: "calc-radio-to-terminal", name: "До терминала", value: "terminal"}, {id: "calc-radio-to-door", name: "До двери", value: "door"}] 
+- const characteristicsTabs = {currentTabId: "tabFormCalculator",className: "calculatorOptions__tabsWrapper", classNameTab: "calculatorOptions__tab js-calculatorOptions__tab", tabs: [{dataId: "tabFormGeneral", title: "Общие параметры", titleShort: "Общие"}, {dataId: "tabFormAccurate", title: "Точные габариты", titleShort: "Точные"}]}
+- const services = [{text: "Перевозка грузов", dataId: "rigid_packaging"}, {text: "Возврат документов", dataId: "return_of_documents"}, {text: "Страхование груза", dataId: "cargo_insurance"}, {text: "Погрузочно-разгрузочные работы", dataId: "loading"}, {text: "У отправителя", dataId: "at_the_sender"}, {text: "У получателя", dataId: "at_the_recipient"}]  
+- const buttonRequest = {buttonType: 'primary', title: 'Рассчитать', className: "calculatorOptions__requestButton js-calculatorOptions__requestButton"}
+- const buttonMorePlace = {buttonType: 'primary', title: 'Грузовое место', className: "calculatorOptions__morePlaceButton js-calculatorOptions__morePlaceButton", icon: true}
+
+mixin calculatorOptions({className="", selectCityFrom={}, selectCityTo={}}={}) 
+  section.calculatorOptions(class=className)
+    img.calculatorOptions__imageCalc(src="%VITE_ROOT_IMAGES%/calc.png" alt="calculator" loading="lazy")
+    img.calculatorOptions__imageCalcLines(src="%VITE_ROOT_IMAGES%/calcLines.png" alt="lines" loading="lazy")
+    .calculatorOptions__destination 
+      h2.calculatorOptions__title Отправить груз из Москвы по России
+      .calculatorOptions__selects 
+        .calculatorOptions__selectBlock
+          +select({val: selectCityFrom, className: "calculatorOptions__select js-calculatorOptions__selectFrom", disabled: true}) 
+          +radioButtonsDots({radioButtons: radiosFrom, className: "calculatorOptions__radioButtons js-calculatorOptions__radioFrom", name: "calculatorOptions__radioFrom"})
+        .calculatorOptions__selectBlock
+          +select({val: selectCityTo, className: "calculatorOptions__select js-calculatorOptions__selectTo", readonly: false}) 
+          +radioButtonsDots({radioButtons: radiosTo, className: "calculatorOptions__radioButtons js-calculatorOptions__radioTo", name: "calculatorOptions__radioTo"})
+    .calculatorOptions__characteristics
+      h2.calculatorOptions__title Транспортные характеристики груза
+      +tabs(characteristicsTabs)
+      .calculatorOptions__subtitle Параметры груза
+      .js-calculatorOptions__form.calculatorOptions__formGeneral(data-code="tabFormGeneral") 
+        .calculatorOptions__generalInputs 
+          +input({placeholder: "Объём (м³)",name: "volume", maxLength: 6, idErrorText: "js-calculatorOptions__inputVolumeError", className: "calculatorOptions__inputWrap js-calculatorOptions__inputVolume"})
+          +input({placeholder: "Вес (кг)",name: "weight", maxLength: 6, idErrorText: "js-calculatorOptions__inputWeightError", className: "calculatorOptions__inputWrap js-calculatorOptions__inputWeight"})
+      .js-calculatorOptions__form.calculatorOptions__formAccurate(data-code="tabFormAccurate")
+        .calculatorOptions__dimensionsInputs
+          +accurateDimensions({className: "calculatorOptions__accurateDimensions"})
+        +button(buttonMorePlace)
+          img(loading="lazy" src="%VITE_ROOT_ICONS%/plus.svg" alt="плюс")
+    +extraServices({className: "calculatorOptions__extraServices"})
+    .calculatorOptions__request
+      +button(buttonRequest)
+      .calculatorOptions__requestError Заполните обязательные поля

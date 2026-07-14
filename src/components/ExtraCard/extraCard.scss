@@ -1,0 +1,31 @@
+.extraCard {
+  background-color: $background-white;
+  padding: 24px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+
+  @include mobile-size {
+    min-height: 184px;
+    justify-content: space-between;
+  }
+
+  &__icon {
+    width: max-content;
+  }
+
+  &__title {
+    @include h3;
+    margin-top: 40px;
+
+    @include tablet-size {
+      margin-top: 7px;
+    }
+  }
+
+  &__text {
+    @include text-small($text-dark-grey);
+    margin-top: 16px;
+  }
+}

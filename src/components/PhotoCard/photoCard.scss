@@ -1,0 +1,48 @@
+.photoCard {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  &__upperPart {
+    max-height: 416px;
+    max-width: 416px;
+    overflow: hidden;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    @include tablet-size {
+      max-height: 296px;
+      max-width: 348px;
+    }
+
+    @include mobile-size {
+      max-height: 296px;
+      max-width: 352px;
+    }
+  }
+
+  &__image {
+    height: auto;
+    width: 100%;
+  }
+
+  &__lowerPartTitle {
+    @include h3;
+  }
+
+  &__lowerPartSubtitle {
+    @include text-small;
+    color: $text-dark-grey;
+    margin-top: 8px;
+  }
+
+  @include tablet-size {
+    gap: 16px;
+  }
+
+  @include mobile-size {
+    gap: 16px;
+  }
+}

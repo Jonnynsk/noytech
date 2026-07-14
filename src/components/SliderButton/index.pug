@@ -1,0 +1,6 @@
+mixin sliderButton(arrowDirection="left" | "right", className="")
+    button(class={sliderButton:true, [className]: Boolean(className)}) 
+        span(class={sliderButton__icon: true, sliderButton__icon_right: arrowDirection === "right"})
+            include ../../../public/icons/arrow-btn.svg
+
+

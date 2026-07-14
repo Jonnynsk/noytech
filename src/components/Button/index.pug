@@ -1,0 +1,59 @@
+mixin button(val={})
+	if val.link
+		a(class={
+		button: true,
+		button_primary: val.buttonType === "primary",
+		[val.classNameText]: Boolean(val.classNameText),
+		button_primaryLoading: val.buttonType === "primary" && val.isLoading,
+		button_secondary: val.buttonType === "secondary",
+		button_secondaryLoading: val.buttonType === "secondary" && val.isLoading,
+		[val.className]: Boolean(val.className)
+		}
+		href=val.link)
+			span(class={
+				button__content: true,
+				button__content_position: val.icon === "right",
+				[val.classNameGap]: Boolean(val.classNameGap),
+			})
+				if val.icon
+					span.button__icon
+						if block
+							block
+				if val.title
+					span.button__text #{val.title}
+	else
+		button(class={
+			button: true,
+			button_primary: val.buttonType === "primary",
+			[val.classNameText]: Boolean(val.classNameText),
+			button_primaryLoading: val.buttonType === "primary" && val.isLoading,
+			button_secondary: val.buttonType === "secondary",
+			button_secondaryLoading: val.buttonType === "secondary" && val.isLoading,
+			[val.className]: Boolean(val.className)
+		} disabled=val.disabled || val.isLoading, id=val.id, type=val.nativeType || "button")
+			span(class={
+				button__content: true,
+				button__content_position: val.icon === "right",
+				[val.classNameGap]: Boolean(val.classNameGap),
+			})
+				if val.icon
+					if !val.isLoading
+						span.button__icon
+							if block
+								block
+					else if val.spinnerColor === "white"
+						span.button__spinner
+							img(loading="lazy" src="%VITE_ROOT_ICONS%/spinnerWhite.svg", alt="спиннер")
+					else
+						span.button__spinner
+							img(loading="lazy" src="%VITE_ROOT_ICONS%/spinnerBlue.svg", alt="спиннер")
+				if val.isLoading && !val.icon
+					if val.spinnerColor === "white"
+						span.button__spinner
+							img(loading="lazy" src="%VITE_ROOT_ICONS%/spinnerWhite.svg", alt="спиннер")
+					else
+						span.button__spinner
+							img(loading="lazy" src="%VITE_ROOT_ICONS%/spinnerBlue.svg", alt="спиннер")
+				else
+					if val.title
+						span.button__text #{val.title}

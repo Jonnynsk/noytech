@@ -1,0 +1,175 @@
+mixin menuItem({ title="", link="", id="", menuList=[], className="", menuIsRight = false}={})
+    div(class={
+        menuItem: true,
+        ["js-menuItem"]: true,
+        [className]: Boolean(className),
+        }
+        id=id)
+
+        button.menuItem__btnTitle
+            if !menuList.length
+                a(href=link) #{title}
+            else
+                a(href=link)
+                    span #{title}
+                span.menuItem__icon.js-menuItem__icon
+                    if menuList.length
+                        include ../../../public/icons/arrow-menu.svg
+                div(class={menuItem__menuTransparentWrapper: true, ["js-menuItem__menuWrapper"]: true, menuItem__menuTransparentWrapper_right: menuIsRight})
+                    .menuItem__menuWrapper
+                        nav.menuItem__menuLeft
+                            ul.menuItem__menuLeftList
+                                li(class="menuItem__menuLeftListItem js-menuItem__menuLeftListItem", id="menuItem__auto")
+                                    img(loading="lazy", src="%VITE_ROOT_ICONS%/menuIcons/auto.svg", alt="auto icon")
+                                    span.menuItem__menuLeftListItemTitle Автоперевозки
+                                li(class="menuItem__menuLeftListItem js-menuItem__menuLeftListItem", id="menuItem__boat")
+                                    img(loading="lazy", src="%VITE_ROOT_ICONS%/menuIcons/boat.svg", alt="boat icon")
+                                    span.menuItem__menuLeftListItemTitle Морские перевозки
+                                li(class="menuItem__menuLeftListItem js-menuItem__menuLeftListItem", id="menuItem__avia")
+                                    img(loading="lazy", src="%VITE_ROOT_ICONS%/menuIcons/avia.svg", alt="avia icon")
+                                    span.menuItem__menuLeftListItemTitle Авиаперевозки
+                                li(class="menuItem__menuLeftListItem js-menuItem__menuLeftListItem", id="menuItem__stock")
+                                    img(loading="lazy", src="%VITE_ROOT_ICONS%/menuIcons/stock.svg", alt="stock icon")
+                                    span.menuItem__menuLeftListItemTitle Складская логистика
+                                li(class="menuItem__menuLeftListItem js-menuItem__menuLeftListItem", id="menuItem__customs")
+                                    img(loading="lazy", src="%VITE_ROOT_ICONS%/menuIcons/customs.svg", alt="customs icon")
+                                    span.menuItem__menuLeftListItemTitle Таможенное оформление
+                                li(class="menuItem__menuLeftListItem js-menuItem__menuLeftListItem", id="menuItem__4pl")
+                                    img(loading="lazy", src="%VITE_ROOT_ICONS%/menuIcons/4pl.svg", alt="4pl icon")
+                                    span.menuItem__menuLeftListItemTitle 4 PL
+                                li(class="menuItem__menuLeftListItem js-menuItem__menuLeftListItem", id="menuItem__project")
+                                    img(loading="lazy", src="%VITE_ROOT_ICONS%/menuIcons/project.svg", alt="project icon")
+                                    span.menuItem__menuLeftListItemTitle Проектная логистика
+                                li(class="menuItem__menuLeftListItem js-menuItem__menuLeftListItem", id="menuItem__import")
+                                    img(loading="lazy", src="%VITE_ROOT_ICONS%/menuIcons/import.svg", alt="import icon")
+                                    span.menuItem__menuLeftListItemTitle Технический импорт
+                                li(class="menuItem__menuLeftListItem js-menuItem__menuLeftListItem", id="menuItem__insuranse")
+                                    img(loading="lazy", src="%VITE_ROOT_ICONS%/menuIcons/insurance.svg", alt="insurance icon")
+                                    span.menuItem__menuLeftListItemTitle Страхование грузов
+                                li(class="menuItem__menuLeftListItem js-menuItem__menuLeftListItem", id="menuItem__industrial")
+                                    img(loading="lazy", src="%VITE_ROOT_ICONS%/menuIcons/industrial.svg", alt="industrial icon")
+                                    span.menuItem__menuLeftListItemTitle Индустриальные решения
+                        nav(class="menuItem__menuRight js-menuItem__menuRight")
+                            div(class="menuItem__wrapperDynamicContent js-menuItem__wrapperDynamicContent", id="menuItem__auto")
+                                h4.menuItem__menuRightTitle Автоперевозки
+                                ul.menuItem__menuRightList
+                                    li.menuItem__menuRightListItem
+                                        a(href="/") FTL/LTL экспорт/импорт
+                                    li.menuItem__menuRightListItem
+                                        a(href="/") FTL / LTL перевозки внутри страны
+                                    li.menuItem__menuRightListItem
+                                        a(href="/") Внутригородские перевозки
+                                img(src="%VITE_ROOT_IMAGES%/menu-boat.png", alt="car", class="menuItem__menuRightImg", loading="lazy")
+
+                            div(class="menuItem__wrapperDynamicContent js-menuItem__wrapperDynamicContent", id="menuItem__avia")
+                                h4.menuItem__menuRightTitle Авиаперевозки
+                                ul.menuItem__menuRightList
+                                    li.menuItem__menuRightListItem
+                                        a(href="/") FTL/LTL экспорт/импорт
+                                    li.menuItem__menuRightListItem
+                                        a(href="/") FTL / LTL перевозки внутри страны
+                                    li.menuItem__menuRightListItem
+                                        a(href="/") Внутригородские перевозки
+                                img(src="%VITE_ROOT_IMAGES%/menu-loader-car.png", alt="car", class="menuItem__menuRightImg", loading="lazy")
+
+                            div(class="menuItem__wrapperDynamicContent js-menuItem__wrapperDynamicContent", id="menuItem__boat")
+                                h4.menuItem__menuRightTitle Морские перевозки
+                                ul.menuItem__menuRightList
+                                    li.menuItem__menuRightListItem
+                                        a(href="/") FTL/LTL экспорт/импорт
+                                    li.menuItem__menuRightListItem
+                                        a(href="/") FTL / LTL перевозки внутри страны
+                                    li.menuItem__menuRightListItem
+                                        a(href="/") Внутригородские перевозки
+                                    li.menuItem__menuRightListItem
+                                img(src="%VITE_ROOT_IMAGES%/menu-airbus.png", alt="car", class="menuItem__menuRightImg", loading="lazy")
+
+                            div(class="menuItem__wrapperDynamicContent js-menuItem__wrapperDynamicContent", id="menuItem__stock")
+                                h4.menuItem__menuRightTitle Складская логистика
+                                ul.menuItem__menuRightList
+                                    li.menuItem__menuRightListItem
+                                        a(href="/") FTL/LTL экспорт/импорт
+                                    li.menuItem__menuRightListItem
+                                        a(href="/") FTL / LTL перевозки внутри страны
+                                    li.menuItem__menuRightListItem
+                                        a(href="/") Внутригородские перевозки
+                                img(src="%VITE_ROOT_IMAGES%/menu-4pl.png", alt="car", class="menuItem__menuRightImg", loading="lazy")
+
+                            div(class="menuItem__wrapperDynamicContent js-menuItem__wrapperDynamicContent", id="menuItem__customs")
+                                h4.menuItem__menuRightTitle Таможенное оформление
+                                ul.menuItem__menuRightList
+                                    li.menuItem__menuRightListItem
+                                        a(href="/") FTL/LTL экспорт/импорт
+                                    li.menuItem__menuRightListItem
+                                        a(href="/") FTL / LTL перевозки внутри страны
+                                    li.menuItem__menuRightListItem
+                                        a(href="/") Внутригородские перевозки
+
+                                img(src="%VITE_ROOT_IMAGES%/menu-train.png", alt="car", class="menuItem__menuRightImg", loading="lazy")
+
+                            div(class="menuItem__wrapperDynamicContent js-menuItem__wrapperDynamicContent", id="menuItem__4pl")
+                                h4.menuItem__menuRightTitle 4 PL
+                                ul.menuItem__menuRightList
+                                    li.menuItem__menuRightListItem
+                                        a(href="/") FTL/LTL экспорт/импорт
+                                    li.menuItem__menuRightListItem
+                                        a(href="/") FTL / LTL перевозки внутри страны
+                                    li.menuItem__menuRightListItem
+                                        a(href="/") Внутригородские перевозки
+                                img(src="%VITE_ROOT_IMAGES%/logistic-mobile.png", alt="car", class="menuItem__menuRightImg", loading="lazy")
+
+
+                            div(class="menuItem__wrapperDynamicContent js-menuItem__wrapperDynamicContent", id="menuItem__project")
+                                h4.menuItem__menuRightTitle Проектная логистика
+                                ul.menuItem__menuRightList
+                                    li.menuItem__menuRightListItem
+                                        a(href="/") FTL/LTL экспорт/импорт
+                                    li.menuItem__menuRightListItem
+                                        a(href="/") FTL / LTL перевозки внутри страны
+                                    li.menuItem__menuRightListItem
+                                        a(href="/") Внутригородские перевозки
+                                img(src="%VITE_ROOT_IMAGES%/menu-car.png", alt="car", class="menuItem__menuRightImg", loading="lazy")
+
+
+                            div(class="menuItem__wrapperDynamicContent js-menuItem__wrapperDynamicContent", id="menuItem__import")
+                                h4.menuItem__menuRightTitle Технический импорт
+                                ul.menuItem__menuRightList
+                                    li.menuItem__menuRightListItem
+                                        a(href="/") FTL/LTL экспорт/импорт
+                                    li.menuItem__menuRightListItem
+                                        a(href="/") FTL / LTL перевозки внутри страны
+                                    li.menuItem__menuRightListItem
+                                        a(href="/") Внутригородские перевозки
+                                    li.menuItem__menuRightListItem
+                                        a(href="/") Внутригородские перевозки
+                                    li.menuItem__menuRightListItem
+                                        a(href="/") Внутригородские перевозки
+                                    li.menuItem__menuRightListItem
+                                        a(href="/") Внутригородские перевозки
+                                img(src="%VITE_ROOT_IMAGES%/menu-default.png", alt="car", class="menuItem__menuRightImg", loading="lazy")
+
+
+                            div(class="menuItem__wrapperDynamicContent js-menuItem__wrapperDynamicContent", id="menuItem__insuranse")
+                                h4.menuItem__menuRightTitle Страхование грузов
+                                ul.menuItem__menuRightList
+                                    li.menuItem__menuRightListItem
+                                        a(href="/") FTL/LTL экспорт/импорт
+                                    li.menuItem__menuRightListItem
+                                        a(href="/") FTL / LTL перевозки внутри страны
+                                    li.menuItem__menuRightListItem
+                                        a(href="/") Внутригородские перевозки
+                                img(src="%VITE_ROOT_IMAGES%/menu-car.png", alt="car", class="menuItem__menuRightImg", loading="lazy")
+
+
+                            div(class="menuItem__wrapperDynamicContent js-menuItem__wrapperDynamicContent", id="menuItem__industrial")
+                                h4.menuItem__menuRightTitle Индустриальные решения
+                                ul.menuItem__menuRightList
+                                    li.menuItem__menuRightListItem
+                                        a(href="/") FTL/LTL экспорт/импорт
+                                    li.menuItem__menuRightListItem
+                                        a(href="/") FTL / LTL перевозки внутри страны
+                                    li.menuItem__menuRightListItem
+                                        a(href="/") Внутригородские перевозки
+                                img(src="%VITE_ROOT_IMAGES%/menu-car.png", alt="car", class="menuItem__menuRightImg", loading="lazy")
+
+

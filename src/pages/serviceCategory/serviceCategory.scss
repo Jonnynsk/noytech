@@ -1,0 +1,57 @@
+@import "../../styles/variables.scss";
+@import "../../styles/mixins.scss";
+@import "../../styles/global.scss";
+
+@import "../../components/Loader/loader.scss";
+@import "../../components/Input/input.scss";
+@import "../../components/Button/button.scss";
+@import "../../components/InfoBlock/infoBlock.scss";
+@import "../../components/InfoCard/infoCard.scss";
+@import "../../components/Breadcrumbs/breadcrumbs.scss";
+@import "../../components/Breadcrumb/breadcrumb.scss";
+@import "../../components/LinkCard/linkCard.scss";
+@import "../../components/NavigateButton/navigateButton.scss";
+@import "../../components/Form/FormFeedback/formFeedback.scss";
+@import "../../components/NavigateButton/NavigateButtonAnimate/navigateButtonAnimate.scss";
+@import "../../components/Checkbox/checkbox.scss";
+@import "../../components/AddFileButton/addFileButton.scss";
+@import "../../components/File/file.scss";
+@import "../../components/DeleteButton/deleteButton.scss";
+@import "../../components/Modal/modal.scss";
+@import "../../components/Popup/popup.scss";
+@import "../../components/BreadcrumbsSection/breadcrumbsSection.scss";
+@import "../../components/Banner/banner.scss";
+@import "src/components/BannerContentDefault/bannerContentDefault.scss";
+// стили для попапа Заявка на сотрудничество и Результирующих попапов --->
+// ! убраны дубликаты - modal, popup, file, deleteButton, addFileButton, checkbox
+@import "../../components/Select/select.scss";
+@import "../../components/ModalForm/modalForm.scss";
+@import "../../components/Form/FormCooperationApplication/formCooperationApplication.scss";
+// <------ Заявка на сотрудничество
+
+// layout --->
+@import "../../components/MenuSelect/menuSelect.scss";
+@import "../../components/Layout/Header/index.scss";
+@import "../../components/Layout/Footer/index.scss";
+@import "../../components/MenuItem/menuItem.scss";
+@import "../../components/Layout/layout.scss";
+// <--- layout
+
+@import "./templates/serviceCategoryBanner/serviceCategoryBanner.scss";
+@import "./templates/serviceCategoryForm/serviceCategoryForm.scss";
+@import "./templates/serviceCategoryList/serviceCategoryList.scss";
+@import "./templates/serviceCategoryOthers/serviceCategoryOthers.scss";
+@import "./templates/serviceCategoryOurStorage/serviceCategoryOurStorage.scss";
+@import "./templates/serviceCategoryText/serviceCategoryText.scss";
+
+.serviceCategory {
+  @include container;
+
+  &__breadcrumbs {
+    margin: 16px 0 0 $paddings-desktop-horizontal;
+    max-width: 100%;
+
+    @include tablet-breadcrumbs;
+    @include mobile-breadcrumbs;
+  }
+}

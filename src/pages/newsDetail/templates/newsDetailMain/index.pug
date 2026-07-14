@@ -1,0 +1,22 @@
+include ../../../../components/Button/index.pug
+include ../../../../components/Tag/index.pug
+include ../../../../components/ButtonShare/index.pug
+
+mixin newsDetailMain({breadcrumbs=[], news={}, buttonOrder=null, buttonShare=null}={})
+    section.newsDetailMain.js-newsDetailMain
+        h1.newsDetailMain__title.js-newsDetailMain__title #{news.title}
+        p.newsDetailMain__date #{news.date}
+        img.newsDetailMain__image(src=news.image, alt=news.title)
+        div.newsDetailMain__author
+            img.newsDetailMain__authorImg(loading="lazy" src=news.author.icon, alt=news.author.name)
+            div.newsDetailMain__authorInfo
+                p.newsDetailMain__authorName  #{news.author.name}
+                p.newsDetailMain__authorSubtitle  #{news.author.subtitle}
+        div.newsDetailMain__text #{news.text}
+        div.newsDetailMain__tags
+            if news.tags.length
+                each tag in news.tags
+                    +tag(tag.title, tag.background)
+        div.newsDetailMain__buttons
+            +button(buttonOrder) 
+            +buttonShare(buttonShare)

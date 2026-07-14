@@ -1,0 +1,29 @@
+// val: {
+// error: string;
+// placeholder: string;
+// options: Array<{value: string, label: string}>  
+// }
+mixin select({val={options: [], error:"", placeholder:""}, className="", name="", idErrorText, disabled=false, readonly=true} = {})
+    div(class={["js-custom-select"]: true,
+        select: true,
+        select_error: Boolean(val.error),
+        [className]: Boolean(className),
+            }
+        id=val.id)
+        input(
+            class="js-custom-select__input select__input"
+            placeholder=val.placeholder
+            data-value=""
+            name=name
+            readonly=readonly
+            disabled=disabled
+        )
+        button.select__iconButton.js-custom-select__iconButton
+            include ../../../public/icons/arrow-select.svg
+        ul.select__optionsWrapper.js-custom-select__optionsWrapper
+            each item in val.options
+                li(class="js-custom-select__option select__option"   
+                    data-value=item.value
+                        ) #{item.label}
+        span.select__label #{val.placeholder}
+        span(class="select__errorText", id=idErrorText) #{val.error}

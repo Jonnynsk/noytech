@@ -1,0 +1,25 @@
+include ../../../../components/ContactCard/index.pug
+include ../../../../components/RadioButtons/index.pug
+include ../../../../components/Select/index.pug
+
+mixin contactsInfo({cardsOffices=[], cardsStorages=[], breadcrumbs=[], selectCountry: {}, selectCity: {}, radioTypes=[], radioShowTypes=[]}={})
+    // # Контактная информация START
+    section.contactsInfo
+        h1.contactsInfo__title Контактная информация
+        div.contactsInfo__controls
+            div.contactsInfo__selects
+                // @interactive Селект
+                +select({val: selectCountry, className: "contactsInfo__select js-contactsInfo__selectCountry"})
+                // @interactive Селект
+                +select({val: selectCity, className: "contactsInfo__select js-contactsInfo__selectCity"})
+            div.contactsInfo__buttons
+                // @interactive Табы
+                +radioButtons({radioButtons: radioTypes, className: "js-contactsInfo__radioPlace", name: "contactsInfo__radioPlace"})
+                // @interactive Табы
+                +radioButtons({radioButtons: radioShowTypes, className: "js-contactsInfo__radioView",name: "contactsInfo__radioView"})
+        // $list Список контактов
+        div.contactsInfo__map#js-contactsInfo__map
+        div.contactsInfo__cardsWrapper.js-contactsInfo__cardsWrapper
+
+
+    // # Контактная информация END

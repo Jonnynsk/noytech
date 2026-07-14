@@ -1,0 +1,28 @@
+include ../../Input/index.pug
+include ../../AddFileButton/index.pug
+include ../../Checkbox/index.pug
+include ../../Button/index.pug
+include ../../File/index.pug
+include ../../Loader/index.pug
+
+
+mixin formJoinTender({theme="light", className="", dataUrlFrom="", dataUrlDescr="",  formId="", formDataType="", captchaId="formJoinTenderCaptcha"}={})
+	div(class={formJoinTender: true, [className]:Boolean(className)})
+		form(class="formJoinTender__form", data-url-from=dataUrlFrom, data-url-descr=dataUrlDescr, id=formId, data-type=formDataType action="https://jsonplaceholder.typicode.com/posts", enctype='multipart/form-data')
+			.formJoinTender__inputs
+				.formJoinTender__inputsLine
+					+input({placeholder: "Имя*",name: "name", maxLength: 100, idErrorText: "js-formJoinTender__inputNameError"})
+					+input({placeholder: "Название компании*", maxLength: 100, name: "companyName",  idErrorText: "js-formJoinTender__inputCompanyError"})
+				.formJoinTender__inputsLine
+					+input({placeholder: "Номер телефона*",name: "phone",maxLength: 100, id:"js-formJoinTender__inputPhone",   idErrorText: "js-formJoinTender__inputPhoneError"})
+					+input({placeholder: "E-mail*",name: "email",maxLength: 100,   idErrorText: "js-formJoinTender__inputEmailError"})
+				.formJoinTender__inputsLine.formJoinTender__inputsLine_full
+					+input({placeholder: "Комментарий",name: "comment", maxLength: 1000,  idErrorText: "js-formJoinTender__inputCommentError", classNativeInputWrap: "formJoinTender__inputWrap", textArea: true})
+			// @interactive
+			+addFileButton({title: "Прикрепить файл",name: "files", id:"js-formJoinTender__inputFile",   errorId:"js-formJoinTender__inputFileError", multiple: true})
+			// ( P ) @interactive file-компонент появляется при добавлении фото
+			.formJoinTender__fileWrapper.js-formJoinTender__fileWrapper
+			+checkbox({text: "Даю согласие на обработку моих",name: "consent",  theme, textLink: "персональных данных", className:"formJoinTender__checkbox", inputId: "js-formJoinTender__checkbox", errorId: "js-formJoinTender__checkboxError"})
+			div(id=captchaId)
+			+button({buttonType: "primary", title: "Отправить", nativeType: "submit",  className: "formJoinTender__button js-formJoinTender__button"})
+			+loader("js-formJoinTender__loader formJoinTender__loader")

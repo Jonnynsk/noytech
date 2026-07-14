@@ -1,0 +1,107 @@
+.mainServices {
+  padding-inline: $paddings-desktop-horizontal;
+  padding-block: 183px 72px;
+
+  @media (max-width: $tablet-breakpoint) {
+    padding-inline: $paddings-laptop-horizontal;
+    padding-block: 64px 40px;
+  }
+
+  @media (max-width: $mobile-breakpoint) {
+    padding-inline: $paddings-mobile-horizontal;
+    padding-block: 40px;
+  }
+
+  &__infoBlock {
+    display: flex;
+    align-items: center;
+    position: relative;
+
+    @media (max-width: $tablet-breakpoint) {
+      flex-direction: column;
+    }
+  }
+
+  &__title {
+    max-width: 619px;
+  }
+
+  &__text {
+    max-width: 565px;
+
+    @media (max-width: $tablet-breakpoint) {
+      max-width: 720px;
+    }
+  }
+
+  &__image {
+    position: absolute;
+    right: -36px;
+    top: -118px;
+
+    @media (max-width: $tablet-breakpoint) {
+      display: none;
+      right: 50px;
+      top: 128%;
+      width: 100%;
+      height: auto;
+    }
+  }
+
+  &__imageTablet {
+    display: none;
+
+    @media (max-width: $tablet-breakpoint) {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin-top: 21px;
+    }
+
+    @media (max-width: $mobile-breakpoint) {
+      margin-top: 19px;
+      height: 273px;
+    }
+  }
+
+  &__cards {
+    margin-top: 200px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+
+    @media (max-width: $tablet-breakpoint) {
+      margin-top: 33px;
+      grid-template-columns: repeat(2, 348px);
+      gap: 32px 24px;
+    }
+
+    @media (max-width: 750px) {
+      width: max-content;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 352px;
+      gap: 16px;
+      margin-top: 25px;
+    }
+  }
+
+  &__button {
+    @media (max-width: $tablet-breakpoint) {
+      display: none;
+    }
+  }
+
+  &__buttonAdaptive {
+    display: none;
+
+    @media (max-width: $tablet-breakpoint) {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin-top: 24px;
+    }
+  }
+}

@@ -1,0 +1,32 @@
+include ../../Input/index.pug
+include ../../AddFileButton/index.pug
+include ../../Checkbox/index.pug
+include ../../Button/index.pug
+include ../../Loader/index.pug
+
+// formDataCode - для служебного использования, переключение видимости формы в зависимости от таба и тд
+mixin formInternship({theme="light", className="", dataUrlFrom="", dataUrlDescr="", formId="", dataType="", dataCode="", dataTitle="", captchaId="formInternshipCaptcha"}={})
+	div(class={formInternship: true, [className]:Boolean(className)}, data-code=dataCode, data-title=dataTitle)
+		form(class="formInternship__form", data-url-from=dataUrlFrom, data-url-descr=dataUrlDescr, data-type=dataType, id=formId,  action="https://jsonplaceholder.typicode.com/posts", enctype='multipart/form-data')
+			.formInternship__inputs
+				.formInternship__inputsLine
+					+input({placeholder: "Имя*", name: "name", maxLength: 100, idErrorText: "js-formInternship__inputNameError"})
+					+input({placeholder: "Фамилия*",  name: "surname", maxLength: 100, idErrorText: "js-formInternship__inputSurnameError"})
+				.formInternship__inputsLine
+					+input({placeholder: "Номер телефона*",name: "phone",maxLength: 100, idErrorText: "js-formInternship__inputPhoneError"})
+					+input({placeholder: "E-mail*",name: "email", maxLength: 100, idErrorText: "js-formInternship__inputEmailError"})
+
+				.formInternship__inputsLine.formInternship__inputsLine_full
+					+input({placeholder: "Ссылка на резюме hh.ru, rabota.ru, avito.ru или свой сайт", name: "linkToResume"})
+			.formInternship__addButtonWrap
+				span.formInternship__middleText Или
+				+addFileButton({title: "Прикрепите резюме", name: "files", id:"js-formInternship__inputFile",   errorId:"js-formInternship__inputFileError", multiple: true})
+				.formInternship__fileWrapper.js-formInternship__fileWrapper
+			.formInternship__inputsLine.formInternship__inputsLine_full.formInternship__inputsLineLetter
+				+input({placeholder: "Сопроводительное письмо", name: "coveringLetter", maxLength: 1000,  classNativeInputWrap: "formInternship__inputWrap", textArea: true})
+			// ( P ) @interactive file-компонент появляется при добавлении фото
+			.formInternship__extraBlock #{"Если у Вас нет опыта работы, в резюме Вы можете написать о своих сильных сторонах, увлечениях, достижениях и навыках"}
+			+checkbox({text: "Даю согласие на обработку моих", theme, name: "consent",  textLink: "персональных данных", inputId: "js-formInternship__checkbox", errorId: "js-formInternship__checkboxError", className:"formInternship__checkbox"})
+			div(id=captchaId)
+			+button({buttonType: "primary", title: "Отправить резюме",nativeType: "submit",  className: "formInternship__button js-formInternship__button"})
+			+loader("js-formInternship__loader formInternship__loader")

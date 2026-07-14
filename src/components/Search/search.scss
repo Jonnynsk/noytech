@@ -1,0 +1,51 @@
+.search {
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+  padding-block: 16px;
+  position: absolute;
+  z-index: $search-z-index;
+  width: 100%;
+  max-width: 1312px;
+  padding-inline: 24px;
+  background-color: $background-main;
+  border-radius: 0 0 16px 16px;
+  top: 80px;
+  left: 0;
+
+  @include tablet-size {
+    padding-block: 22px 16px;
+    padding-inline: 24px;
+    top: $header-height-adaptive;
+  }
+
+  @include mobile-size {
+    padding-inline: 12px;
+  }
+
+  &__upperPart {
+    display: flex;
+    gap: 12px;
+
+    @include tablet-size {
+      gap: 11px;
+    }
+  }
+
+  &__buttonClose {
+    padding: 14px;
+
+    @include tablet-size {
+      padding: 16px 18px;
+    }
+  }
+
+  &__example {
+    @include text-label;
+    padding-top: 12px;
+
+    @include tablet-size {
+      padding-top: 16px;
+    }
+  }
+}

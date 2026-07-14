@@ -1,0 +1,11 @@
+include ../index.pug
+
+
+mixin inputPassword({placeholder=`Пароль`,  error ="",  maxLength=100,  className="", id=""} = {})
+    div.inputPassword.js-inputPassword
+        +inputWithIcon({placeholder, error,  maxLength,  className: "inputPassword__inputWithIcon", id,})
+            button.inputPassword__buttonEye.js-inputPassword__buttonEye
+                span.inputPassword__iconEye.js-inputPassword__iconEye
+                    img(loading="lazy" src="%VITE_ROOT_ICONS%/eye.svg", alt="глаз")
+                span.inputPassword__iconCloseEye.js-inputPassword__iconCloseEye
+                    img(loading="lazy" src="%VITE_ROOT_ICONS%/eye-close.svg", alt="закрытый глаз")

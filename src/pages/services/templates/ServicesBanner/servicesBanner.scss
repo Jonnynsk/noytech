@@ -1,0 +1,93 @@
+.servicesBanner {
+  position: relative;
+  width: 100%;
+  display: flex;
+  min-height: 826px;
+  padding: 64px;
+  overflow-x: hidden;
+  background-color: $background-dark-grey;
+
+  @include tablet-size {
+    min-height: 536px;
+    padding: 40px $paddings-laptop-horizontal;
+  }
+
+  @include mobile-size {
+    min-height: 716px;
+    padding: 40px $paddings-mobile-horizontal;
+    padding-top: 0;
+  }
+
+  &__background {
+    max-width: 100%;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+
+    @include tablet-size {
+      display: none;
+    }
+  }
+
+  &__backgroundLaptop {
+    width: 768px;
+    display: none;
+
+    @include tablet-size {
+      display: block;
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      min-height: 440px;
+    }
+
+    @include mobile-size {
+      display: none;
+    }
+  }
+
+  &__backgroundMobile {
+    width: 375px;
+    overflow-x: hidden;
+    display: none;
+    @include mobile-size {
+      display: block;
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      min-height: 596px;
+    }
+  }
+
+  &__textBlock {
+    max-width: 583px;
+    position: relative;
+    margin-top: 120px;
+
+    @include tablet-size {
+      margin-top: 20px;
+    }
+
+    @include mobile-size {
+      margin-top: 60px;
+    }
+  }
+
+  &__textBlockTitle,
+  &__textBlockText {
+    color: $text-white;
+  }
+
+  &__textBlockTitle {
+    @media (max-width: $tablet-breakpoint) {
+      @include subtitle($text-white);
+    }
+  }
+
+  &__textBlockText {
+    @media (max-width: $tablet-breakpoint) {
+      @include text-small($text-white);
+      max-width: 352px;
+    }
+  }
+}
